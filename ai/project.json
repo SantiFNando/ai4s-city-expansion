@@ -1,0 +1,25 @@
+{
+  "accept_epoch": "1885b11fb8b200e0c3e2c026a20ccb5f9c9d25a8",
+  "custom_bibliography": false,
+  "policy_epoch": "1885b11fb8b200e0c3e2c026a20ccb5f9c9d25a8",
+  "schema_version": 1,
+  "shared_root": "workspace/shared",
+  "governed_paths": [
+    "FINAL_ANSWER.ipynb",
+    "README.md",
+    "app/",
+    "evidence/",
+    "scripts/",
+    "sources/"
+  ],
+  "protected_paths": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".skills/",
+    "ai/RECORD-CONVENTION.md"
+  ],
+  "course": {
+    "name": "AI for Strategy 2026-27, individual assignment",
+    "kit": "TRACE-OS 0.1.0-rc25"
+  }
+}

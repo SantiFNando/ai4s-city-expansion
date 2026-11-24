@@ -1,0 +1,13 @@
+{
+  "record_id": "20261124-individual-starter",
+  "summary_sha256": "3fb11c02fde5fe18049d49a3ea127bdce4052d82fd6a95d3c99af5c7de41152b",
+  "evidence_sha256": "4459ae56bb6f70ec7268a0cefdd70cac21b5caeab8f0d83d7a2afeb4573e4e7a",
+  "decisions_sha256": null,
+  "checks_sha256": "36eaee1472cf51a9c8f35fec02bbaf26701075a271f8bcbc80053114c3546683",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    }
+  ]
+}

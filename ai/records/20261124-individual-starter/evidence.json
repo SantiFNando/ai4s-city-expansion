@@ -1,0 +1,33 @@
+{
+  "record_id": "20261124-individual-starter",
+  "source_sha256": "75868ebcf03c05b814fe74be4ed0c590868236629d6a668fa20a1a09926c4d4b",
+  "source_rows": 1,
+  "extractor": "scripts/workshop_record.py",
+  "capture": "the instructor's direction to the starter builder",
+  "completeness": "only the words the person chose to record",
+  "transcript_format": "workshop-paste",
+  "execution_agents": [
+    "group-starter-builder"
+  ],
+  "execution_agent_basis": "the template builder's own identifier; fixture for the workshop",
+  "consent": {
+    "third_party_review": "cleared",
+    "reviewed_by": "group-starter-builder",
+    "note": "the named reviewer inspected evidence.json, summary.md and checks.jsonl before finalization"
+  },
+  "turns": [
+    {
+      "id": "T1",
+      "row": 1,
+      "timestamp": "2026-11-24T05:30:00Z",
+      "speaker": "human:amrhs-zohrevand",
+      "speaker_kind": "human",
+      "text": "Build the AI4S individual assignment starter from TRACE-OS 0.1.0-rc25: the README, the answer notebook and the course agent notebook for the student, the record and recheck helpers from the course workshop, and the individual assignment rules appended to AGENTS.md. Set the governed and protected paths for one student.",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "75868ebcf03c05b814fe74be4ed0c590868236629d6a668fa20a1a09926c4d4b"
+      }
+    }
+  ]
+}

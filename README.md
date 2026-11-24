@@ -1,45 +1,25 @@
-# TRACE-OS
+# AI for Strategy individual assignment
 
-TRACE-OS is an operating system for AI-assisted research projects: the shared environment in which researchers direct the work and AI agents, such as Claude Code or Codex, carry it out and record it.
-It puts the five TRACE principles into practice: Track records, Review against sources, Accept independently, Control transitions, and Evaluate corrections.
-It consists of shared instructions, command-line tools and plain record files kept with the project, and works alongside the skills and workflows a research team already uses.
-For each piece of work, it keeps records of what was asked of an AI agent, what the agent chose, what was checked, and who accepted it.
-The core tools use Git and Python and need no server, database or particular model subscription.
-The principles and TRACE-OS are introduced in *TRACE: Governing AI-Assisted Research with Principles from Computer Science* (2026).
-TRACE-OS is distributed under a perpetual, non-exclusive licence with all other rights reserved (see LICENSE): you may install and use it in your own research, teaching and evaluation, and share it with the people you work with.
-It has not yet been released as open source, because its paper is in preparation for submission and review. The authors will release it under an open-source licence.
-The full compatibility matrix is pending; see RELEASE-NOTICE.md.
+Write your six answers in [FINAL_ANSWER.ipynb](FINAL_ANSWER.ipynb), up to 1,000 words. Start with the [course agent notebook](app/COURSE_AGENT.ipynb). After the group deadline you receive another team's project to review under heading 5. Choose a different company and problem from your group project and the class cases. The brief on Brightspace gives the marks.
 
-Give an existing agent this instruction:
+## Working through TRACE
 
-> Read SETUP-AGENT.md. Set up the academic profile in my chosen directory, run the checks, and report any remaining configuration.
+1. Open this repository in your coding agent. At the start of each session ask it to show the last decision, the evidence for it and any open question. Tell it what it may decide now, what success looks like and what needs your judgement.
+2. As you work on the task, data, app, evaluation and recommendation, ask the agent to show what it did, what it chose within scope and what it checked. Open the relevant source, output or test. Decide in your own words whether to keep the work, return it for a change or refuse it, with your reason. When the decision is yours, the agent waits for you. The first time AI produces a part of the work, the agent saves that version as it came in `evidence/baseline/`, in a commit of its own, before anything is changed: it is your baseline for that part.
+3. Have the agent record each consequential decision as it happens, including permission before data leaves the machine. Keep failures and recheck fixes. Ask for the record link and put it beside the claim it supports in the notebook. The same link can serve several headings. Commit and sync as you go so the next session can pick up the work.
+4. Use the history to write heading 6. Follow how your judgement changed across instances of business and technical work. The marker can follow TRACE from the initial task to your final recommendation.
 
-The same setup works without an agent. Python 3.11 or later and Git are required. LaTeX is optional until you build the paper or slides. No model subscription or cloud account is needed for core checks.
+For example, your coding agent may choose a lookup implementation. You check whether its source is permitted and decide whether the result can support the business claim. In the app you build, give the business user an equally clear rule for when the agent stops, who takes over and what evidence they receive.
 
-```bash
-python scripts/bootstrap.py --target ../my-research --plan
-python scripts/bootstrap.py --target ../my-research --apply
-```
+## Run the submitted app
 
-A new project gets fresh Git history and empty research registries. Existing Git projects retain their history; setup reports conflicting files before writing.
-Read SETUP-AGENT.md for in-place setup, recovery, upgrades, skill installation and the setup receipt.
-An update follows a release pair the new release's manifest lists; SETUP-AGENT.md details how, and RELEASE-NOTICE.md which release this is. It reads historical trace records as version 1 and writes new records as version 2.
-On Windows, use `py -3.11` in place of `python` if the Python launcher selects the required version. On macOS, use `python3` when no `python` command is installed.
+Replace these prompts with instructions tested from a fresh copy.
 
-## How to cite
+- **Install and launch.** [Requirements, exact commands or notebook cells, and any local configuration. Keep keys outside Git.]
+- **Try it.** [One input, the result to expect and how to interpret it.]
+- **Runs and evidence.** [Where to find a real run, the six-case comparison, and the fresh-copy check. Label saved replays.]
+- **Starting version.** [What you changed in the course agent notebook.]
 
-If you use TRACE-OS or the TRACE principles in your research, please cite the paper that introduces them:
+## Hand-in
 
-> Zohrehvand, A., & Kapacinskaite, A. (2026). *TRACE: Governing AI-assisted research with principles from computer science* [Working paper]. https://trace-os.org
-
-```bibtex
-@misc{zohrehvand2026trace,
-  title  = {{TRACE}: Governing {AI}-Assisted Research with Principles from Computer Science},
-  author = {Zohrehvand, Amirhossein and Kapacinskaite, Aldona},
-  year   = {2026},
-  note   = {Working paper},
-  url    = {https://trace-os.org}
-}
-```
-
-In a methods section, name the release you used, for example: "We kept the AI-assisted work of this project under the TRACE principles with TRACE-OS 0.1.0-rc25 (Zohrehvand and Kapacinskaite 2026)." Your project's release is the `version` in `.trace-os/install.json`.
+Submit the repository ZIP, URL and full commit identifier on Brightspace. Keep the report and real agent run in the answer notebook, the app in that notebook or in `app/`, and supporting test evidence in `evidence/`. Code, references and test outputs are excluded from the word limit.

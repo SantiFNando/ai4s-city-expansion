@@ -20,3 +20,9 @@ workspace/record-staging/
 /ai/review-inbox.md
 workspace/shared/
 **/build/
+
+# Individual assignment: notebook checkpoints, local environments and app secrets stay out of Git.
+.ipynb_checkpoints/
+venv/
+node_modules/
+.streamlit/secrets.toml
