@@ -1,0 +1,13 @@
+{
+  "record_id": "20261124-individual-rules-adopted",
+  "summary_sha256": "0b756fe04d434bd758df96839a7b88d6ce481a17175ff8cd9e42ed61d740b171",
+  "evidence_sha256": "074fd2c29ac90e83e489c8bf62fcbb18d46944a78260a774f2498fcc670fc4a4",
+  "decisions_sha256": null,
+  "checks_sha256": "407d6d92af3ab0ee04d4ac69e962abad9009293ff9a575187a7e29867ab2a67e",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    }
+  ]
+}
