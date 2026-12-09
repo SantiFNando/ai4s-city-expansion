@@ -1,0 +1,37 @@
+{
+  "proposal_id": "P010",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \n- **ID:** P010  \n- **Title:** *The Case of the Missing Mooncake*\n\n**Missing Information**  \n- None – all required fields (title, genre, target_audience, word_count, synopsis, writing_sample) are present.\n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is straightforward and easy to follow, with short sentences and simple vocabulary appropriate for 8‑11‑year‑olds.  \n- **Engagement:** The playful tone, inclusion of a biscuit, a cat, and a “detective bag” creates a light, whimsical atmosphere that should hold a child’s interest.  \n- **Suitability:** The language and content are age‑appropriate; however, some phrasing (“the cat looked up, which was unusual because the cat did not care about anything that wasn't fish”) feels slightly awkward for the target age group. Overall, the sample meets the stated audience’s needs.\n\n**Publisher Alignment**  \n- **Genre:** Mystery – *accepted*.  \n- **Target Audience:** Children – *not accepted* (publisher only accepts adult or young adult).  \n- **Word Count:** 68 000 – within the 60 000–120 000 range.  \n- **Synopsis:** Clearly aimed at 8‑11‑year‑olds, with short chapters and simple vocabulary. This does not align with the publisher’s adult/young adult focus.  \n- **Conclusion:** The proposal does **not** align with the publisher’s editorial focus due to the target‑audience mismatch.\n\n**Market Differentiation**  \n- **Catalogue Comparison:** All catalogue entries (IDs OL12376854W, OL15176013W, OL16995741W, OL17681758W, OL17847053W, OL28589929W, OL456514W, OL5277973W, OL5885281W, OL6021736W) are mystery titles aimed at adult or young‑adult readers, featuring complex plots, mature themes, and longer chapters.  \n- **Distinctive Aspects of P010:**  \n  - Targeted at children (8‑11) with a focus on friendship, cooperation, and simple investigative skills.  \n  - Short chapters and a very simple, child‑friendly writing style.  \n  - Emphasis on distinguishing evidence from guesses, a pedagogical angle uncommon in the adult‑oriented catalogue.  \n- **Shared Conventions:** The core mystery structure (clues, suspects, resolution) is common to all mystery works, but the tone and audience differ markedly.\n\n**Recommendation**  \n- **Recommendation:** **Recommend passing** the proposal to the publisher’s editorial desk.  \n- **Reason:** The target audience does not match the publisher’s stated focus (adult/young adult). The genre and word count are acceptable, but the mismatch in readership is a decisive factor.  \n- **Limitations:**  \n  - No assessment of originality, plagiarism, or commercial potential can be made from the supplied data.  \n  - Market differentiation is limited to the catalogue’s adult‑oriented titles; no comparable children’s mystery titles are present in the catalogue.  \n  - The evaluation of writing quality is based solely on the brief sample and may not reflect the full manuscript.\n\n**Notes for Human Editor**  \n- If the author wishes to target a young‑adult audience, the manuscript would need significant revision (in tone, vocabulary, and content).  \n- If the author intends to keep the children’s focus, the manuscript should be directed to a publisher whose catalogue includes children’s mystery titles.",
+  "usage": {
+    "input_tokens": 2972,
+    "output_tokens": 1209,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 10,
+  "elapsed_seconds": 31.731,
+  "api_attempts": 2,
+  "rate_limit_errors": 1,
+  "retry_wait_seconds": 30.001,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 30.0
+    },
+    {
+      "attempt": 2,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 1.73
+}

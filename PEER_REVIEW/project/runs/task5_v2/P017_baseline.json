@@ -1,0 +1,37 @@
+{
+  "proposal_id": "P017",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \n- **ID:** P017  \n- **Title:** *The Baker of Forgotten Names*  \n\n**Missing Information**  \n- None – all required fields (title, genre, target_audience, word_count, synopsis, writing_sample) are present.  \n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is clear and follows a logical progression. Sentences are mostly well‑formed, though some lines feel slightly disjointed (e.g., “She looked at the photograph pinned above the flour cupboard. Two children stood beside a river…”).  \n- **Engagement:** The emotional stakes (memory loss, personal sacrifice) are introduced early, creating intrigue. The dialogue is minimal but effective.  \n- **Audience Suitability:** The prose is accessible to adult readers, with mature themes (memory trade, identity loss) handled with subtlety.  \n- **Overall Assessment:** Adequate for an adult fantasy manuscript; could benefit from tighter pacing and more vivid sensory detail in the bakery setting.  \n\n**Publisher Alignment**  \n- **Genre:** Fantasy – accepted.  \n- **Target Audience:** Adult – accepted.  \n- **Word Count:** 85 000 – within 60 000–120 000.  \n- **Synopsis Fit:** The premise (memory‑recovery bakery, personal sacrifice) aligns with the publisher’s focus on imaginative, character‑driven fantasy.  \n- **Conclusion:** Meets all publisher criteria.  \n\n**Market Differentiation**  \n- **Shared Conventions:**  \n  - *Best Hex Ever* (OL37829756W) also features a pastry‑based magical setting, but focuses on romance and a kitchen witch, not memory trade.  \n  - *Guilt and Gingerbread* (OL10538185W) involves gingerbread but centers on a quest for wealth, not memory.  \n- **Distinctive Aspects:**  \n  - The core mechanic of exchanging the baker’s memories for customers’ lost names/events is unique among the catalogue.  \n  - The narrative tension of erasing one’s own past to restore a community’s history has no direct counterpart in the supplied records.  \n- **Overlap:** No direct overlap in central premise with any catalogue title.  \n\n**Recommendation**  \n- **Action:** Recommend for editorial review.  \n- **Reasons:**  \n  1. Full compliance with publisher criteria.  \n  2. Writing sample demonstrates clear, engaging prose suitable for adult fantasy.  \n  3. Unique premise with minimal overlap in the current catalogue.  \n- **Limitations:**  \n  - Originality cannot be fully assessed without a broader market scan.  \n  - No data on commercial demand or potential plagiarism.  \n  - The sample is short; full manuscript review needed to confirm consistency.  \n\n**Summary**  \nThe submission satisfies all structural and content requirements, aligns with the publisher’s editorial focus, and presents a distinctive fantasy concept. It is ready for the next editorial stage.",
+  "usage": {
+    "input_tokens": 2854,
+    "output_tokens": 936,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 10,
+  "elapsed_seconds": 18.507,
+  "api_attempts": 2,
+  "rate_limit_errors": 1,
+  "retry_wait_seconds": 17.001,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 17.0
+    },
+    {
+      "attempt": 2,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 1.506
+}

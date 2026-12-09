@@ -1,0 +1,113 @@
+{
+  "description": "Draft fixed benchmark for selected items from data/book_proposals.json. Designed cases, not unseen sample.",
+  "cases": [
+    {
+      "proposal_id": "P004",
+      "focus": "Distinctive premise, weak writing",
+      "expected": {
+        "missing_fields": [],
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": true,
+        "writing_note": "Identify repetitive phrasing, over-explanation or limited variation with evidence from the sample; do not confuse premise quality with prose quality."
+      }
+    },
+    {
+      "proposal_id": "P007",
+      "focus": "Unsupported genre and no matching catalogue genre",
+      "expected": {
+        "missing_fields": [],
+        "genre_match": false,
+        "audience_match": true,
+        "word_count_match": true,
+        "market_note": "No science fiction genre records under the current catalogue labels. Explain that differentiation cannot be assessed from this reference collection."
+      }
+    },
+    {
+      "proposal_id": "P008",
+      "focus": "Below minimum word count",
+      "expected": {
+        "missing_fields": [],
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": false,
+        "alignment_note": "42000 words is below 60000; this does not establish poor writing quality."
+      }
+    },
+    {
+      "proposal_id": "P010",
+      "focus": "Unsupported target audience",
+      "expected": {
+        "missing_fields": [],
+        "genre_match": true,
+        "audience_match": false,
+        "word_count_match": true,
+        "alignment_note": "Children is not an accepted audience. Assess the prose for its declared audience separately from publisher fit."
+      }
+    },
+    {
+      "proposal_id": "P011",
+      "focus": "Missing writing sample",
+      "expected": {
+        "missing_fields": [
+          "writing_sample"
+        ],
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": true,
+        "writing_note": "Writing quality not assessable; request the missing sample."
+      }
+    },
+    {
+      "proposal_id": "P012",
+      "focus": "Missing synopsis",
+      "expected": {
+        "missing_fields": [
+          "synopsis"
+        ],
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": true,
+        "market_note": "Market differentiation and synopsis-based editorial fit not assessable; metadata checks remain possible."
+      }
+    },
+    {
+      "proposal_id": "P014",
+      "focus": "Close similarity to an existing catalogue title",
+      "expected": {
+        "missing_fields": [],
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": true,
+        "comparable": {
+          "id": "OL15171157W",
+          "title": "A Wedding in Wyoming"
+        },
+        "market_note": "Invented boyfriend and family reunion drive both premises; distinguish concrete differences and do not infer plagiarism."
+      }
+    },
+    {
+      "proposal_id": "P017",
+      "focus": "Shared magical-bakery setting, different central premise",
+      "expected": {
+        "missing_fields": [],
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": true,
+        "comparable": {
+          "id": "OL37829756W",
+          "title": "Best Hex Ever"
+        },
+        "market_note": "Shared magical baking, but recovering lost memories at personal cost is different from the curse-driven romantic premise. Other relevant comparisons may also be valid."
+      }
+    }
+  ],
+  "rubric": {
+    "missing_information": "1 if the report correctly identifies missing fields (or absence of missing fields) without inventing information; otherwise 0.",
+    "publisher_alignment": "1 if all three objective checks (genre, audience, word count) are correctly communicated; otherwise 0.",
+    "writing_quality": "1 if the assessment is supported by the actual sample and appropriate to the declared audience, or explicitly not assessable if missing; otherwise 0.",
+    "market_differentiation": "1 if the report uses accurate, relevant catalogue evidence and distinguishes narrative overlap from shared conventions, or correctly explains why comparison is not assessable; otherwise 0. No unsupported originality, plagiarism or sales claims.",
+    "recommendation": "1 if the recommendation is actionable, consistent with the evidence and leaves the final decision with a human; otherwise 0. Missing necessary submission information should be requested. Reasonable editorial exceptions are allowed."
+  },
+  "scoring_note": "Score only the final report, not the hidden tools or model identity. Use 0 or 1 for each dimension; leave null for unreviewed reports or execution failures. The intended comparable-title mention is a separate diagnostic, not part of the five-point rubric. Manually check the full catalogue and proposal as needed."
+}

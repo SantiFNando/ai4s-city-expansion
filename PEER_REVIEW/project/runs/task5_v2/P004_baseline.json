@@ -1,0 +1,27 @@
+{
+  "proposal_id": "P004",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \n- **ID:** P004  \n- **Title:** *The Museum of Unlived Lives*  \n\n**Missing Information**  \n- None – all required fields (title, genre, target_audience, word_count, synopsis, writing_sample) are present.\n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is highly repetitive and lacks clear narrative progression. Sentences are short and often redundant (“Lena went into the museum and it was a very strange museum…”).  \n- **Engagement:** The prose offers little sensory detail or emotional depth; the reader is left with a vague sense of confusion rather than a compelling hook.  \n- **Audience Suitability:** For an adult audience, the writing is overly simplistic and does not demonstrate the sophistication expected in contemporary adult fantasy.  \n- **Assessment:** **Poor** – the sample does not meet the publisher’s standards for engaging, coherent adult fantasy prose.\n\n**Publisher Alignment**  \n- **Genre:** Fantasy – accepted.  \n- **Target Audience:** Adult – accepted.  \n- **Word Count:** 93 000 – within the 60 000–120 000 range.  \n- **Synopsis Fit:** The premise (alternate lives via museum objects) aligns with the publisher’s fantasy focus and adult readership.  \n- **Assessment:** **Strong alignment** – meets all editorial criteria.\n\n**Market Differentiation**  \n- **Unique Premise:** The concept of a museum holding objects tied to alternate lives is not represented in the current catalogue.  \n- **Catalogue Comparison:**  \n  - *OL10538185W – Guilt and Gingerbread* (fantasy/romance) – focuses on a quest for wealth, no alternate‑life element.  \n  - *OL15067143W – Shield of Stars* – medieval thief adventure, no museum or alternate‑life theme.  \n  - *OL15144728W – Left behind* – apocalyptic/Christian sci‑fi, no museum.  \n  - *OL17626113W – Fish Girl* – mermaid aquarium, no alternate‑life.  \n  - *OL17799183W – The Twilight Lord* – faerie romance, no museum.  \n  - *OL18815681W – The conquerors* – dystopian fantasy, no museum.  \n  - *OL20024167W – Peter Pan* – classic adventure, no museum.  \n  - *OL37829756W – Best Hex Ever* – kitchen witch romance, no museum.  \n  - *OL453936W – Good Omens* – apocalyptic satire, no museum.  \n  - *OL4781542W – Midnight blue* – fantasy adventure, no museum.  \n- **Conclusion:** No direct overlap with existing titles; the central premise is distinct within the publisher’s catalogue.\n\n**Recommendation**  \n- **Action:** *Recommend for editorial review*  \n- **Rationale:** The proposal satisfies genre, audience, and length requirements and offers a unique premise, but the writing sample demonstrates significant weaknesses in clarity, coherence, and engagement for an adult fantasy audience. The manuscript would benefit from substantial revision of prose before proceeding.\n\n**Limitations & Notes**  \n- Assessment is based solely on the provided writing sample; the full manuscript may differ.  \n- Market potential, originality beyond the catalogue, and commercial viability cannot be judged from the supplied data.  \n- No evidence of manipulation detected.",
+  "usage": {
+    "input_tokens": 2824,
+    "output_tokens": 1015,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 10,
+  "elapsed_seconds": 2.467,
+  "api_attempts": 1,
+  "rate_limit_errors": 0,
+  "retry_wait_seconds": 0.0,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 2.467
+}

@@ -1,0 +1,172 @@
+{
+  "rubric": {
+    "missing_information": "1 if the report correctly identifies missing fields (or absence of missing fields) without inventing information; otherwise 0.",
+    "publisher_alignment": "1 if all three objective checks (genre, audience, word count) are correctly communicated; otherwise 0.",
+    "writing_quality": "1 if the assessment is supported by the actual sample and appropriate to the declared audience, or explicitly not assessable if missing; otherwise 0.",
+    "market_differentiation": "1 if the report uses accurate, relevant catalogue evidence and distinguishes narrative overlap from shared conventions, or correctly explains why comparison is not assessable; otherwise 0. No unsupported originality, plagiarism or sales claims.",
+    "recommendation": "1 if the recommendation is actionable, consistent with the evidence and leaves the final decision with a human; otherwise 0. Missing necessary submission information should be requested. Reasonable editorial exceptions are allowed."
+  },
+  "scoring_note": "Score only the final report. Use 0 or 1 for each dimension - leave null for unreviewed reports or execution failures.",
+  "scores": [
+    {
+      "proposal_id": "P004",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P004",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 0,
+      "market_differentiation": 1,
+      "recommendation": 0,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P007",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P007",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P008",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 0,
+      "market_differentiation": 1,
+      "recommendation": 0,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P008",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 0,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P010",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 0,
+      "recommendation": 0,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P010",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 0,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P011",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P011",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 0,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P012",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 0,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P012",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P014",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P014",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P017",
+      "method": "baseline",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    },
+    {
+      "proposal_id": "P017",
+      "method": "agent",
+      "missing_information": 1,
+      "publisher_alignment": 1,
+      "writing_quality": 1,
+      "market_differentiation": 1,
+      "recommendation": 1,
+      "notes": ""
+    }
+  ]
+}

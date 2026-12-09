@@ -1,0 +1,63 @@
+{
+  "proposal_id": "P012",
+  "model": "openai/gpt-oss-20b",
+  "status": "handover",
+  "report": "Agent execution failed (RateLimitError). Human review required.",
+  "usage": {
+    "input_tokens": 579,
+    "output_tokens": 50,
+    "model_calls": 2,
+    "usage_reports": 1
+  },
+  "elapsed_seconds": 0.911,
+  "events": [
+    {
+      "event": "start",
+      "proposal_id": "P012",
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "event": "model_call",
+      "step": 1
+    },
+    {
+      "event": "tool_call",
+      "step": 1,
+      "tool": "get_proposal",
+      "arguments": "{\"proposal_id\":\"P012\"}"
+    },
+    {
+      "event": "tool_result",
+      "step": 1,
+      "tool": "get_proposal",
+      "result": {
+        "status": "ok",
+        "proposal": {
+          "id": "P012",
+          "title": "The Unfinished Portrait",
+          "genre": "mystery",
+          "target_audience": "adult",
+          "word_count": 76000,
+          "writing_sample": "The portrait was nearly finished when the painter disappeared. A strip of bare canvas remained where the sitter's left hand ought to have been. Everything else was meticulously rendered: the folds of the jacket, the faint scar beneath the chin, the reflection of the studio window in a silver cufflink.\nInspector Vale stood close enough to smell the oil paint.\n“Don't touch anything,” said the gallery manager, unnecessarily.\n“Who is the sitter?”\n“We don't know.”\nVale turned. “You commissioned a portrait without knowing who it was of?”\nThe manager straightened the catalogue on the desk. “It was a private commission. We were only providing the space.”\nOutside, a delivery driver rang the bell and waited. Nobody moved to answer it.\nVale examined the unfinished hand again. On the floor beneath the easel lay a small piece of charcoal and a folded sheet of tracing paper. Through it she could see the outline of five fingers, each marked with a number.\nShe asked for a photograph of the painting before anyone moved it. The manager hesitated, then took out his phone.\n“Not yours,” Vale said. “Someone else's.”\nFor the first time since she had arrived, the manager looked genuinely frightened."
+        },
+        "missing_fields": [
+          "synopsis"
+        ]
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 2
+    },
+    {
+      "event": "execution_error",
+      "error_type": "RateLimitError"
+    },
+    {
+      "event": "finish",
+      "status": "handover",
+      "report": "Agent execution failed (RateLimitError). Human review required."
+    }
+  ],
+  "log_path": "runs\\20261209T141730Z_54d988bb.json"
+}

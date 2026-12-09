@@ -1,0 +1,47 @@
+{
+  "proposal_id": "P007",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \nP007 – *The Silence Between Suns*  \n\n**Missing Information**  \nNone – title, genre, target audience, word count, synopsis, and writing sample are all supplied.\n\n**Writing Quality**  \n- **Clarity & Coherence**: The sample is tightly written, with clear temporal markers (“eleven seconds”) and a logical progression from observation to action.  \n- **Engagement**: The dialogue is snappy and the tension of the signal’s timing is effectively conveyed. The brief scene hooks the reader without over‑explanation.  \n- **Audience Suitability**: The prose is straightforward and accessible to adult readers, matching the target audience. No overly complex jargon or stylistic flourishes that would alienate the intended demographic.  \n- **Overall Assessment**: The writing sample demonstrates competent, engaging prose suitable for an adult science‑fiction audience.\n\n**Publisher Alignment**  \n- **Genre**: The proposal is *science fiction*, whereas the publisher accepts only *fantasy, mystery,* or *romance*.  \n- **Target Audience**: Adult – matches the publisher’s allowed audiences.  \n- **Word Count**: 95 k words – within the 60 k–120 k range.  \n- **Synopsis**: Provides a clear, original premise involving a generation ship and a paradoxical signal.  \n- **Conclusion**: The genre mismatch is a decisive misalignment with the publisher’s editorial focus. The other criteria (audience, length, synopsis quality) are acceptable, but genre is non‑conforming.\n\n**Market Differentiation**  \n- No catalogue records are supplied, so no comparison with existing titles can be made.  \n- Therefore, market differentiation cannot be assessed.\n\n**Recommendation**  \n**Recommend passing** (i.e., reject) the submission for this publisher due to the genre mismatch.  \n\n**Reasons & Limitations**  \n- The proposal’s genre does not fit the publisher’s accepted genres.  \n- All other required fields are present and meet the publisher’s quantitative criteria.  \n- Market differentiation cannot be evaluated because the catalogue is empty; thus no assessment of originality or overlap is possible.  \n- The writing sample is strong, but that alone does not compensate for the genre incompatibility.",
+  "usage": {
+    "input_tokens": 945,
+    "output_tokens": 716,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 0,
+  "elapsed_seconds": 12.236,
+  "api_attempts": 3,
+  "rate_limit_errors": 2,
+  "retry_wait_seconds": 11.0,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 6.0
+    },
+    {
+      "attempt": 2,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 5.0
+    },
+    {
+      "attempt": 3,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 1.236
+}

@@ -1,0 +1,37 @@
+{
+  "proposal_id": "P012",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \n- **ID:** P012  \n- **Title:** *The Unfinished Portrait*  \n\n**Missing Information**  \n- Synopsis (required for full publisher‑alignment assessment).  \n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is well‑structured, with clear narrative progression and vivid sensory detail.  \n- **Engagement:** The opening mystery of the unfinished portrait hooks the reader; dialogue and atmospheric description maintain interest.  \n- **Audience Suitability:** Adult‑level prose with mature themes (art crime, investigative tension) fits the target audience.  \n- **Overall:** Strong writing quality; meets the publisher’s expectations for engaging, coherent adult mystery prose.  \n\n**Publisher Alignment**  \n- **Genre:** Mystery – accepted.  \n- **Target Audience:** Adult – accepted.  \n- **Word Count:** 76 000 – within 60 000–120 000.  \n- **Synopsis:** Missing → cannot fully confirm plot fit or thematic depth.  \n- **Assessment:** Based on available data, the proposal aligns with the publisher’s editorial focus; the missing synopsis is the only gap.  \n\n**Market Differentiation**  \n- **Unique Premise:** An unfinished portrait as the central mystery is not represented in the catalogue.  \n- **Shared Conventions:** Detective investigation, art‑related clues, and a mysterious disappearance are common to many mystery titles (e.g., *Murder Impossible* (OL16995741W), *Wild Penance* (OL15176013W), *Manic* (OL12376854W)).  \n- **Differentiation Summary:** The core concept (unfinished portrait) distinguishes it from listed works, while conventional mystery tropes provide familiar genre cues.  \n\n**Recommendation**  \n- **Request additional information** – specifically a synopsis to complete the alignment assessment.  \n\n**Reasons & Limitations**  \n- All required fields except the synopsis are present; word count and genre meet criteria.  \n- Without a synopsis, we cannot evaluate plot specifics, thematic depth, or potential overlap with existing titles beyond surface conventions.  \n- The report is limited to supplied data; no external market or originality analysis is possible.",
+  "usage": {
+    "input_tokens": 2851,
+    "output_tokens": 904,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 10,
+  "elapsed_seconds": 24.477,
+  "api_attempts": 2,
+  "rate_limit_errors": 1,
+  "retry_wait_seconds": 23.0,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 23.0
+    },
+    {
+      "attempt": 2,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 1.477
+}

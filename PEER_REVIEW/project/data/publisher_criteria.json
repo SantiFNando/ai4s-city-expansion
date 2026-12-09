@@ -1,0 +1,47 @@
+{
+  "publisher": "The Three Publisheteers",
+  "publisher_profile": {
+    "accepted_genres": [
+      "fantasy",
+      "mystery",
+      "romance"
+    ],
+    "target_audiences": [
+      "adult",
+      "young adult"
+    ],
+    "word_count": {
+      "min": 60000,
+      "max": 120000
+    }
+  },
+  "evaluation_criteria": [
+    {
+      "id": "writing_quality",
+      "description": "Evaluate the clarity, coherence, engagement and suitability of the writing for its intended audience.",
+      "required_data": [
+        "writing_sample",
+        "target_audience"
+      ]
+    },
+    {
+      "id": "publisher_alignment",
+      "description": "Evaluate whether the proposal fits the publisher's editorial focus and target readership.",
+      "required_data": [
+        "genre",
+        "target_audience",
+        "word_count",
+        "synopsis"
+      ]
+    },
+    {
+      "id": "market_differentiation",
+      "description": "Identify similarities and distinctive aspects of the proposal compared with existing published books.",
+      "required_data": [
+        "genre",
+        "synopsis",
+        "market_catalogue"
+      ]
+    }
+  ]
+}

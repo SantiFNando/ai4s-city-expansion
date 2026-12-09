@@ -1,0 +1,37 @@
+{
+  "proposal_id": "P014",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \n- **ID:** P014  \n- **Title:** *A Plus One for Sunday*  \n\n**Missing Information**  \n- None – all required fields (title, genre, target_audience, word_count, synopsis, writing_sample) are present.  \n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is generally clear but contains abrupt dialogue tags and some repetition (“‘You could have corrected her.’” appears twice). The narrative voice is conversational, fitting an adult romance.  \n- **Engagement:** The premise is intriguing, but the sample’s pacing feels uneven; the scene jumps quickly from arrival to a garden shed conversation without fully establishing stakes.  \n- **Audience Suitability:** Adult readers will find the language and themes appropriate; the tone is light‑hearted with a romantic hook.  \n\n**Publisher Alignment**  \n- **Genre:** Romance – accepted.  \n- **Target Audience:** Adult – accepted.  \n- **Word Count:** 90 k – within 60–120 k.  \n- **Synopsis:** Matches the publisher’s focus on contemporary romance with a family‑reunion setting.  \n- **Conclusion:** Meets all editorial criteria.  \n\n**Market Differentiation**  \n- **Similarities:**  \n  - *A Wedding in Wyoming* (OL15171157W) shares the core conceit of a fabricated boyfriend at a family reunion and the ensuing romantic tension.  \n- **Distinctive Aspects:**  \n  - Protagonist is a city‑based architect, not a rural or cowboy character.  \n  - The “fake boyfriend” is actually a neighbor’s brother who arrives to access a local archive, adding a research/archival subplot.  \n  - The setting is a family reunion rather than a wedding or ranch, providing a different social backdrop.  \n\n**Recommendation**  \n- **Recommend for editorial review** (with a note to probe originality).  \n\n**Reasons & Limitations**  \n- The proposal aligns with the publisher’s genre, audience, and length requirements.  \n- The writing sample shows potential but could benefit from tighter pacing and clearer dialogue attribution.  \n- The central premise closely mirrors *A Wedding in Wyoming*; further information on how the story diverges (character arcs, setting details, thematic depth) would help assess true differentiation.  \n- No external market data or plagiarism checks are available; this assessment is limited to supplied metadata and the brief sample.",
+  "usage": {
+    "input_tokens": 2964,
+    "output_tokens": 947,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 10,
+  "elapsed_seconds": 28.477,
+  "api_attempts": 2,
+  "rate_limit_errors": 1,
+  "retry_wait_seconds": 27.0,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 27.0
+    },
+    {
+      "attempt": 2,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 1.477
+}

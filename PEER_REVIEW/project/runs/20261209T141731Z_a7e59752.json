@@ -1,0 +1,45 @@
+{
+  "proposal_id": "P999",
+  "model": "openai/gpt-oss-20b",
+  "status": "invalid_request",
+  "report": "Proposal ID not found. Please correct the ID.",
+  "usage": {
+    "input_tokens": 579,
+    "output_tokens": 49,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "elapsed_seconds": 0.74,
+  "events": [
+    {
+      "event": "start",
+      "proposal_id": "P999",
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "event": "model_call",
+      "step": 1
+    },
+    {
+      "event": "tool_call",
+      "step": 1,
+      "tool": "get_proposal",
+      "arguments": "{\"proposal_id\":\"P999\"}"
+    },
+    {
+      "event": "tool_result",
+      "step": 1,
+      "tool": "get_proposal",
+      "result": {
+        "status": "not_found",
+        "proposal_id": "P999"
+      }
+    },
+    {
+      "event": "finish",
+      "status": "invalid_request",
+      "report": "Proposal ID not found. Please correct the ID."
+    }
+  ],
+  "log_path": "runs\\20261209T141731Z_a7e59752.json"
+}

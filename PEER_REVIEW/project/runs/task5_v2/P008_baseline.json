@@ -1,0 +1,37 @@
+{
+  "proposal_id": "P008",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \n- **ID:** P008  \n- **Title:** *The Lantern Keeper*  \n\n**Missing Information**  \n- None – all required fields (title, genre, target_audience, word_count, synopsis, writing_sample) are present.  \n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is generally clear but contains a few awkward constructions (“she told the lantern”) and minor grammatical slips (“the wick was dry, the glass unbroken”).  \n- **Engagement:** The narrative voice is playful and fits a YA audience; the dialogue and sensory details create a vivid setting.  \n- **Suitability for YA:** The language level and themes (friendship, village elders, spirits) are appropriate for young adults. The sample’s pacing is brisk, which is a plus for YA readers.  \n\n**Publisher Alignment**  \n| Criterion | Publisher Requirement | Proposal Status |\n|-----------|------------------------|-----------------|\n| Genre | Fantasy, Mystery, Romance | **Met** (Fantasy) |\n| Target Audience | Adult, Young Adult | **Met** (Young Adult) |\n| Word Count | 60 000–120 000 | **Not Met** (42 000) |\n| Synopsis | Short standalone novel | **Met** (synopsis describes a self‑contained story) |\n\nThe proposal fails the word‑count requirement, which is a hard constraint in the publisher’s profile. All other criteria are satisfied.\n\n**Market Differentiation**  \n- **Shared Conventions:** Like many catalogue titles, it features a young protagonist in a fantasy setting (e.g., *Fish Girl* – OL17626113W, *Shield of Stars* – OL15067143W).  \n- **Distinctive Premise:** The central conceit of lanterns that ward off wandering spirits and the plot involving reopening an abandoned passage is not present in any catalogue record. No other listed title shares this specific supernatural mechanic or plot hook.  \n- **Conclusion:** The story offers a unique angle within the fantasy‑YA space, though it shares the common trope of a young hero confronting a village‑wide mystery.\n\n**Recommendation**  \n- **Recommend passing** the proposal for editorial review, *with the caveat that it does not meet the publisher’s minimum word‑count requirement*. The manuscript could be considered if the author expands the work or if the publisher is willing to relax the word‑count rule for a short standalone.\n\n**Reasons & Limitations**  \n- The evaluation is limited to the supplied metadata and writing sample; we cannot assess originality, plagiarism, or commercial viability.  \n- The word‑count mismatch is a decisive factor under the current publisher criteria.  \n- No additional catalogue records are relevant to the central premise, so differentiation is based solely on the unique plot elements described.",
+  "usage": {
+    "input_tokens": 2790,
+    "output_tokens": 1348,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 10,
+  "elapsed_seconds": 26.844,
+  "api_attempts": 2,
+  "rate_limit_errors": 1,
+  "retry_wait_seconds": 25.0,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 25.0
+    },
+    {
+      "attempt": 2,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 1.844
+}

@@ -1,0 +1,4 @@
+openai
+scikit-learn
+pandas
+ipython

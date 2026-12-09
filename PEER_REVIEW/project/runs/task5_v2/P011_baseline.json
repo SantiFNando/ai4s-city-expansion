@@ -1,0 +1,37 @@
+{
+  "proposal_id": "P011",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \nP011 – *The Orchard of Borrowed Seasons*  \n\n**Missing Information**  \n- Writing sample (required for writing‑quality assessment)  \n\n**Writing Quality**  \n- *Unsupported assessment* – no writing sample provided, so clarity, coherence, engagement, and audience suitability cannot be evaluated.  \n\n**Publisher Alignment**  \n- **Genre**: Fantasy – accepted.  \n- **Target audience**: Adult – accepted.  \n- **Word count**: 88 000 – within 60 000–120 000.  \n- **Synopsis**: present and coherent.  \n- **Conclusion**: Meets all publisher criteria; alignment is strong.  \n\n**Market Differentiation**  \n- **Central premise**: An orchard that produces fruit from multiple seasons, allowing people to “borrow” days from their future.  \n- **Catalogue comparison**: None of the supplied titles (IDs OL10538185W, OL15067143W, OL15144728W, OL17626113W, OL17799183W, OL18815681W, OL20024167W, OL37829756W, OL453936W, OL4781542W) feature a time‑borrowing orchard or a similar mechanism.  \n- **Shared conventions**: All are fantasy works with magical elements; several involve unique magical systems (e.g., mermaid, faerie, apocalyptic prophecy).  \n- **Distinctive aspects**: The time‑borrowing orchard and its economic‑social implications are unique within the catalogue.  \n\n**Recommendation**  \n- **Request additional information**: Provide a writing sample to enable assessment of writing quality.  \n- **Proceed to editorial review** once the sample is received, as the proposal aligns well with publisher criteria and offers a distinctive premise.  \n\n**Limitations**  \n- Writing quality cannot be judged without a sample.  \n- The catalogue is limited; it cannot confirm originality beyond the supplied records.  \n- No commercial or demand analysis is possible from the data provided.",
+  "usage": {
+    "input_tokens": 2549,
+    "output_tokens": 791,
+    "model_calls": 1,
+    "usage_reports": 1
+  },
+  "candidate_count": 10,
+  "elapsed_seconds": 24.308,
+  "api_attempts": 2,
+  "rate_limit_errors": 1,
+  "retry_wait_seconds": 23.0,
+  "api_events": [
+    {
+      "attempt": 1,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "error",
+      "http_status": 429,
+      "error_type": "RateLimitError",
+      "retry_delay_seconds": 23.0
+    },
+    {
+      "attempt": 2,
+      "tool_choice": "none",
+      "missing_evidence": [],
+      "max_completion_tokens": 2000,
+      "status": "success"
+    }
+  ],
+  "active_seconds": 1.308
+}

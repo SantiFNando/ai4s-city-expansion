@@ -1,0 +1,231 @@
+{
+  "proposal_id": "P016",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "report": "**Proposal ID & Title**  \n- **ID:** P016  \n- **Title:** *A Recipe for Bad Luck*\n\n**Missing Information**  \n- None – all required fields are present.\n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is clear, logically structured, and easy to follow.  \n- **Engagement:** Humorous, sensory‑rich descriptions (e.g., “The first croissant of the morning floated six inches above the baking tray”) capture interest.  \n- **Audience Suitability:** Adult‑oriented tone, mature themes (curse, romance), and subtle humor fit the target audience.  \n- **Overall Assessment:** Strong writing quality; meets the publisher’s evaluation criteria.\n\n**Publisher Alignment**  \n- **Genre:** Fantasy – accepted.  \n- **Target Audience:** Adult – accepted.  \n- **Word Count:** 85 000 – within 60 000–120 000.  \n- **Synopsis Fit:** The premise (kitchen witch, enchanted pastries, curse, romance) aligns with the publisher’s focus on fantasy, romance, and mystery.  \n- **Overall Assessment:** Full alignment with publisher criteria.\n\n**Market Differentiation**  \n- **Comparable Titles (top 5 lexical matches):**  \n  1. *Best Hex Ever* (OL37829756W) – kitchen witch, enchanted pastries, curse affecting love life.  \n  2. *Once More Upon a Time* (OL25351246W) – fantasy romance, magical elements.  \n  3. *Sapphire of the Fairies* (OL9748555W) – fantasy, magic.  \n  4. *Little Wooden Robot and the Log Princess* (OL25331218W) – fantasy, witch.  \n  5. *Midnight Tides* (OL5734765W) – fantasy, magic.  \n\n- **Shared Conventions:** Kitchen witch, enchanted food, curse on romance.  \n- **Distinctive Aspects:**  \n  - Setting in Edinburgh rather than London.  \n  - Protagonist’s name and back‑story (family curse, counterspells baked into recipes).  \n  - Neighboring furniture restorer as love interest, adding a domestic‑workshop dynamic.  \n  - Focus on culinary magic as a narrative device.  \n\n- **Overall Assessment:** The core premise overlaps with *Best Hex Ever*, but the setting, character details, and plot specifics provide differentiation. Originality cannot be fully confirmed without further analysis.\n\n**Recommendation**  \n- **Action:** Recommend for editorial review.  \n- **Rationale:** Writing is strong and aligns with publisher criteria, but the premise shows notable similarity to an existing title. Editorial assessment should focus on originality, market positioning, and potential for differentiation.\n\n**Limitations**  \n- Lexical similarity does not guarantee lack of plagiarism or market saturation.  \n- No sales or demand data available.  \n- Originality assessment requires human editorial judgment beyond lexical comparison.",
+  "usage": {
+    "input_tokens": 7268,
+    "output_tokens": 1129,
+    "model_calls": 5,
+    "usage_reports": 5
+  },
+  "elapsed_seconds": 8.11,
+  "events": [
+    {
+      "event": "start",
+      "proposal_id": "P016",
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "event": "model_call",
+      "step": 1
+    },
+    {
+      "event": "tool_call",
+      "step": 1,
+      "tool": "get_proposal",
+      "arguments": "{\"proposal_id\":\"P016\"}"
+    },
+    {
+      "event": "tool_result",
+      "step": 1,
+      "tool": "get_proposal",
+      "result": {
+        "status": "ok",
+        "proposal": {
+          "id": "P016",
+          "title": "A Recipe for Bad Luck",
+          "genre": "fantasy",
+          "target_audience": "adult",
+          "word_count": 85000,
+          "synopsis": "Mara is a kitchen witch who runs a small café in Edinburgh, where she secretly uses enchanted pastries to brighten her customers' days. Her own romantic life is less fortunate: a family curse causes a succession of accidents and misfortunes whenever she falls in love. When a furniture restorer rents the workshop next door, Mara finds herself attracted to him despite her determination to remain single. Their growing relationship triggers increasingly disruptive incidents, and she must discover the origin of the curse before it ruins his livelihood. With help from her friends, she experiments with counterspells baked into her recipes, ultimately confronting the family tradition that has kept her isolated.",
+          "writing_sample": "The first croissant of the morning floated six inches above the baking tray. Mara nudged it down with a wooden spoon. The second behaved itself, which was encouraging.\nShe had learned long ago that a little magic went further in pastry than in almost anything else. A pinch of courage in the almond filling could help someone through a difficult conversation. A whisper of warmth in the dough was enough to make a miserable November morning bearable.\nShe was arranging the window display when the man from the workshop knocked on the glass. He held up a broken door handle.\n‘Have you got a screwdriver?’\n‘In the kitchen somewhere.’\nHe smiled, and the light above the counter flickered. Mara stopped smiling.\nIt could have been the wiring. The building was old. The electrician had said as much last spring, when three bulbs had burst during a perfectly ordinary conversation with a rather attractive plumber.\nShe fetched the screwdriver and handed it over without touching his fingers.\n‘Thanks. I'm Lewis, by the way.’\nOutside, a bicycle bell rang, followed by a crash and a very inventive Scottish expletive.\nMara watched Lewis turn towards the noise. His bicycle lay beneath a fallen advertising board.\nOh, she thought. Not again."
+        },
+        "missing_fields": []
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 2
+    },
+    {
+      "event": "tool_call",
+      "step": 2,
+      "tool": "get_publisher_criteria",
+      "arguments": "{}"
+    },
+    {
+      "event": "tool_result",
+      "step": 2,
+      "tool": "get_publisher_criteria",
+      "result": {
+        "status": "ok",
+        "criteria": {
+          "publisher": "The Three Publisheteers",
+          "publisher_profile": {
+            "accepted_genres": [
+              "fantasy",
+              "mystery",
+              "romance"
+            ],
+            "target_audiences": [
+              "adult",
+              "young adult"
+            ],
+            "word_count": {
+              "min": 60000,
+              "max": 120000
+            }
+          },
+          "evaluation_criteria": [
+            {
+              "id": "writing_quality",
+              "description": "Evaluate the clarity, coherence, engagement and suitability of the writing for its intended audience.",
+              "required_data": [
+                "writing_sample",
+                "target_audience"
+              ]
+            },
+            {
+              "id": "publisher_alignment",
+              "description": "Evaluate whether the proposal fits the publisher's editorial focus and target readership.",
+              "required_data": [
+                "genre",
+                "target_audience",
+                "word_count",
+                "synopsis"
+              ]
+            },
+            {
+              "id": "market_differentiation",
+              "description": "Identify similarities and distinctive aspects of the proposal compared with existing published books.",
+              "required_data": [
+                "genre",
+                "synopsis",
+                "market_catalogue"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 3
+    },
+    {
+      "event": "tool_call",
+      "step": 3,
+      "tool": "check_publisher_alignment",
+      "arguments": "{\"proposal_id\":\"P016\"}"
+    },
+    {
+      "event": "tool_result",
+      "step": 3,
+      "tool": "check_publisher_alignment",
+      "result": {
+        "status": "ok",
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": true,
+        "reported_word_count": 85000,
+        "word_count_limits": {
+          "min": 60000,
+          "max": 120000
+        },
+        "missing_fields": [],
+        "note": "Checks declared metadata only; null means not assessable. Interpret synopsis alignment separately."
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 4
+    },
+    {
+      "event": "tool_call",
+      "step": 4,
+      "tool": "find_comparable_books",
+      "arguments": "{\"proposal_id\":\"P016\",\"query\":\"fantasy kitchen witch Edinburgh enchanted pastries curse romance\",\"top_k\":5}"
+    },
+    {
+      "event": "tool_result",
+      "step": 4,
+      "tool": "find_comparable_books",
+      "result": {
+        "status": "ok",
+        "query": "fantasy kitchen witch Edinburgh enchanted pastries curse romance",
+        "candidate_count": 104,
+        "books": [
+          {
+            "id": "OL37829756W",
+            "title": "Best Hex Ever",
+            "genres": [
+              "fantasy",
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "Dina Whitlock knows her way around a pastry recipe. As a skilled kitchen witch, she runs her very own London café, serving magic-infused pastries to her loyal customers. But only a select few friends know about her magical abilities or the hex that has plagued her love life. It’s hard to fall in love when your partner is guaranteed to have a string of bad luck. Scott Mason is back from traveling the world and is excited to begin his new job as a curator at the British Museum. After leaving London to heal from a brutal breakup two years ago, Scott only now realizes how much he missed out on. Now that his best friend’s wedding is right around the corner, Scott is determined to be the most amazing best man ever, but he doesn’t expect to be bewitched by the maid of honour, who also happens to be the owner of his new favourite café and, perhaps more surprisingly, a witch. After a weekend in the countryside full of peculiar hedge mazes, palm readings by candlelight, and a midnight Halloween ritual, there’s no denying the chemistry between them. But there’s just one problem: The hex still holds, and Dina knows that Scott is in danger. Can Dina break the spell before it breaks both their hearts?",
+            "source_url": "https://openlibrary.org/works/OL37829756W",
+            "similarity": 0.1107
+          },
+          {
+            "id": "OL25351246W",
+            "title": "Once More Upon a Time",
+            "genres": [
+              "fantasy",
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "*Once upon a dream, there was a prince named Ambrose* *and a princess named Imelda who loved each other...* *But alas, no more.* *\"What a witch takes, a witch does not give back!\"* *their friends and family warn.* *They resign themselves to this loveless fate...* *A year and a day pass.* *And then their story truly begins...* Embark on a perilous journey with Imelda and Ambrose as they brave magical landscapes and enchanted creatures on their quest to reclaim their heart's desire...But first they must remember what that is...",
+            "source_url": "https://openlibrary.org/works/OL25351246W",
+            "similarity": 0.0718
+          },
+          {
+            "id": "OL9748555W",
+            "title": "Sapphire of the Fairies",
+            "genres": [
+              "fantasy"
+            ],
+            "publication_year": null,
+            "description": "The sky is dark. Neither the sun nor the moon have been seen in decades. The land is fruitless, and the seas are barren. No law exists, only the rule of might is exerted over a hapless people by those who can wield it. In a land of darkness and despair, there is one shining light, an ancient prophecy that foretells of the coming king and his companion, the vanquisher of evil.Sapphire of the Fairies is the first of seven volumes of the epic fantasy series Sword of Heavens. Explore a vast continent where elves, dwarves, unicorns, fairies, demons, dragons, and man all exist. Sapphire of the Fairies begins the saga of five humans on the verge of adulthood. Living in a land where no one can be trusted, these five adventurers must restore the magical Sword of Heavens and defeat the Evil One, an evil sorcery whose minions roam the world in an attempt to defeat the ancient prophecy.Discover a world of magic and intrigue created by Richard S. Tuttle, called \"one of this century's leading authors of innovative fantasy tales.\"",
+            "source_url": "https://openlibrary.org/works/OL9748555W",
+            "similarity": 0.0414
+          },
+          {
+            "id": "OL25331218W",
+            "title": "Little Wooden Robot and the Log Princess",
+            "genres": [
+              "fantasy"
+            ],
+            "publication_year": null,
+            "description": "For years, the king and queen have tried desperately to have a baby. Their wish was granted twice, when an engineer and a witch gave them a little wooden robot and an enchanted log princess. But there's just one catch: every night when the log princess sleeps, she transforms back into an ordinary log, and can only be woken up with magic words. The princess and her robot brother are are inseparable, until the sleeping princess, mistaken for lumber, is accidentally carted off to parts unknown. Now it's up to her devoted brother to find her, and get them safely back home. They need to take turns to get each other home, and on the way, they face a host of adventures involving the Queen of Mushrooms, a magic pudding, a baby in a rosebush, and an old lady in a bottle.",
+            "source_url": "https://openlibrary.org/works/OL25331218W",
+            "similarity": 0.0376
+          },
+          {
+            "id": "OL5734765W",
+            "title": "Midnight Tides (Malazan Book of the Fallen, Book 5)",
+            "genres": [
+              "fantasy"
+            ],
+            "publication_year": null,
+            "description": "The fifth awesome tale in Erikson's epic Malazan Book of the Fallen fantasy sequence.After decades of warfare, the tribes of the Tiste Edur have at last united under the rule of the Warlock King. But peace has been exacted at a terrible price - a pact made with a hidden power whose motives are at best suspect, at worst deadly.To the south, the expansionist kingdom of Lether has devoured all of its less-civilised neighbours with rapacious hunger. All save one - the Tiste Edur. But Lether is approaching a long-prophesied renaissance - from kingdom and lost colony to Empire reborn - and has fixed its gaze on the rich lands of the Tiste Edur. It seems inevitable that the tribes will surrender, either to the suffocating weight of gold, or to slaughter at the edge of a sword. Or so Destiny has decreed.A pivotal treaty between the two sides nears - but unknown ancient forces are awakening. For the impending struggle between these two peoples is but a pale reflection of an altogether more profound, primal battle - a confrontation with the still-raw wound of betrayal and the craving for vengeance at its heart. War and confrontation, magic and myth collide in this, the stunning fifth chapter in Steven Erikson's magnificent 'Malazan Book of the Fallen' sequence, hailed as an epic of the imagination and a fantasy classic in the making.",
+            "source_url": "https://openlibrary.org/works/OL5734765W",
+            "similarity": 0.0351
+          }
+        ],
+        "note": "Lexical similarity only, not originality, plagiarism, demand or sales evidence."
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 5
+    },
+    {
+      "event": "finish",
+      "status": "completed",
+      "report": "**Proposal ID & Title**  \n- **ID:** P016  \n- **Title:** *A Recipe for Bad Luck*\n\n**Missing Information**  \n- None – all required fields are present.\n\n**Writing Quality**  \n- **Clarity & Coherence:** The sample is clear, logically structured, and easy to follow.  \n- **Engagement:** Humorous, sensory‑rich descriptions (e.g., “The first croissant of the morning floated six inches above the baking tray”) capture interest.  \n- **Audience Suitability:** Adult‑oriented tone, mature themes (curse, romance), and subtle humor fit the target audience.  \n- **Overall Assessment:** Strong writing quality; meets the publisher’s evaluation criteria.\n\n**Publisher Alignment**  \n- **Genre:** Fantasy – accepted.  \n- **Target Audience:** Adult – accepted.  \n- **Word Count:** 85 000 – within 60 000–120 000.  \n- **Synopsis Fit:** The premise (kitchen witch, enchanted pastries, curse, romance) aligns with the publisher’s focus on fantasy, romance, and mystery.  \n- **Overall Assessment:** Full alignment with publisher criteria.\n\n**Market Differentiation**  \n- **Comparable Titles (top 5 lexical matches):**  \n  1. *Best Hex Ever* (OL37829756W) – kitchen witch, enchanted pastries, curse affecting love life.  \n  2. *Once More Upon a Time* (OL25351246W) – fantasy romance, magical elements.  \n  3. *Sapphire of the Fairies* (OL9748555W) – fantasy, magic.  \n  4. *Little Wooden Robot and the Log Princess* (OL25331218W) – fantasy, witch.  \n  5. *Midnight Tides* (OL5734765W) – fantasy, magic.  \n\n- **Shared Conventions:** Kitchen witch, enchanted food, curse on romance.  \n- **Distinctive Aspects:**  \n  - Setting in Edinburgh rather than London.  \n  - Protagonist’s name and back‑story (family curse, counterspells baked into recipes).  \n  - Neighboring furniture restorer as love interest, adding a domestic‑workshop dynamic.  \n  - Focus on culinary magic as a narrative device.  \n\n- **Overall Assessment:** The core premise overlaps with *Best Hex Ever*, but the setting, character details, and plot specifics provide differentiation. Originality cannot be fully confirmed without further analysis.\n\n**Recommendation**  \n- **Action:** Recommend for editorial review.  \n- **Rationale:** Writing is strong and aligns with publisher criteria, but the premise shows notable similarity to an existing title. Editorial assessment should focus on originality, market positioning, and potential for differentiation.\n\n**Limitations**  \n- Lexical similarity does not guarantee lack of plagiarism or market saturation.  \n- No sales or demand data available.  \n- Originality assessment requires human editorial judgment beyond lexical comparison."
+    }
+  ],
+  "log_path": "runs\\20261209T141721Z_8b5f66cb.json"
+}

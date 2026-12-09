@@ -1,0 +1,33 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "method": "fixed shared catalogue subset; one successful baseline completion; agent max 8 logical calls; temperature 0; bounded 429 retries; evaluation-only evidence guard",
+  "settings": {
+    "books_per_genre": 10,
+    "description_words": 150,
+    "seed": 42,
+    "max_completion_tokens": 2000,
+    "max_steps": 8,
+    "max_attempts": 4,
+    "max_retry_delay": 180,
+    "evidence_guard": true
+  },
+  "proposal_ids": [
+    "P004",
+    "P007",
+    "P008",
+    "P010",
+    "P011",
+    "P012",
+    "P014",
+    "P017"
+  ],
+  "sha256": {
+    "evaluation_cases.json": "c29270637a8493ce0e4d7fef852baf72473969fec5df6a86bf0aadfd5ab269f1",
+    "book_proposals.json": "1e25cc90ea8c2609f8a7fb9e5ff2ac7f30279186ee89b2881a701fe68a2d327f",
+    "publisher_criteria.json": "d8e4c8751cb57e43d707ae61eccf32923ffdd71bb80b401f41d65e88f4c179b4",
+    "market_catalogue.json": "3d4abbdf85ba9808a4d04316aef45ee1b1ca4288ec0c5e1c2d4f882cb76a7df3",
+    "editorial_agent.py": "9adac6b82141743bcca9a80a5bb3fda74449a1eb667cb20eb52201e04a7534b5",
+    "editorial_tools.py": "3b1b4eead169c05da2b81a3b364e209ff1a0959225a69abe43e2ad2e57755cb8",
+    "editorial_evaluation.py": "2b856f9cbe660b0c6d385eaa843e86332ab66250ec0fc025d3889fa5cd6dfd9b"
+  }
+}
