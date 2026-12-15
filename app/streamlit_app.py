@@ -27,7 +27,7 @@ import report  # noqa: E402
 import screen_cities as sc  # noqa: E402
 
 FAKE = os.environ.get("APP_FAKE_MODEL") == "1"
-DATA_FILES = {"Extended list (20 districts, simulated)": "cities_extended.json",
+DATA_FILES = {"Netherlands list (11 districts, simulated)": "cities_netherlands.json",
               "Original 7 districts (the graded cases)": "cities.json",
               "Malformed test file": "cities_malformed.json"}
 LOG_DIR = APP / "logs" / ("test-mode" if FAKE else "")  # Git-ignored; one audit file per day; test runs kept apart

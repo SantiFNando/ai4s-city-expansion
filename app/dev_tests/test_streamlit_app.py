@@ -131,22 +131,25 @@ def test_narrow_last_screening_with_tighter_income_limit(app):
     assert len(at.dataframe) == 2  # only the official tables remain
 
 
-def test_extended_list_is_the_default_and_screens_twenty(monkeypatch):
+def test_netherlands_list_is_the_default(monkeypatch):
     monkeypatch.setenv("APP_FAKE_MODEL", "1")
     at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
     at.run()
-    assert at.radio[0].value.startswith("Extended list")
-    assert len(at.multiselect[0].options) == 20
+    assert at.radio[0].value.startswith("Netherlands list")
+    assert len(at.multiselect[0].options) == 11
     click(at, "Screen")
     approved = list(at.dataframe[0].value["District"])
-    assert len(approved) == 11 and approved[:3] == ["Utrecht-Centrum", "Cologne-Ehrenfeld", "Haarlem-Centrum"]
+    assert len(approved) == 7 and approved[0] == "Utrecht, Oudegracht (city centre)"
     decisions = sorted(s.value for s in at.subheader if s.value.startswith("Your decision"))
-    assert decisions == ["Your decision: Amsterdam-Jordaan", "Your decision: Brussels-Ixelles",
-                         "Your decision: Dusseldorf-Altstadt", "Your decision: Munster-Altstadt"]
+    assert decisions == ["Your decision: Amsterdam, Jordaan", "Your decision: Zoetermeer, Stadshart (city centre)"]
 
 
-def test_extended_file_keeps_the_original_seven_unchanged():
+def test_app_list_is_dutch_only_and_graded_data_unchanged():
     base = Path(APP_FILE).parent / "data"
-    original = json.loads((base / "cities.json").read_text(encoding="utf-8"))
-    extended = json.loads((base / "cities_extended.json").read_text(encoding="utf-8"))
-    assert extended[:7] == original
+    dutch = {"Amsterdam", "Arnhem", "Eindhoven", "Groningen", "Haarlem", "Maastricht", "Nijmegen",
+             "Rotterdam", "The Hague", "Utrecht", "Zoetermeer"}
+    names = [r["city_name"] for r in json.loads((base / "cities_netherlands.json").read_text(encoding="utf-8"))]
+    assert {n.split(",")[0] for n in names} == dutch
+    graded = [r["city_name"] for r in json.loads((base / "cities.json").read_text(encoding="utf-8"))]
+    assert graded == ["Utrecht-Centrum", "Groningen-Zuid", "Rotterdam-Blaak", "Antwerp-Zuid",
+                      "Dusseldorf-Altstadt", "Eindhoven-Strijp", "Leuven-Core"]

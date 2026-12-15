@@ -24,3 +24,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Explore panel now narrows the last screening's approved list (what-if, code only, logged, in the report); 27 dev tests pass.
 - Limits section renamed Refine the shortlist, shown only after a screening, with a purpose line.
 - Added 13 simulated districts (cities_extended.json, 20 in all) as the office app's default list; graded data unchanged; 29 dev tests pass.
+- App district list now 11 Dutch districts with readable names, Zoetermeer added; graded data unchanged; 29 dev tests pass.

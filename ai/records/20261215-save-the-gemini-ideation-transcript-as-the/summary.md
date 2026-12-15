@@ -11,6 +11,7 @@
 - [T12] Santiago approved pushing the app commit. [T13] reported the app showing nothing; the log showed each new selection restarted the run while Gemini took 40 to 100 s. [T14] asked whether the first screening took 18 minutes; it took 99 s (log times are UTC). [T15] asked for a Download report button (D13) and whether the screening rules can be changed (answered: yes, in app/screen_cities.py, but the six locked cases would need rerunning; no change made).
 - [T16] Santiago asked for an 'explore other limits' panel with a restore official limits button (D14).
 - [T18] Santiago asked for the limits section to appear only after a screening, under a more suitable name, with a short purpose description (D16).
+- [T19] and [T20] Santiago approved pushes. [T21] asked for readable, more specific district names, Dutch districts only, and Zoetermeer added (D18).
 
 ## Agent choices and execution
 
@@ -41,6 +42,7 @@
 - [T17] Santiago approved pushing the report and explore commits. Santiago asked (relayed, 18:35 UTC) for the explore panel to narrow a screening after it has run: added Narrow this screening, a what-if filter on the approved list, logged and in the report (D15, check 15).
 - Renamed the section to Refine the shortlist, shown only after a screening with a Purpose line (D16, check 16).
 - Santiago asked (relayed, 18:59 UTC): 'Can you add more cities?' Added cities_extended.json with 13 more simulated districts as the app default, leaving the graded data untouched (D17, check 17).
+- Replaced the app's 20-district list with 11 Dutch districts named 'City, area', including Zoetermeer; graded cities.json untouched (D18, check 18).
 
 ## Open
 
