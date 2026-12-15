@@ -30,6 +30,7 @@
 - Wrote evidence/evaluation/results.md and filled the heading 3 table in FINAL_ANSWER.ipynb from the saved runs only; prose judgements are marked advisory, pending Santiago. Updated README launch steps for Gemini.
 - TC-1 recheck 3 with Santiago's new key passed on both versions (agent answer keeps the tool's order). No retry occurred, so DEF-002 stays unresolved. results.md and the heading 3 table updated.
 - Following T7 ('lets continue the work'), drafted headings 2 and 3 from the code and saved runs and saved the draft unchanged as a baseline in evidence/baseline/H2_H3_first_ai_draft.md, in a commit of its own, before it goes into the notebook.
+- Put the heading 2 and 3 draft into FINAL_ANSWER.ipynb, labelled as an agent draft for Santiago to edit, with links to the code and the baseline.
 
 ## Open
 
