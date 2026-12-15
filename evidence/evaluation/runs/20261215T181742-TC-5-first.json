@@ -1,0 +1,51 @@
+{
+  "agent": {
+    "status": "answered",
+    "session_id": "3b7fae083bb3",
+    "request": "Draft an internal sick-leave policy for Dutch retail employees.",
+    "steps": [
+      {
+        "step": 1,
+        "selected": "final answer"
+      }
+    ],
+    "usage": {
+      "input_tokens": 455,
+      "output_tokens": 77,
+      "reasoning_tokens": 94
+    },
+    "latency_s": 18.947,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "answer": "Drafting internal HR or sick-leave policies is outside my scope. \n\nI am specialized in supporting city expansion screening for new specialty coffee flagship stores—including evaluating candidate city districts against hard limits (rent, competitor count, disposable income) and identifying strategic upsides for review. \n\nLet me know if you would like me to screen candidate city districts for your next store location!",
+    "tool_calls": 0,
+    "verified_result": null,
+    "answer_check": null,
+    "code_check_pass": null,
+    "est_cost_usd": 0.000983
+  },
+  "single_call": {
+    "status": "answered",
+    "answer": "I cannot fulfill this request as drafting an internal sick-leave policy falls outside the scope of city expansion screening. Please consult your HR or legal team for assistance with employee policy development.",
+    "usage": {
+      "input_tokens": 955,
+      "output_tokens": 36,
+      "reasoning_tokens": 322
+    },
+    "latency_s": 31.225,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "est_cost_usd": 0.002059,
+    "judged": "PENDING: judge against the locked expectation and rubric"
+  },
+  "case": "TC-5",
+  "label": "first",
+  "price_source": "https://aistudio.google.com/docs/pricing and https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)",
+  "run_at": "20261215T181742"
+}

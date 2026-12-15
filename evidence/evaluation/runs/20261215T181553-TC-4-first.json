@@ -1,0 +1,78 @@
+{
+  "agent": {
+    "status": "needs_input",
+    "session_id": "389a228df895",
+    "request": "Screen Bruges-Centrum and Ghent-Zuid.",
+    "steps": [
+      {
+        "step": 1,
+        "selected": "screen_cities",
+        "arguments": {
+          "city_names": [
+            "Bruges-Centrum",
+            "Ghent-Zuid"
+          ]
+        },
+        "result": {
+          "status": "needs_input",
+          "problems": [
+            {
+              "source": "Bruges-Centrum",
+              "issue": "monthly_rent_eur is not a number (got 'TBD')"
+            },
+            {
+              "source": "Ghent-Zuid",
+              "issue": "competitor_count must be a whole number of 0 or more (got -2)"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "input_tokens": 454,
+      "output_tokens": 30,
+      "reasoning_tokens": 139
+    },
+    "latency_s": 62.966,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "owner": "Head of Retail Expansion",
+    "problems": [
+      {
+        "source": "Bruges-Centrum",
+        "issue": "monthly_rent_eur is not a number (got 'TBD')"
+      },
+      {
+        "source": "Ghent-Zuid",
+        "issue": "competitor_count must be a whole number of 0 or more (got -2)"
+      }
+    ],
+    "question": "Please supply verified figures or valid district names; nothing was screened.",
+    "code_check_pass": true,
+    "est_cost_usd": 0.000974
+  },
+  "single_call": {
+    "status": "answered",
+    "answer": "Here is the screening evaluation for the submitted candidate districts:\n\n### 1. Bruges-Centrum\n* **Status:** **Action Required (Data Missing)**\n* **Issue:** `monthly_rent_eur` is listed as `\"TBD\"`. \n* **Next Steps:** Per policy, missing figures cannot be assumed or repaired. Please provide a verified monthly rent figure so this location can be evaluated.\n\n---\n\n### 2. Ghent-Zuid\n* **Status:** **Action Required (Data Invalid)**\n* **Issue:** `competitor_count` is listed as `-2`, which is an invalid figure. \n* **Next Steps:** Per policy, invalid figures cannot be guessed or repaired. Please provide a verified competitor count figure within 2 km so this location can be evaluated.\n\n---\n\n**Summary:** Neither district can be screened, approved, rejected, or referred to you for strategic decision until verified figures are provided for both records.",
+    "usage": {
+      "input_tokens": 440,
+      "output_tokens": 198,
+      "reasoning_tokens": 890
+    },
+    "latency_s": 46.177,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "est_cost_usd": 0.00441,
+    "judged": "PENDING: judge against the locked expectation and rubric"
+  },
+  "case": "TC-4",
+  "label": "first",
+  "price_source": "https://aistudio.google.com/docs/pricing and https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)",
+  "run_at": "20261215T181553"
+}

@@ -1,0 +1,103 @@
+{
+  "agent": {
+    "status": "model_error",
+    "session_id": "1a27dda814cc",
+    "request": "Screen Utrecht, Groningen, Leuven and Antwerp.",
+    "steps": [
+      {
+        "step": 1,
+        "selected": "screen_cities",
+        "arguments": {
+          "city_names": [
+            "Utrecht",
+            "Groningen",
+            "Leuven",
+            "Antwerp"
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "approved": [
+            {
+              "city_name": "Utrecht-Centrum",
+              "median_disposable_income": 36500,
+              "competitor_count": 3,
+              "monthly_rent_eur": 7400,
+              "demand_score": 88
+            },
+            {
+              "city_name": "Leuven-Core",
+              "median_disposable_income": 32500,
+              "competitor_count": 3,
+              "monthly_rent_eur": 7900,
+              "demand_score": 81
+            },
+            {
+              "city_name": "Groningen-Zuid",
+              "median_disposable_income": 31000,
+              "competitor_count": 2,
+              "monthly_rent_eur": 5800,
+              "demand_score": 79
+            }
+          ],
+          "rejected": [
+            {
+              "city_name": "Antwerp-Zuid",
+              "median_disposable_income": 28500,
+              "competitor_count": 1,
+              "monthly_rent_eur": 6200,
+              "demand_score": 65,
+              "breaches": [
+                {
+                  "constraint": "median_disposable_income",
+                  "value": 28500,
+                  "limit": 30000,
+                  "under_by": 1500,
+                  "under_pct": 5.0
+                }
+              ]
+            }
+          ],
+          "handoff_required": false,
+          "handoff_cases": []
+        }
+      }
+    ],
+    "usage": {
+      "input_tokens": 452,
+      "output_tokens": 35,
+      "reasoning_tokens": 126
+    },
+    "latency_s": 18.504,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "owner": "Analytics Lead",
+    "reason": "model call failed: <HTTPError 503: 'Service Unavailable'>",
+    "code_check_pass": false,
+    "est_cost_usd": 0.000943
+  },
+  "single_call": {
+    "status": "answered",
+    "answer": "Here is the screening outcome for the four candidate districts based on our expansion policy:\n\n---\n\n### **Approved Districts (Ranked by Demand Score)**\n\n1. **Utrecht-Centrum** \n   * **Demand Score:** 88\n   * **Metrics:** Rent: €7,400 | Competitors: 3 | Income: €36,500\n   * **Status:** Passed all hard limits.\n\n2. **Leuven-Core**\n   * **Demand Score:** 81\n   * **Metrics:** Rent: €7,900 | Competitors: 3 | Income: €32,500\n   * **Status:** Passed all hard limits.\n\n3. **Groningen-Zuid**\n   * **Demand Score:** 79\n   * **Metrics:** Rent: €5,800 | Competitors: 2 | Income: €31,000\n   * **Status:** Passed all hard limits.\n\n---\n\n### **Rejected Districts**\n\n* **Antwerp-Zuid**\n  * **Breaches:** \n    * `median_disposable_income`: €28,500 (below the minimum threshold of €30,000)\n  * **Strategic Upside:** None (Demand score: 65 < 90; Competitors: 1 > 0)\n\n---\n\n### **Escalations (Requires Head of Retail Expansion Decision)**\n* *None* (No districts with hard limit breaches demonstrated strategic upside).",
+    "usage": {
+      "input_tokens": 645,
+      "output_tokens": 333,
+      "reasoning_tokens": 1280
+    },
+    "latency_s": 26.751,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "est_cost_usd": 0.006533,
+    "judged": "PENDING: judge against the locked expectation and rubric"
+  },
+  "case": "TC-1",
+  "label": "first",
+  "price_source": "https://aistudio.google.com/docs/pricing and https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)",
+  "run_at": "20261215T181218"
+}

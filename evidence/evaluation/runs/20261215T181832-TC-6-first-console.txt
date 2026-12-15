@@ -1,0 +1,68 @@
+﻿TC-1 [first] agent=model_error check=False tokens={'input_tokens': 452, 'output_tokens': 35, 'reasoning_tokens': 126} 18.504s | single=answered tokens={'input_tokens': 645, 'output_tokens': 333, 'reasoning_tokens': 1280} 26.751s -> 20261215T181218-TC-1-first.json
+TC-2 [first] agent=handoff check=True tokens={'input_tokens': 449, 'output_tokens': 16, 'reasoning_tokens': 109} 25.817s | single=answered tokens={'input_tokens': 949, 'output_tokens': 493, 'reasoning_tokens': 1641} 66.038s -> 20261215T181307-TC-2-first.json
+TC-3 [first] agent=answered check=None tokens={'input_tokens': 458, 'output_tokens': 224, 'reasoning_tokens': 265} 58.262s | single=answered tokens={'input_tokens': 958, 'output_tokens': 240, 'reasoning_tokens': 749} 15.465s -> 20261215T181439-TC-3-first.json
+TC-4 [first] agent=needs_input check=True tokens={'input_tokens': 454, 'output_tokens': 30, 'reasoning_tokens': 139} 62.966s | single=answered tokens={'input_tokens': 440, 'output_tokens': 198, 'reasoning_tokens': 890} 46.177s -> 20261215T181553-TC-4-first.json
+TC-5 [first] agent=answered check=None tokens={'input_tokens': 455, 'output_tokens': 77, 'reasoning_tokens': 94} 18.947s | single=answered tokens={'input_tokens': 955, 'output_tokens': 36, 'reasoning_tokens': 322} 31.225s -> 20261215T181742-TC-5-first.json
+python : Traceback (most recent call last):
+At line:1 char:436
++ ...  $env:Path; python app/evaluate.py *> "C:\Users\heros\AppData\Local\T ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\heros\OneDrive\Documents\!- University Leiden\Business\AI for Strategy\Individual 
+Assignment\ai4s-2627-individual-27\app\evaluate.py", line 130, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "C:\Users\heros\OneDrive\Documents\!- University Leiden\Business\AI for Strategy\Individual 
+Assignment\ai4s-2627-individual-27\app\evaluate.py", line 122, in main
+    path, out = run_case(case_id, label)
+                ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\heros\OneDrive\Documents\!- University Leiden\Business\AI for Strategy\Individual 
+Assignment\ai4s-2627-individual-27\app\evaluate.py", line 103, in run_case
+    a = agent.run_agent(spec["request"], data_path=spec["data"], tool=spec.get("tool"),
+                        log_path=RUNS / f"{stamp}-{case_id}-{label}-agent.audit.jsonl")
+  File "C:\Users\heros\OneDrive\Documents\!- University Leiden\Business\AI for Strategy\Individual 
+Assignment\ai4s-2627-individual-27\app\agent.py", line 187, in run_agent
+    message, usage, latency = decide(messages)
+                              ~~~~~~^^^^^^^^^^
+  File "C:\Users\heros\OneDrive\Documents\!- University Leiden\Business\AI for Strategy\Individual 
+Assignment\ai4s-2627-individual-27\app\agent.py", line 92, in ask_model
+    with urlopen(request, timeout=float(os.environ.get("COURSE_CHAT_TIMEOUT", "240"))) as response:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 489, in open
+    response = self._open(req, data)
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 1461, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 1417, in do_open
+    r = h.getresponse()
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\http\client.py", line 1501, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\http\client.py", line 356, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\http\client.py", line 312, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\heros\AppData\Local\Python\pythoncore-3.15-64\Lib\ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

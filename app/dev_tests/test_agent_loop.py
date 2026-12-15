@@ -91,3 +91,40 @@ def test_model_failure_is_a_stop():
     def down(msgs, tools=None):
         raise TimeoutError("no answer")
     assert agent.run_agent("x", decide=down)["status"] == "model_error"
+
+
+def test_connection_reset_is_a_stop_not_a_crash():  # DEF-001
+    def reset(msgs, tools=None):
+        raise ConnectionResetError(10054, "forcibly closed")
+    assert agent.run_agent("x", decide=reset)["status"] == "model_error"
+    assert agent.single_call("x", "[]", decide=reset)["status"] == "model_error"
+
+
+def test_ask_model_retries_transient_errors(monkeypatch):  # DEF-002
+    import io
+    from urllib.error import HTTPError
+    body = json.dumps({"choices": [{"message": {"content": "ok"}}],
+                       "usage": {"prompt_tokens": 3, "completion_tokens": 1, "total_tokens": 6}}).encode()
+    attempts = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout):
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise HTTPError(req.full_url, 503, "Service Unavailable", {}, None)
+        if len(attempts) == 2:
+            raise ConnectionResetError(10054, "reset")
+        return Resp(body)
+
+    monkeypatch.setattr(agent, "urlopen", fake_urlopen)
+    monkeypatch.setattr(agent.time, "sleep", lambda s: None)
+    monkeypatch.setenv("COURSE_CHAT_URL", "https://example.invalid/v1/chat/completions")
+    msg, usage, _ = agent.ask_model([{"role": "user", "content": "hi"}])
+    assert msg["content"] == "ok" and usage["retries"] == ["HTTP 503", "ConnectionResetError"]
+    assert usage["reasoning_tokens"] == 2

@@ -78,6 +78,10 @@ def model_settings() -> dict:
     return settings
 
 
+TRANSIENT_HTTP = {429, 500, 502, 503, 504}
+MODEL_ERRORS = (OSError, ValueError, KeyError, IndexError)  # OSError covers URLError, HTTPError, timeouts and resets
+
+
 def ask_model(messages, tools=TOOLS):
     """Return (message, usage, latency_s) from an OpenAI-style chat completions endpoint."""
     payload = {**model_settings(), "messages": messages}
@@ -89,15 +93,28 @@ def ask_model(messages, tools=TOOLS):
         headers["Authorization"] = f"Bearer {key}"
     request = Request(os.environ["COURSE_CHAT_URL"], json.dumps(payload).encode(), headers)
     started = time.perf_counter()
-    with urlopen(request, timeout=float(os.environ.get("COURSE_CHAT_TIMEOUT", "240"))) as response:
-        body = json.load(response)
+    retries = []  # transient provider errors are retried twice (DEF-002); the waits count in latency
+    for wait in (10, 30, None):
+        try:
+            with urlopen(request, timeout=float(os.environ.get("COURSE_CHAT_TIMEOUT", "240"))) as response:
+                body = json.load(response)
+            break
+        except HTTPError as exc:
+            if exc.code not in TRANSIENT_HTTP or wait is None:
+                raise
+            retries.append(f"HTTP {exc.code}")
+        except (URLError, OSError) as exc:  # dropped connections, resets, timeouts (DEF-001)
+            if wait is None:
+                raise
+            retries.append(type(exc).__name__)
+        time.sleep(wait)
     latency = time.perf_counter() - started
     usage = body.get("usage") or {}
     total, prompt, completion = (usage.get(k) for k in ("total_tokens", "prompt_tokens", "completion_tokens"))
     hidden = (total - prompt - completion) if None not in (total, prompt, completion) else None
     # Gemini reports its internal reasoning ("thinking") tokens only in total_tokens; they are billed as output.
     return body["choices"][0]["message"], {"input_tokens": prompt, "output_tokens": completion,
-                                           "reasoning_tokens": hidden}, latency
+                                           "reasoning_tokens": hidden, "retries": retries}, latency
 
 
 class AuditLog:
@@ -185,11 +202,13 @@ def run_agent(request: str, data_path: Path | str = sc.DATA_PATH, *, decide: Cal
     for step in range(1, max_steps + 1):
         try:
             message, usage, latency = decide(messages)
-        except (URLError, HTTPError, TimeoutError, ValueError, KeyError, IndexError) as exc:
+        except MODEL_ERRORS as exc:
             return finish("model_error", owner=TECHNICAL_OWNER, reason=f"model call failed: {exc!r}")
         latency_total += latency
         for k in usage_total:
             usage_total[k] += usage.get(k) or 0
+        if usage.get("retries"):
+            log.write("retry", step=step, errors=usage["retries"])
         calls = message.get("tool_calls") or []
         log.write("model", step=step, tool_calls=calls, content=message.get("content"),
                   usage=usage, latency_s=round(latency, 3))
@@ -260,7 +279,7 @@ def single_call(request: str, records_text: str, *, decide: Callable = ask_model
                 {"role": "user", "content": prompt}]
     try:
         message, usage, latency = decide(messages, tools=None)
-    except (URLError, HTTPError, TimeoutError, ValueError, KeyError, IndexError) as exc:
+    except MODEL_ERRORS as exc:
         return {"status": "model_error", "reason": repr(exc), "usage": {}, "latency_s": None}
     return {"status": "answered", "answer": message.get("content") or "", "usage": usage,
             "latency_s": round(latency, 3), "settings": model_settings(), "date": dt.date.today().isoformat()}

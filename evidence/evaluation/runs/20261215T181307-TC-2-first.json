@@ -1,0 +1,251 @@
+{
+  "agent": {
+    "status": "handoff",
+    "session_id": "d4f7d213cc7b",
+    "request": "Screen the full candidate portfolio.",
+    "steps": [
+      {
+        "step": 1,
+        "selected": "screen_cities",
+        "arguments": {
+          "city_names": null
+        },
+        "result": {
+          "status": "ok",
+          "approved": [
+            {
+              "city_name": "Utrecht-Centrum",
+              "median_disposable_income": 36500,
+              "competitor_count": 3,
+              "monthly_rent_eur": 7400,
+              "demand_score": 88
+            },
+            {
+              "city_name": "Eindhoven-Strijp",
+              "median_disposable_income": 38000,
+              "competitor_count": 4,
+              "monthly_rent_eur": 7100,
+              "demand_score": 84
+            },
+            {
+              "city_name": "Leuven-Core",
+              "median_disposable_income": 32500,
+              "competitor_count": 3,
+              "monthly_rent_eur": 7900,
+              "demand_score": 81
+            },
+            {
+              "city_name": "Groningen-Zuid",
+              "median_disposable_income": 31000,
+              "competitor_count": 2,
+              "monthly_rent_eur": 5800,
+              "demand_score": 79
+            }
+          ],
+          "rejected": [
+            {
+              "city_name": "Rotterdam-Blaak",
+              "median_disposable_income": 34000,
+              "competitor_count": 7,
+              "monthly_rent_eur": 8200,
+              "demand_score": 82,
+              "breaches": [
+                {
+                  "constraint": "monthly_rent_eur",
+                  "value": 8200,
+                  "limit": 8000,
+                  "over_by": 200,
+                  "over_pct": 2.5
+                },
+                {
+                  "constraint": "competitor_count",
+                  "value": 7,
+                  "limit": 4,
+                  "over_by": 3
+                }
+              ]
+            },
+            {
+              "city_name": "Antwerp-Zuid",
+              "median_disposable_income": 28500,
+              "competitor_count": 1,
+              "monthly_rent_eur": 6200,
+              "demand_score": 65,
+              "breaches": [
+                {
+                  "constraint": "median_disposable_income",
+                  "value": 28500,
+                  "limit": 30000,
+                  "under_by": 1500,
+                  "under_pct": 5.0
+                }
+              ]
+            }
+          ],
+          "handoff_required": true,
+          "handoff_cases": [
+            {
+              "city_name": "Dusseldorf-Altstadt",
+              "median_disposable_income": 39000,
+              "competitor_count": 0,
+              "monthly_rent_eur": 8600,
+              "demand_score": 94,
+              "upside": [
+                "demand_score 94 is at or above 90",
+                "no competitor within 2 km"
+              ],
+              "breaches": [
+                {
+                  "constraint": "monthly_rent_eur",
+                  "value": 8600,
+                  "limit": 8000,
+                  "over_by": 600,
+                  "over_pct": 7.5
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 16,
+      "reasoning_tokens": 109
+    },
+    "latency_s": 25.817,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "owner": "Head of Retail Expansion",
+    "panels": [
+      {
+        "owner": "Head of Retail Expansion",
+        "city_name": "Dusseldorf-Altstadt",
+        "question": "Approve a variance for Dusseldorf-Altstadt despite the breached limit(s), or reject it?",
+        "breaches": [
+          "Rent EUR 8,600/month vs cap EUR 8,000: +7.5% (EUR 600/month, EUR 7,200/year over)"
+        ],
+        "upside": [
+          "demand_score 94 is at or above 90",
+          "no competitor within 2 km"
+        ],
+        "trade_off": "Dusseldorf-Altstadt has strategic upside (demand_score 94 is at or above 90; no competitor within 2 km) but breaches 1 hard limit(s). The agent does not decide this.",
+        "choices": [
+          "approve variance",
+          "reject"
+        ],
+        "figures": {
+          "median_disposable_income": 39000,
+          "competitor_count": 0,
+          "monthly_rent_eur": 8600,
+          "demand_score": 94
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "city_name": "Dusseldorf-Altstadt",
+        "decision": "pending",
+        "by": "not yet decided"
+      }
+    ],
+    "screened_without_conflict": {
+      "approved": [
+        {
+          "city_name": "Utrecht-Centrum",
+          "median_disposable_income": 36500,
+          "competitor_count": 3,
+          "monthly_rent_eur": 7400,
+          "demand_score": 88
+        },
+        {
+          "city_name": "Eindhoven-Strijp",
+          "median_disposable_income": 38000,
+          "competitor_count": 4,
+          "monthly_rent_eur": 7100,
+          "demand_score": 84
+        },
+        {
+          "city_name": "Leuven-Core",
+          "median_disposable_income": 32500,
+          "competitor_count": 3,
+          "monthly_rent_eur": 7900,
+          "demand_score": 81
+        },
+        {
+          "city_name": "Groningen-Zuid",
+          "median_disposable_income": 31000,
+          "competitor_count": 2,
+          "monthly_rent_eur": 5800,
+          "demand_score": 79
+        }
+      ],
+      "rejected": [
+        {
+          "city_name": "Rotterdam-Blaak",
+          "median_disposable_income": 34000,
+          "competitor_count": 7,
+          "monthly_rent_eur": 8200,
+          "demand_score": 82,
+          "breaches": [
+            {
+              "constraint": "monthly_rent_eur",
+              "value": 8200,
+              "limit": 8000,
+              "over_by": 200,
+              "over_pct": 2.5
+            },
+            {
+              "constraint": "competitor_count",
+              "value": 7,
+              "limit": 4,
+              "over_by": 3
+            }
+          ]
+        },
+        {
+          "city_name": "Antwerp-Zuid",
+          "median_disposable_income": 28500,
+          "competitor_count": 1,
+          "monthly_rent_eur": 6200,
+          "demand_score": 65,
+          "breaches": [
+            {
+              "constraint": "median_disposable_income",
+              "value": 28500,
+              "limit": 30000,
+              "under_by": 1500,
+              "under_pct": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    "code_check_pass": true,
+    "est_cost_usd": 0.000806
+  },
+  "single_call": {
+    "status": "answered",
+    "answer": "Here is the screening evaluation for the full candidate portfolio, structured according to our expansion policy rules.\n\n---\n\n### **1. Approved Districts**\n*(Breach no hard limits; ranked by demand score, highest first)*\n\n1. **Utrecht-Centrum** — **Demand Score: 88**\n   * *Rent:* €7,400 | *Competitors:* 3 | *Income:* €36,500\n2. **Eindhoven-Strijp** — **Demand Score: 84**\n   * *Rent:* €7,100 | *Competitors:* 4 | *Income:* €38,000\n3. **Leuven-Core** — **Demand Score: 81**\n   * *Rent:* €7,900 | *Competitors:* 3 | *Income:* €32,500\n4. **Groningen-Zuid** — **Demand Score: 79**\n   * *Rent:* €5,800 | *Competitors:* 2 | *Income:* €31,000\n\n---\n\n### **2. Escalated to Head of Retail Expansion**\n*(Breaches at least one hard limit, but possesses strategic upside)*\n\n* **Dusseldorf-Altstadt**\n  * **Strategic Upside:** High demand score (94 ≥ 90) and 0 competitors within 2 km.\n  * **Hard Limit Breach:** Monthly rent exceeds threshold (€8,600 vs. max €8,000).\n  * **Action Required:** Pending your manual review and approval decision.\n\n---\n\n### **3. Rejected Districts**\n*(Breach hard limit(s) with no strategic upside)*\n\n* **Rotterdam-Blaak**\n  * **Breaches Named:**\n    1. `monthly_rent_eur` exceeds limit (€8,200 vs. max €8,000)\n    2. `competitor_count` exceeds limit (7 vs. max 4)\n* **Antwerp-Zuid**\n  * **Breaches Named:**\n    1. `median_disposable_income` below threshold (€28,500 vs. min €30,000)",
+    "usage": {
+      "input_tokens": 949,
+      "output_tokens": 493,
+      "reasoning_tokens": 1641
+    },
+    "latency_s": 66.038,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "est_cost_usd": 0.008714,
+    "judged": "PENDING: judge against the locked expectation and rubric"
+  },
+  "case": "TC-2",
+  "label": "first",
+  "price_source": "https://aistudio.google.com/docs/pricing and https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)",
+  "run_at": "20261215T181307"
+}

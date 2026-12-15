@@ -14,3 +14,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Built app/evaluate.py; smoke-tested with a fake model (not kept as evidence). Real runs wait for Santiago's model access.
 - Gemini key set by Santiago. Dev run 1 timed out (90 s limit); fixed timeout and reasoning-token capture; dev run 2 answered correctly (evidence/dev_runs/).
 - Live run kept in FINAL_ANSWER.ipynb (gemini-3.6-flash, 15 Dec 2026): tool call, handoff stop for Dusseldorf-Altstadt, decision pending.
+- Six cases run once. TC-1 agent: provider 503 -> model_error (safe stop, no answer). TC-6 agent: connection reset crashed the loop (DEF-001). Fixed DEF-001/DEF-002 (error catch, retries); rechecks next.

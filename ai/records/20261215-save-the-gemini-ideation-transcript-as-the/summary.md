@@ -5,6 +5,7 @@
 - [T1] Santiago gave the agent access to the assignment folder on their computer.
 - Santiago's later words in this session reached the agent through the project chat relay, which the extractor does not capture as turns. They are quoted verbatim in decisions D1 to D4 with their project chat message ids: commits by the agent with each push approved by Santiago (D2), work pushed to Santiago's own private repository and to the course repository only once finished (D3), Git author name SantiagoF (D4), and "Lets start the assignment. Use the project brief to advise you." (D1).
 - Santiago first did not give a sentence on the baseline, so D1 recorded the Gemini transcript as the agent's selection. Santiago then chose: Use the PROJECT_BRIEF.md as a baseline to move forward and finish this project. (D5, which supersedes D1).
+- [T2] Santiago asked the agent to try to run the cases ('Try to run'); [T3] said to tell them if they were needed; [T4] asked what was happening while the six cases ran.
 
 ## Agent choices and execution
 
@@ -22,6 +23,7 @@
 - Santiago has Gemini Pro rather than Claude API credit; proposed Gemini API free tier with gemini-3.6-flash through Google's OpenAI-compatible endpoint (D11, waiting for Santiago); added Gemini prices to the harness and raised max_tokens to 4096 because Gemini 3 models always reason.
 - Santiago saved the Gemini key in .env (the agent opened Notepad for them because File Explorer crashed on the OneDrive folder; the key was never read back). A first dev run timed out; raised the timeout and captured Gemini's hidden reasoning tokens for cost; the second dev run answered correctly (check 7).
 - Kept a real live run in FINAL_ANSWER.ipynb under heading 2: call, tool result, code-enforced handoff stop and panel for Dusseldorf-Altstadt (check 8).
+- Ran the six locked cases once (first runs kept in evidence/evaluation/runs/). TC-1's agent run stopped with model_error after a provider HTTP 503 on its second call; TC-6's agent run crashed on a connection reset before the tool was reached, so the harness exited. Opened DEF-001 and DEF-002, fixed both (catch OSError, retry transient errors), dev tests pass (check 9). The first results stay; rechecks are labelled.
 
 ## Open
 
