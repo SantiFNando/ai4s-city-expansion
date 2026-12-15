@@ -75,6 +75,27 @@ def landmarks(path: Path) -> dict:
 LANDMARKS: dict = {}
 
 
+def load_photos() -> dict:
+    """Freely licensed Wikimedia Commons photos, shown by link (never stored in the repo)."""
+    try:
+        return json.loads((APP / "data" / "district_images.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+PHOTOS = load_photos()
+
+
+def show_photo(city: str, where=st, width="stretch") -> None:
+    photo = PHOTOS.get(city)
+    if not photo:
+        return
+    lic = (f"[{photo['license']}]({photo['license_url']})" if photo.get("license_url") else photo["license"])
+    where.image(photo["image_url"], width=width, alt=photo["shows"])
+    where.caption(f"{photo['shows']}. Photo: {photo['author']}, {lic}, via "
+                  f"[Wikimedia Commons]({photo['source_page']}). Loaded from the internet.")
+
+
 def table(rows, with_breaches=False):
     out = []
     for r in rows:
@@ -154,6 +175,14 @@ if result:
         st.dataframe(table(screened.get("approved", [])) or [{"District": "none"}], hide_index=True)
         st.subheader("Rejected")
         st.dataframe(table(screened.get("rejected", []), True) or [{"District": "none"}], hide_index=True)
+        shown = [r["city_name"] for r in screened.get("approved", []) + screened.get("rejected", [])
+                 if r["city_name"] in PHOTOS]
+        if shown:
+            with st.expander(f"Photos of the screened districts ({len(shown)})"):
+                cols = st.columns(3)
+                for i, city in enumerate(shown):
+                    cols[i % 3].markdown(f"**{city}**")
+                    show_photo(city, cols[i % 3])
         if status == "answered" and result.get("answer"):
             with st.expander("The AI model's summary (the tables above come from the screening tool)"):
                 st.write(result["answer"])
@@ -174,6 +203,7 @@ if result:
         st.write(panel["question"])
         if LANDMARKS.get(city):
             st.caption("Notable places: " + ", ".join(LANDMARKS[city]))
+        show_photo(city, width=420)
         st.markdown("**Breached limits**\n" + "\n".join(f"- {b}" for b in panel["breaches"]))
         st.markdown("**Strategic upside**\n" + "\n".join(f"- {u}" for u in panel["upside"]))
         st.caption(panel["trade_off"])

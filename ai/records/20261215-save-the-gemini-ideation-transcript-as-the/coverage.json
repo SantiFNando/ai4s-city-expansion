@@ -1,9 +1,9 @@
 {
   "record_id": "20261215-save-the-gemini-ideation-transcript-as-the",
-  "summary_sha256": "e2c44fd0f35dbebfb732bf2deb003c81604e4c1a7b97ef308fb678e1aaec14f0",
-  "evidence_sha256": "089b7b479e5f452a3b7e4f84dc31bd092070c784691a9e3da379dfc8308e8661",
-  "decisions_sha256": "e689a692c4092e3b5b7db758c50fcf57954d8fae27c9f71d003ab48d080b8ecc",
-  "checks_sha256": "dd68020db29e556bf4b5c6715476e72ddccd09ca9ee969caf20195c77dacddc6",
+  "summary_sha256": "6647a1e1ae79d22db5631cdd93dc33a391ae2c96b779b12f77f7541955ddcafd",
+  "evidence_sha256": "cd86e235e12c5ea7ea7f5e57abd465b9f6731553c0f9c20d365bbe8279626e40",
+  "decisions_sha256": "7e4c630eee5ed8235e76cca0e974567a90fc5ddc64b8c8880e1c0919d9c0eef6",
+  "checks_sha256": "3515b83fcfb7afdb9ab0a53f343d4514c3f2f359e53e9a0bc09ddb929179c1aa",
   "turns": [
     {
       "turn": "T1",
@@ -91,6 +91,14 @@
     },
     {
       "turn": "T22",
+      "status": "summarized"
+    },
+    {
+      "turn": "T23",
+      "status": "summarized"
+    },
+    {
+      "turn": "T24",
       "status": "summarized"
     }
   ]

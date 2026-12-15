@@ -13,6 +13,7 @@
 - [T18] Santiago asked for the limits section to appear only after a screening, under a more suitable name, with a short purpose description (D16).
 - [T19] and [T20] Santiago approved pushes. [T21] asked for readable, more specific district names, Dutch districts only, and Zoetermeer added (D18).
 - [T22] Santiago asked to add Leiden and 2 or 3 notable businesses or organisations per district, such as a train station or mall (D19).
+- [T23] Santiago asked for an image of the city for each district; [T24] chose option 1, photos linked from Wikimedia rather than stored in the repo (D20).
 
 ## Agent choices and execution
 
@@ -45,6 +46,7 @@
 - Santiago asked (relayed, 18:59 UTC): 'Can you add more cities?' Added cities_extended.json with 13 more simulated districts as the app default, leaving the graded data untouched (D17, check 17).
 - Replaced the app's 20-district list with 11 Dutch districts named 'City, area', including Zoetermeer; graded cities.json untouched (D18, check 18).
 - Added Leiden and real landmarks per district, shown in the app and report but not used by the screening (D19, check 19).
+- Added linked Wikimedia Commons photos with credits for all 12 districts (D20, intake row, check 20).
 
 ## Open
 

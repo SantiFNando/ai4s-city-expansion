@@ -26,3 +26,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Added 13 simulated districts (cities_extended.json, 20 in all) as the office app's default list; graded data unchanged; 29 dev tests pass.
 - App district list now 11 Dutch districts with readable names, Zoetermeer added; graded data unchanged; 29 dev tests pass.
 - Added Leiden and 2 or 3 real landmarks per Dutch district (shown in app and report, not used in screening); 29 dev tests pass.
+- Added linked Wikimedia Commons photos with credits for the 12 districts; 30 dev tests pass.

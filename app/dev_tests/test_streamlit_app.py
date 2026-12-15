@@ -158,3 +158,20 @@ def test_app_list_is_dutch_only_and_graded_data_unchanged():
     graded = [r["city_name"] for r in json.loads((base / "cities.json").read_text(encoding="utf-8"))]
     assert graded == ["Utrecht-Centrum", "Groningen-Zuid", "Rotterdam-Blaak", "Antwerp-Zuid",
                       "Dusseldorf-Altstadt", "Eindhoven-Strijp", "Leuven-Core"]
+
+
+def test_photos_have_credits_and_show_after_screening(monkeypatch):
+    base = Path(APP_FILE).parent / "data"
+    photos = json.loads((base / "district_images.json").read_text(encoding="utf-8"))
+    names = {r["city_name"] for r in json.loads((base / "cities_netherlands.json").read_text(encoding="utf-8"))}
+    assert set(photos) == names
+    for p in photos.values():
+        assert p["image_url"].split("/")[2].endswith(".wikimedia.org") and "?" not in p["image_url"]
+        assert p["author"] and p["license"] and p["source_page"].startswith("https://commons.wikimedia.org/")
+    monkeypatch.setenv("APP_FAKE_MODEL", "1")
+    at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
+    at.run()
+    click(at, "Screen")
+    assert not at.exception
+    assert any(e.label.startswith("Photos of the screened districts (10)") for e in at.expander)
+    assert any("Wikimedia Commons" in c.value and "Photo:" in c.value for c in at.caption)
