@@ -27,6 +27,9 @@ import report  # noqa: E402
 import screen_cities as sc  # noqa: E402
 
 FAKE = os.environ.get("APP_FAKE_MODEL") == "1"
+DATA_FILES = {"Extended list (20 districts, simulated)": "cities_extended.json",
+              "Original 7 districts (the graded cases)": "cities.json",
+              "Malformed test file": "cities_malformed.json"}
 LOG_DIR = APP / "logs" / ("test-mode" if FAKE else "")  # Git-ignored; one audit file per day; test runs kept apart
 
 
@@ -89,10 +92,10 @@ with st.sidebar:
         "A district with upside that breaks a rule is never approved or rejected by the agent: "
         "it comes to you.")
     with st.expander("Test settings"):
-        data_choice = st.radio("Candidate data", ["Candidate list (cities.json)", "Malformed test file"], index=0)
+        data_choice = st.radio("Candidate data", list(DATA_FILES), index=0)
         simulate_failure = st.checkbox("Simulate a database failure")
 
-data_path = APP / "data" / ("cities.json" if data_choice.startswith("Candidate") else "cities_malformed.json")
+data_path = APP / "data" / DATA_FILES[data_choice]
 options = candidate_names(data_path)
 chosen = st.multiselect("Districts to screen (leave empty for all candidates)", options)
 request = (f"Screen {', '.join(chosen)}." if chosen else "Screen the full candidate portfolio.")

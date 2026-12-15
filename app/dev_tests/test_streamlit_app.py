@@ -16,6 +16,7 @@ def app(monkeypatch, tmp_path):
     monkeypatch.setenv("APP_FAKE_MODEL", "1")
     at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
     at.run()
+    at.radio[0].set_value("Original 7 districts (the graded cases)").run()  # exact expectations below
     return at
 
 
@@ -128,3 +129,24 @@ def test_narrow_last_screening_with_tighter_income_limit(app):
     click(at, "Restore official limits")
     assert at.number_input(key="explore-income_min_eur").value == 30000
     assert len(at.dataframe) == 2  # only the official tables remain
+
+
+def test_extended_list_is_the_default_and_screens_twenty(monkeypatch):
+    monkeypatch.setenv("APP_FAKE_MODEL", "1")
+    at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
+    at.run()
+    assert at.radio[0].value.startswith("Extended list")
+    assert len(at.multiselect[0].options) == 20
+    click(at, "Screen")
+    approved = list(at.dataframe[0].value["District"])
+    assert len(approved) == 11 and approved[:3] == ["Utrecht-Centrum", "Cologne-Ehrenfeld", "Haarlem-Centrum"]
+    decisions = sorted(s.value for s in at.subheader if s.value.startswith("Your decision"))
+    assert decisions == ["Your decision: Amsterdam-Jordaan", "Your decision: Brussels-Ixelles",
+                         "Your decision: Dusseldorf-Altstadt", "Your decision: Munster-Altstadt"]
+
+
+def test_extended_file_keeps_the_original_seven_unchanged():
+    base = Path(APP_FILE).parent / "data"
+    original = json.loads((base / "cities.json").read_text(encoding="utf-8"))
+    extended = json.loads((base / "cities_extended.json").read_text(encoding="utf-8"))
+    assert extended[:7] == original

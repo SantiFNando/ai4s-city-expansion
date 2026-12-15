@@ -40,6 +40,7 @@
 - Added a keyword-only limits argument to screen_cities (not in the model's schema; defaults are the official limits) and the Explore other limits panel with Restore official limits (D14, check 14).
 - [T17] Santiago approved pushing the report and explore commits. Santiago asked (relayed, 18:35 UTC) for the explore panel to narrow a screening after it has run: added Narrow this screening, a what-if filter on the approved list, logged and in the report (D15, check 15).
 - Renamed the section to Refine the shortlist, shown only after a screening with a Purpose line (D16, check 16).
+- Santiago asked (relayed, 18:59 UTC): 'Can you add more cities?' Added cities_extended.json with 13 more simulated districts as the app default, leaving the graded data untouched (D17, check 17).
 
 ## Open
 
