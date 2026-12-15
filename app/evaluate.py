@@ -91,7 +91,8 @@ def cost_usd(model, usage):
     price = PRICES.get(model)
     if not price or usage.get("input_tokens") is None:
         return None
-    return round((usage["input_tokens"] * price[0] + (usage.get("output_tokens") or 0) * price[1]) / 1e6, 6)
+    billed_out = (usage.get("output_tokens") or 0) + (usage.get("reasoning_tokens") or 0)  # thinking is billed as output
+    return round((usage["input_tokens"] * price[0] + billed_out * price[1]) / 1e6, 6)
 
 
 def run_case(case_id, label):

@@ -89,12 +89,15 @@ def ask_model(messages, tools=TOOLS):
         headers["Authorization"] = f"Bearer {key}"
     request = Request(os.environ["COURSE_CHAT_URL"], json.dumps(payload).encode(), headers)
     started = time.perf_counter()
-    with urlopen(request, timeout=90) as response:
+    with urlopen(request, timeout=float(os.environ.get("COURSE_CHAT_TIMEOUT", "240"))) as response:
         body = json.load(response)
     latency = time.perf_counter() - started
     usage = body.get("usage") or {}
-    return body["choices"][0]["message"], {
-        "input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}, latency
+    total, prompt, completion = (usage.get(k) for k in ("total_tokens", "prompt_tokens", "completion_tokens"))
+    hidden = (total - prompt - completion) if None not in (total, prompt, completion) else None
+    # Gemini reports its internal reasoning ("thinking") tokens only in total_tokens; they are billed as output.
+    return body["choices"][0]["message"], {"input_tokens": prompt, "output_tokens": completion,
+                                           "reasoning_tokens": hidden}, latency
 
 
 class AuditLog:
@@ -168,7 +171,7 @@ def run_agent(request: str, data_path: Path | str = sc.DATA_PATH, *, decide: Cal
     settings = {k: v for k, v in model_settings().items()}
     log.write("start", request=request, settings=settings, date=dt.date.today().isoformat())
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": request}]
-    steps, usage_total, latency_total = [], {"input_tokens": 0, "output_tokens": 0}, 0.0
+    steps, usage_total, latency_total = [], {"input_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0}, 0.0
     last_ok = None
 
     def finish(status, **extra):

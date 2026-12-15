@@ -57,7 +57,7 @@ def test_completable_task_answers_and_checks_ranking():
     r = agent.run_agent("Screen four", decide=fake)
     assert r["status"] == "answered" and r["tool_calls"] == 1
     assert r["answer_check"]["all_named_in_order"] is True
-    assert r["usage"] == {"input_tokens": 200, "output_tokens": 40}
+    assert r["usage"] == {"input_tokens": 200, "output_tokens": 40, "reasoning_tokens": 0}
 
 
 def test_answer_that_reorders_is_flagged():
