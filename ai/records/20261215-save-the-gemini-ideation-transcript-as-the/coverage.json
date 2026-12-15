@@ -1,7 +1,7 @@
 {
   "record_id": "20261215-save-the-gemini-ideation-transcript-as-the",
-  "summary_sha256": "682136fac59cf1eced02c0cbbd85da8416ac72b9370c1582e49b68a840d22b03",
-  "evidence_sha256": "5706e56a1a151b455065accd7e3ab608cf4a51b1f919a0bbe82d04d729e2fc75",
+  "summary_sha256": "e2abc57221cc551ac96f1fa71201f3b43ab2e6b25188c4aa5af90bcb285dc085",
+  "evidence_sha256": "cd9c8133cbc4b32e7c9ea6b6426f47e83aa68d6e82f090d3703786404e8a3c9f",
   "decisions_sha256": "696a3e0d8f49395408dad175ba5986f6717e93b5f71c6be0af1a156b28026a07",
   "checks_sha256": "a58fae3f7d617ad99153955616bcdbcbdf3fcad3a83725a360c4079a7c5e9fca",
   "turns": [

@@ -13,12 +13,22 @@ For example, your coding agent may choose a lookup implementation. You check whe
 
 ## Run the submitted app
 
-Replace these prompts with instructions tested from a fresh copy.
+**City expansion screening agent.** It screens candidate city districts for a fictional coffee chain's Head of Retail Expansion against three hard limits (rent, competitors, income), ranks the districts that pass, and stops in code to hand any high-upside district that breaks a limit to that person. All district figures are simulated (`app/data/README.md`).
 
-- **Install and launch.** [Requirements, exact commands or notebook cells, and any local configuration. Keep keys outside Git.]
-- **Try it.** [One input, the result to expect and how to interpret it.]
-- **Runs and evidence.** [Where to find a real run, the six-case comparison, and the fresh-copy check. Label saved replays.]
-- **Starting version.** [What you changed in the course agent notebook.]
+- **Install and launch.**
+  1. Python 3.10 or later. From the repository root: `python -m pip install jupyter pytest` (the app itself uses only the standard library).
+  2. Get a free Gemini API key at https://aistudio.google.com/apikey. Create a file named `.env` in the repository root (Git ignores it) with:
+     ```
+     COURSE_CHAT_URL=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+     COURSE_CHAT_MODEL=gemini-3.6-flash
+     COURSE_CHAT_KEY=your-key
+     ```
+     Any OpenAI-compatible chat completions endpoint with function tools works the same way (for example the course endpoint, if one is provided).
+  3. Check the tool and loop without any model call: `python -m pytest app/dev_tests -q` (16 tests).
+  4. Open `FINAL_ANSWER.ipynb` in Jupyter (`python -m jupyter notebook`) and run the cell under heading 2. Free-tier calls take about 20 to 80 seconds each.
+- **Try it.** In Python from the `app` folder: `import agent; r = agent.run_agent("Screen Dusseldorf, Utrecht and Rotterdam.", human=agent.ask_human_input)`. Expect one `screen_cities` call, Utrecht-Centrum approved, Rotterdam-Blaak rejected (rent +2.5%, 3 competitors over), and a stop with a handoff panel for Dusseldorf-Altstadt (rent EUR 8,600 vs cap EUR 8,000, +7.5%; demand 94; no competitors). You type approve or reject and your name; the choice is logged. `r["status"]` is one of `answered`, `handoff`, `needs_input`, `tool_error`, `model_error`, `step_limit`.
+- **Runs and evidence.** The live run is kept in `FINAL_ANSWER.ipynb` (heading 2) with its audit log in `evidence/runs/`. The six fixed cases are in `evidence/evaluation/cases_locked.md`, committed before any run; `python app/evaluate.py` runs them, and each run is saved, never overwritten, in `evidence/evaluation/runs/`. Dev runs are in `evidence/dev_runs/`.
+- **Starting version.** Kept from `app/COURSE_AGENT.ipynb`: the urllib model adapter and its `COURSE_CHAT_*` variables, the `function_tool` helper, the step-limited loop with one tool call per step, and the code-built handoff. Changed: `locate_kit` replaced by `screen_cities` (`app/screen_cities.py`); `report_shelf`/`refer_to_lead` replaced by stops enforced in code (handoff, needs_input, tool_error); token and latency capture; a handoff panel built from the tool's numbers; a typed handoff decision that is logged; a JSONL audit log; a single-call comparison version (`app/agent.py`).
 
 ## Hand-in
 
