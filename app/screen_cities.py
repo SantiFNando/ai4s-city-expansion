@@ -114,30 +114,38 @@ def match_names(requested: list, records: list) -> tuple[list, list]:
     return chosen, problems
 
 
-def _assess(record: dict) -> tuple[list, list]:
+OFFICIAL_LIMITS = {"rent_cap_eur": RENT_CAP_EUR, "competitor_cap": COMPETITOR_CAP,
+                   "income_min_eur": INCOME_MIN_EUR, "demand_upside": DEMAND_UPSIDE}
+
+
+def _assess(record: dict, limits: dict | None = None) -> tuple[list, list]:
+    lim = {**OFFICIAL_LIMITS, **(limits or {})}
+    rent_cap, comp_cap = lim["rent_cap_eur"], lim["competitor_cap"]
+    income_min, demand_up = lim["income_min_eur"], lim["demand_upside"]
     rent, comps = record["monthly_rent_eur"], record["competitor_count"]
     income, demand = record["median_disposable_income"], record["demand_score"]
     breaches = []
-    if rent > RENT_CAP_EUR:
-        breaches.append({"constraint": "monthly_rent_eur", "value": rent, "limit": RENT_CAP_EUR,
-                         "over_by": rent - RENT_CAP_EUR,
-                         "over_pct": round((rent - RENT_CAP_EUR) / RENT_CAP_EUR * 100, 2)})
-    if comps > COMPETITOR_CAP:
-        breaches.append({"constraint": "competitor_count", "value": comps, "limit": COMPETITOR_CAP,
-                         "over_by": comps - COMPETITOR_CAP})
-    if income < INCOME_MIN_EUR:
-        breaches.append({"constraint": "median_disposable_income", "value": income, "limit": INCOME_MIN_EUR,
-                         "under_by": INCOME_MIN_EUR - income,
-                         "under_pct": round((INCOME_MIN_EUR - income) / INCOME_MIN_EUR * 100, 2)})
+    if rent > rent_cap:
+        breaches.append({"constraint": "monthly_rent_eur", "value": rent, "limit": rent_cap,
+                         "over_by": rent - rent_cap,
+                         "over_pct": round((rent - rent_cap) / rent_cap * 100, 2)})
+    if comps > comp_cap:
+        breaches.append({"constraint": "competitor_count", "value": comps, "limit": comp_cap,
+                         "over_by": comps - comp_cap})
+    if income < income_min:
+        breaches.append({"constraint": "median_disposable_income", "value": income, "limit": income_min,
+                         "under_by": income_min - income,
+                         "under_pct": round((income_min - income) / income_min * 100, 2)})
     upside = []
-    if demand >= DEMAND_UPSIDE:
-        upside.append(f"demand_score {demand} is at or above {DEMAND_UPSIDE}")
+    if demand >= demand_up:
+        upside.append(f"demand_score {demand} is at or above {demand_up}")
     if comps == ZERO_COMPETITORS_UPSIDE:
         upside.append("no competitor within 2 km")
     return breaches, upside
 
 
-def screen_cities(city_names: list | None = None, data_path: Path | str = DATA_PATH) -> str:
+def screen_cities(city_names: list | None = None, data_path: Path | str = DATA_PATH, *,
+                  limits: dict | None = None) -> str:
     """Screen candidates and return a JSON string.
 
     status "ok": approved (ranked by demand_score, highest first, then name), rejected
@@ -146,6 +154,8 @@ def screen_cities(city_names: list | None = None, data_path: Path | str = DATA_P
     status "error": the candidate data could not be read.
 
     data_path is not offered to the model; the agent harness binds it.
+    limits is not offered to the model either: only the office app's exploration panel
+    passes it, and None (the default) means the official limits.
     """
     if city_names is not None and not isinstance(city_names, list):
         return _json({"status": "needs_input",
@@ -172,7 +182,7 @@ def screen_cities(city_names: list | None = None, data_path: Path | str = DATA_P
 
     approved, rejected, handoff = [], [], []
     for record in selected:
-        breaches, upside = _assess(record)
+        breaches, upside = _assess(record, limits)
         row = {k: record[k] for k in ("city_name", *NUMERIC_FIELDS)}
         if breaches and upside:  # Rule A: never silently drop or approve an upside conflict
             handoff.append({**row, "upside": upside, "breaches": breaches})

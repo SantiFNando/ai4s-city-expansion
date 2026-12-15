@@ -90,3 +90,28 @@ def test_report_for_needs_input_lists_problems(app):
     log = sorted((Path(APP_FILE).parent / "logs" / "test-mode").glob("*.audit.jsonl"))[-1]
     page = report.build_report_html(log, session)
     assert "data needs checking" in page and "Nothing was screened" in page
+
+
+def test_explore_changes_outcomes_then_restore_official(app):
+    at = app
+    at.number_input(key="explore-rent_cap_eur").set_value(9000).run()
+    click(at, "Explore with these limits")
+    assert not at.exception
+    assert any("EXPLORATION with changed limits" in i.value and "official 8,000, explored 9,000" in i.value
+               for i in at.info)
+    table = at.dataframe[0].value
+    row = table[table["District"] == "Dusseldorf-Altstadt"].iloc[0]
+    assert row["Official limits"] == "your decision" and row["Explored limits"] == "approved"
+    assert row["Changed"] == "yes"
+    assert "result" not in at.session_state  # the official screening was never run or replaced
+    click(at, "Restore official limits")
+    assert at.number_input(key="explore-rent_cap_eur").value == 8000
+    assert not at.dataframe
+
+
+def test_tool_default_limits_are_official():
+    import sys
+    sys.path.insert(0, str(Path(APP_FILE).parent))
+    import screen_cities as sc
+    assert sc.screen_cities(None) == sc.screen_cities(None, limits=dict(sc.OFFICIAL_LIMITS))
+    assert list(sc.TOOL_SCHEMA["parameters"]["properties"]) == ["city_names"]  # the model cannot set limits

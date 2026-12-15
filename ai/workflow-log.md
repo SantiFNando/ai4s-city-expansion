@@ -20,3 +20,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Pushed 14 commits to origin (Santiago approved). New API key from Santiago; TC-1 recheck 3 passed on both versions.
 - Built app/streamlit_app.py (office web app) on the same agent; 4 interface tests with a scripted model; one live test passed (evidence/runs/20261215-app-live-test.audit.jsonl).
 - Added a Download report (HTML) button to the office app, built from the audit log with no model call; 24 dev tests pass.
+- Added an Explore other limits panel (code only, no model call, logged as exploration) with a Restore official limits button; 26 dev tests pass.

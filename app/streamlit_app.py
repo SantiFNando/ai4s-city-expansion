@@ -171,3 +171,62 @@ if result:
                         "human_decision", city_name=city, decision=label, by=who.strip())
                     st.session_state["decided"][city] = {"decision": label, "by": who.strip()}
                     st.rerun()
+
+
+# ---- Explore other limits: a what-if screen in code only, never the official result ----
+EXPLORE_KEYS = {"rent_cap_eur": ("Rent cap (EUR/month, at most)", 500),
+                "competitor_cap": ("Competitors within 2 km (at most)", 1),
+                "income_min_eur": ("Median income (EUR, at least)", 1000),
+                "demand_upside": ("Demand score counted as upside (at or above)", 1)}
+
+
+def restore_official_limits():
+    for key in EXPLORE_KEYS:
+        st.session_state[f"explore-{key}"] = sc.OFFICIAL_LIMITS[key]
+    st.session_state.pop("explore_result", None)
+
+
+for key in EXPLORE_KEYS:
+    st.session_state.setdefault(f"explore-{key}", sc.OFFICIAL_LIMITS[key])
+
+st.divider()
+with st.expander("Explore other limits (what-if, not the official screening)"):
+    st.caption("Try other limits on the same districts. This runs the screening rules in code only, with no AI "
+               "call. Results here are marked as exploration, are logged as such, and never replace the official "
+               "screening or the decisions above.")
+    cols = st.columns(4)
+    for col, (key, (label, step)) in zip(cols, EXPLORE_KEYS.items()):
+        col.number_input(label, min_value=0, step=step, key=f"explore-{key}")
+    limits = {key: int(st.session_state[f"explore-{key}"]) for key in EXPLORE_KEYS}
+    changed = {k: (sc.OFFICIAL_LIMITS[k], v) for k, v in limits.items() if v != sc.OFFICIAL_LIMITS[k]}
+    b1, b2 = st.columns(2)
+    b2.button("Restore official limits", on_click=restore_official_limits)
+    if b1.button("Explore with these limits"):
+        explored = json.loads(sc.screen_cities(chosen or None, data_path, limits=limits))
+        official = json.loads(sc.screen_cities(chosen or None, data_path))
+        agent.AuditLog(log_path(), "explore-" + dt.datetime.now().strftime("%H%M%S")).write(
+            "exploration", request=request, limits=limits, official_limits=sc.OFFICIAL_LIMITS,
+            output=explored, note="what-if only; not an official screening")
+        st.session_state["explore_result"] = {"explored": explored, "official": official, "changed": changed}
+
+    ex = st.session_state.get("explore_result")
+    if ex:
+        if ex["changed"]:
+            st.info("EXPLORATION with changed limits: " + "; ".join(
+                f"{EXPLORE_KEYS[k][0]}: official {a:,}, explored {b:,}" for k, (a, b) in ex["changed"].items()))
+        else:
+            st.info("These are the official limits: the exploration matches the official screening.")
+        explored = ex["explored"]
+        if explored.get("status") != "ok":
+            st.error("The data needs checking first; nothing was explored.")
+        else:
+            def outcome(result):
+                out = {r["city_name"]: "approved" for r in result.get("approved", [])}
+                out.update({r["city_name"]: "rejected" for r in result.get("rejected", [])})
+                out.update({r["city_name"]: "your decision" for r in result.get("handoff_cases", [])})
+                return out
+            before, after = outcome(ex["official"]), outcome(explored)
+            st.dataframe([{"District": name, "Official limits": before.get(name, ""),
+                           "Explored limits": after[name],
+                           "Changed": "yes" if before.get(name) != after[name] else ""}
+                          for name in sorted(after)], hide_index=True)
