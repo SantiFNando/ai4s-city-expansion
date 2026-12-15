@@ -55,6 +55,7 @@
 - Put the heading 1 draft and the heading 4 structure into FINAL_ANSWER.ipynb, labelled for Santiago to edit, with links to the decisions, cases, results and baseline.
 - Santiago approved the push of three commits (relayed 21:21 UTC: 'yes go ahead') and accepted the four cost assumptions (relayed 21:42 UTC: 'i think these numbers are all good already'); placeholder labels removed in heading 4 (D22).
 - Santiago set the manual screening time at 20 minutes (relayed 21:44 UTC, quoted in D23), replacing the agent's proposed 60; manual comparison added to heading 4.
+- Santiago revised the manual screening time to 30 minutes (relayed 21:45 UTC: 'lets change it to 30 mins per screening'; D24 supersedes D23); heading 4 now USD 1,560 by hand against about USD 468 with the agent.
 
 ## Open
 
