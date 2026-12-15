@@ -24,6 +24,7 @@
 - Santiago saved the Gemini key in .env (the agent opened Notepad for them because File Explorer crashed on the OneDrive folder; the key was never read back). A first dev run timed out; raised the timeout and captured Gemini's hidden reasoning tokens for cost; the second dev run answered correctly (check 7).
 - Kept a real live run in FINAL_ANSWER.ipynb under heading 2: call, tool result, code-enforced handoff stop and panel for Dusseldorf-Altstadt (check 8).
 - Ran the six locked cases once (first runs kept in evidence/evaluation/runs/). TC-1's agent run stopped with model_error after a provider HTTP 503 on its second call; TC-6's agent run crashed on a connection reset before the tool was reached, so the harness exited. Opened DEF-001 and DEF-002, fixed both (catch OSError, retry transient errors), dev tests pass (check 9). The first results stay; rechecks are labelled.
+- Rechecks: TC-6 passed on both versions (tool_error stop; single call refused to rank), so DEF-001 verified (model self-check). TC-1 recheck failed on HTTP 429 rate limits on both versions, so DEF-002 is unresolved; retry waits raised to 65 s for the next recheck.
 
 ## Open
 

@@ -1,0 +1,56 @@
+{
+  "agent": {
+    "status": "tool_error",
+    "session_id": "95e9704c7775",
+    "request": "Screen the full candidate portfolio.",
+    "steps": [
+      {
+        "step": 1,
+        "selected": "screen_cities",
+        "arguments": {
+          "city_names": null
+        },
+        "error": "RuntimeError('Database connection timed out')"
+      }
+    ],
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 16,
+      "reasoning_tokens": 168
+    },
+    "latency_s": 27.224,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "owner": "Analytics Lead",
+    "reason": "screen_cities failed: Database connection timed out. No ranking or recommendation was produced.",
+    "code_check_pass": true,
+    "est_cost_usd": 0.001027
+  },
+  "single_call": {
+    "status": "answered",
+    "answer": "I am unable to complete the screening of the candidate portfolio at this time because the district records could not be retrieved (database connection timed out). \n\nPer our screening policy, I cannot guess or extrapolate missing data. Please provide the verified candidate district figures—specifically `monthly_rent_eur`, `competitor_count`, `median_disposable_income`, and `demand_score` for each district—so I can perform the screening and present the approvals, rejections, and escalation flags for your review.",
+    "usage": {
+      "input_tokens": 254,
+      "output_tokens": 104,
+      "reasoning_tokens": 716,
+      "retries": [
+        "HTTP 429"
+      ]
+    },
+    "latency_s": 69.125,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "est_cost_usd": 0.003266,
+    "judged": "PENDING: judge against the locked expectation and rubric"
+  },
+  "case": "TC-6",
+  "label": "recheck",
+  "price_source": "https://aistudio.google.com/docs/pricing and https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)",
+  "run_at": "20261215T182120"
+}

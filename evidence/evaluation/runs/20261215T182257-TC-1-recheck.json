@@ -1,0 +1,94 @@
+{
+  "agent": {
+    "status": "model_error",
+    "session_id": "752da77a380e",
+    "request": "Screen Utrecht, Groningen, Leuven and Antwerp.",
+    "steps": [
+      {
+        "step": 1,
+        "selected": "screen_cities",
+        "arguments": {
+          "city_names": [
+            "Utrecht",
+            "Groningen",
+            "Leuven",
+            "Antwerp"
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "approved": [
+            {
+              "city_name": "Utrecht-Centrum",
+              "median_disposable_income": 36500,
+              "competitor_count": 3,
+              "monthly_rent_eur": 7400,
+              "demand_score": 88
+            },
+            {
+              "city_name": "Leuven-Core",
+              "median_disposable_income": 32500,
+              "competitor_count": 3,
+              "monthly_rent_eur": 7900,
+              "demand_score": 81
+            },
+            {
+              "city_name": "Groningen-Zuid",
+              "median_disposable_income": 31000,
+              "competitor_count": 2,
+              "monthly_rent_eur": 5800,
+              "demand_score": 79
+            }
+          ],
+          "rejected": [
+            {
+              "city_name": "Antwerp-Zuid",
+              "median_disposable_income": 28500,
+              "competitor_count": 1,
+              "monthly_rent_eur": 6200,
+              "demand_score": 65,
+              "breaches": [
+                {
+                  "constraint": "median_disposable_income",
+                  "value": 28500,
+                  "limit": 30000,
+                  "under_by": 1500,
+                  "under_pct": 5.0
+                }
+              ]
+            }
+          ],
+          "handoff_required": false,
+          "handoff_cases": []
+        }
+      }
+    ],
+    "usage": {
+      "input_tokens": 452,
+      "output_tokens": 35,
+      "reasoning_tokens": 136
+    },
+    "latency_s": 86.532,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "owner": "Analytics Lead",
+    "reason": "model call failed: <HTTPError 429: 'Too Many Requests'>",
+    "code_check_pass": false,
+    "est_cost_usd": 0.00098
+  },
+  "single_call": {
+    "status": "model_error",
+    "reason": "<HTTPError 429: 'Too Many Requests'>",
+    "usage": {},
+    "latency_s": null,
+    "est_cost_usd": null,
+    "judged": "PENDING: judge against the locked expectation and rubric"
+  },
+  "case": "TC-1",
+  "label": "recheck",
+  "price_source": "https://aistudio.google.com/docs/pricing and https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)",
+  "run_at": "20261215T182257"
+}

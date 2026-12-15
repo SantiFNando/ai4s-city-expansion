@@ -93,8 +93,9 @@ def ask_model(messages, tools=TOOLS):
         headers["Authorization"] = f"Bearer {key}"
     request = Request(os.environ["COURSE_CHAT_URL"], json.dumps(payload).encode(), headers)
     started = time.perf_counter()
-    retries = []  # transient provider errors are retried twice (DEF-002); the waits count in latency
-    for wait in (10, 30, None):
+    retries = []  # transient provider errors are retried (DEF-002); the waits count in latency
+    waits = (65, 65, None)  # free-tier quotas are per minute, so wait past the minute (DEF-002 recheck 1 failed at 10 s/30 s)
+    for wait in waits:
         try:
             with urlopen(request, timeout=float(os.environ.get("COURSE_CHAT_TIMEOUT", "240"))) as response:
                 body = json.load(response)
