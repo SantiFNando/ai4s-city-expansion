@@ -136,10 +136,13 @@ def test_netherlands_list_is_the_default(monkeypatch):
     at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
     at.run()
     assert at.radio[0].value.startswith("Netherlands list")
-    assert len(at.multiselect[0].options) == 11
+    assert len(at.multiselect[0].options) == 12
     click(at, "Screen")
     approved = list(at.dataframe[0].value["District"])
-    assert len(approved) == 7 and approved[0] == "Utrecht, Oudegracht (city centre)"
+    assert len(approved) == 8 and approved[0] == "Utrecht, Oudegracht (city centre)"
+    assert "Leiden, Haarlemmerstraat (city centre)" in approved
+    places = at.dataframe[0].value["Notable places"]
+    assert "Dom Tower" in places.iloc[0]
     decisions = sorted(s.value for s in at.subheader if s.value.startswith("Your decision"))
     assert decisions == ["Your decision: Amsterdam, Jordaan", "Your decision: Zoetermeer, Stadshart (city centre)"]
 
@@ -147,8 +150,10 @@ def test_netherlands_list_is_the_default(monkeypatch):
 def test_app_list_is_dutch_only_and_graded_data_unchanged():
     base = Path(APP_FILE).parent / "data"
     dutch = {"Amsterdam", "Arnhem", "Eindhoven", "Groningen", "Haarlem", "Maastricht", "Nijmegen",
-             "Rotterdam", "The Hague", "Utrecht", "Zoetermeer"}
-    names = [r["city_name"] for r in json.loads((base / "cities_netherlands.json").read_text(encoding="utf-8"))]
+             "Rotterdam", "The Hague", "Utrecht", "Zoetermeer", "Leiden"}
+    rows = json.loads((base / "cities_netherlands.json").read_text(encoding="utf-8"))
+    names = [r["city_name"] for r in rows]
+    assert all(2 <= len(r["landmarks"]) <= 3 for r in rows)
     assert {n.split(",")[0] for n in names} == dutch
     graded = [r["city_name"] for r in json.loads((base / "cities.json").read_text(encoding="utf-8"))]
     assert graded == ["Utrecht-Centrum", "Groningen-Zuid", "Rotterdam-Blaak", "Antwerp-Zuid",

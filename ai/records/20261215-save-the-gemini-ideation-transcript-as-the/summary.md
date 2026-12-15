@@ -12,6 +12,7 @@
 - [T16] Santiago asked for an 'explore other limits' panel with a restore official limits button (D14).
 - [T18] Santiago asked for the limits section to appear only after a screening, under a more suitable name, with a short purpose description (D16).
 - [T19] and [T20] Santiago approved pushes. [T21] asked for readable, more specific district names, Dutch districts only, and Zoetermeer added (D18).
+- [T22] Santiago asked to add Leiden and 2 or 3 notable businesses or organisations per district, such as a train station or mall (D19).
 
 ## Agent choices and execution
 
@@ -43,6 +44,7 @@
 - Renamed the section to Refine the shortlist, shown only after a screening with a Purpose line (D16, check 16).
 - Santiago asked (relayed, 18:59 UTC): 'Can you add more cities?' Added cities_extended.json with 13 more simulated districts as the app default, leaving the graded data untouched (D17, check 17).
 - Replaced the app's 20-district list with 11 Dutch districts named 'City, area', including Zoetermeer; graded cities.json untouched (D18, check 18).
+- Added Leiden and real landmarks per district, shown in the app and report but not used by the screening (D19, check 19).
 
 ## Open
 

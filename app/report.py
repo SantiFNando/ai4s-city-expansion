@@ -28,23 +28,28 @@ def _e(value) -> str:
     return html.escape(str(value))
 
 
-def _rows(rows, breaches=False) -> str:
+def _rows(rows, breaches=False, places=None) -> str:
     if not rows:
         return "<p><em>None.</em></p>"
     head = ["District", "Demand score", "Rent (EUR/month)", "Competitors (2 km)", "Median income (EUR)"]
+    places = places or {}
+    if any(places.get(r["city_name"]) for r in rows):
+        head.append("Notable places")
     if breaches:
         head.append("Breached limits")
     out = ["<table><tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>"]
     for r in rows:
         cells = [r["city_name"], r["demand_score"], f"{r['monthly_rent_eur']:,}", r["competitor_count"],
                  f"{r['median_disposable_income']:,}"]
+        if "Notable places" in head:
+            cells.append(", ".join(places.get(r["city_name"]) or []))
         if breaches:
             cells.append("; ".join(f"{b['constraint']} {b['value']:,} vs limit {b['limit']:,}" for b in r.get("breaches", [])))
         out.append("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in cells) + "</tr>")
     return "\n".join(out) + "</table>"
 
 
-def build_report_html(log_path: Path, session_id: str) -> str:
+def build_report_html(log_path: Path, session_id: str, places: dict | None = None) -> str:
     events = session_events(log_path, session_id)
     if not events:
         raise ValueError(f"no audit events for session {session_id}")
@@ -82,8 +87,8 @@ th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a
     if tool:
         parts.append(f"<p class='note'>Tool call: screen_cities({_e(json.dumps(tool.get('arguments', {})))})</p>")
     if result.get("status") == "ok":
-        parts.append("<h2>Approved, ranked by demand score</h2>" + _rows(result.get("approved", [])))
-        parts.append("<h2>Rejected</h2>" + _rows(result.get("rejected", []), breaches=True))
+        parts.append("<h2>Approved, ranked by demand score</h2>" + _rows(result.get("approved", []), places=places))
+        parts.append("<h2>Rejected</h2>" + _rows(result.get("rejected", []), breaches=True, places=places))
         for case in result.get("handoff_cases", []):
             d = decisions.get(case["city_name"], {})
             decided = d.get("decision", "pending")

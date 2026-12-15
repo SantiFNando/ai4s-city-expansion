@@ -63,12 +63,26 @@ def log_path() -> Path:
     return LOG_DIR / f"{dt.date.today().isoformat()}.audit.jsonl"
 
 
+def landmarks(path: Path) -> dict:
+    """Real places in each district, for orientation only; the screening never uses them."""
+    try:
+        return {r["city_name"]: r.get("landmarks") or [] for r in json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(r, dict) and "city_name" in r}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+LANDMARKS: dict = {}
+
+
 def table(rows, with_breaches=False):
     out = []
     for r in rows:
         row = {"District": r["city_name"], "Demand score": r["demand_score"],
                "Rent (EUR/month)": r["monthly_rent_eur"], "Competitors (2 km)": r["competitor_count"],
                "Median income (EUR)": r["median_disposable_income"]}
+        if LANDMARKS.get(r["city_name"]):
+            row["Notable places"] = ", ".join(LANDMARKS[r["city_name"]])
         if with_breaches:
             row["Breached limits"] = "; ".join(
                 f"{b['constraint']}: {b['value']} vs {b['limit']}" for b in r.get("breaches", []))
@@ -97,6 +111,7 @@ with st.sidebar:
 
 data_path = APP / "data" / DATA_FILES[data_choice]
 options = candidate_names(data_path)
+LANDMARKS = landmarks(data_path)
 chosen = st.multiselect("Districts to screen (leave empty for all candidates)", options)
 request = (f"Screen {', '.join(chosen)}." if chosen else "Screen the full candidate portfolio.")
 st.text(f"Request sent to the agent: {request}")
@@ -147,7 +162,7 @@ if result:
                     st.warning("The summary does not keep the tool's ranking: rely on the tables.")
 
     try:
-        page = report.build_report_html(log_path(), result["session_id"])
+        page = report.build_report_html(log_path(), result["session_id"], LANDMARKS)
         st.download_button("Download report (HTML)", page, file_name=f"screening-report-{result['session_id']}.html",
                            mime="text/html", help="Built from the audit log, with no AI call. Includes any decision recorded below once you make it.")
     except (OSError, ValueError) as exc:
@@ -157,6 +172,8 @@ if result:
         city = panel["city_name"]
         st.subheader(f"Your decision: {city}")
         st.write(panel["question"])
+        if LANDMARKS.get(city):
+            st.caption("Notable places: " + ", ".join(LANDMARKS[city]))
         st.markdown("**Breached limits**\n" + "\n".join(f"- {b}" for b in panel["breaches"]))
         st.markdown("**Strategic upside**\n" + "\n".join(f"- {u}" for u in panel["upside"]))
         st.caption(panel["trade_off"])
