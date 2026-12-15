@@ -62,3 +62,31 @@ def test_subset_answers_without_handoff(app):
     assert list(at.dataframe[0].value["District"]) == ["Utrecht-Centrum"]
     assert list(at.dataframe[1].value["District"]) == ["Antwerp-Zuid"]
     assert not [s for s in at.subheader if s.value.startswith("Your decision")]
+
+
+def test_report_includes_results_and_recorded_decision(app):
+    import sys
+    sys.path.insert(0, str(Path(APP_FILE).parent))
+    import report
+    at = app
+    click(at, "Screen")
+    at.text_input(key="who-Dusseldorf-Altstadt").input("Test user, HRE").run()
+    click(at, "Approve variance")
+    session = at.session_state["result"]["session_id"]
+    log = Path(APP_FILE).parent / "logs" / "test-mode"
+    page = report.build_report_html(sorted(log.glob("*.audit.jsonl"))[-1], session)
+    assert "Utrecht-Centrum" in page and "Antwerp-Zuid" in page
+    assert "Decision: approve variance</strong>. By: Test user, HRE" in page
+    assert "monthly_rent_eur: 8,600 vs limit 8,000 (+7.5%)" in page
+    assert at.get("download_button")
+
+
+def test_report_for_needs_input_lists_problems(app):
+    import report
+    at = app
+    at.radio[0].set_value("Malformed test file").run()
+    click(at, "Screen")
+    session = at.session_state["result"]["session_id"]
+    log = sorted((Path(APP_FILE).parent / "logs" / "test-mode").glob("*.audit.jsonl"))[-1]
+    page = report.build_report_html(log, session)
+    assert "data needs checking" in page and "Nothing was screened" in page

@@ -23,6 +23,7 @@ APP = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP))
 
 import agent  # noqa: E402
+import report  # noqa: E402
 import screen_cities as sc  # noqa: E402
 
 FAKE = os.environ.get("APP_FAKE_MODEL") == "1"
@@ -140,6 +141,13 @@ if result:
                 check = result.get("answer_check") or {}
                 if check and not check.get("all_named_in_order"):
                     st.warning("The summary does not keep the tool's ranking: rely on the tables.")
+
+    try:
+        page = report.build_report_html(log_path(), result["session_id"])
+        st.download_button("Download report (HTML)", page, file_name=f"screening-report-{result['session_id']}.html",
+                           mime="text/html", help="Built from the audit log, with no AI call. Includes any decision recorded below once you make it.")
+    except (OSError, ValueError) as exc:
+        st.caption(f"Report unavailable: {exc}")
 
     for panel in result.get("panels", []):
         city = panel["city_name"]
