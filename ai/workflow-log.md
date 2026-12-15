@@ -18,3 +18,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Recheck TC-6 passed (DEF-001 verified). Recheck TC-1 hit free-tier 429 (DEF-002 unresolved); retry waits raised to 65 s.
 - TC-1 recheck 2: 429 again; cause is the Gemini free-tier daily cap (20 requests/day for gemini-3.6-flash), resets ~09:00 CET 16 Dec.
 - Pushed 14 commits to origin (Santiago approved). New API key from Santiago; TC-1 recheck 3 passed on both versions.
+- Built app/streamlit_app.py (office web app) on the same agent; 4 interface tests with a scripted model; one live test passed (evidence/runs/20261215-app-live-test.audit.jsonl).

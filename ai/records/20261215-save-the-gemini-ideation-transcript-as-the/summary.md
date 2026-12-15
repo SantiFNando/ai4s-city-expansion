@@ -7,6 +7,7 @@
 - Santiago first did not give a sentence on the baseline, so D1 recorded the Gemini transcript as the agent's selection. Santiago then chose: Use the PROJECT_BRIEF.md as a baseline to move forward and finish this project. (D5, which supersedes D1).
 - [T2] Santiago asked the agent to try to run the cases ('Try to run'); [T3] said to tell them if they were needed; [T4] asked what was happening while the six cases ran.
 - [T5] Santiago approved pushing the 14 commits and asked when the free tier refreshes; [T6] asked whether another key on the same account gives more quota; [T7] confirmed the new key was in .env and asked to continue.
+- [T8] Santiago approved pushing the 3 newer commits. [T9] questioned the 1.5-hour estimate for an office app; [T10] asked for tests without Gemini calls; [T11] directed: build the Streamlit web app and do only one full live test at the end (D12).
 
 ## Agent choices and execution
 
@@ -31,6 +32,7 @@
 - TC-1 recheck 3 with Santiago's new key passed on both versions (agent answer keeps the tool's order). No retry occurred, so DEF-002 stays unresolved. results.md and the heading 3 table updated.
 - Following T7 ('lets continue the work'), drafted headings 2 and 3 from the code and saved runs and saved the draft unchanged as a baseline in evidence/baseline/H2_H3_first_ai_draft.md, in a commit of its own, before it goes into the notebook.
 - Put the heading 2 and 3 draft into FINAL_ANSWER.ipynb, labelled as an agent draft for Santiago to edit, with links to the code and the baseline.
+- Built the Streamlit office app on the unchanged agent (D12), tested it with a scripted model (check 11), turned off Streamlit's usage statistics and bound it to localhost after the first launch showed it sending statistics and listening on all addresses, then ran one full live test (check 12).
 
 ## Open
 

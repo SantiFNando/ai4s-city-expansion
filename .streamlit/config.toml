@@ -1,0 +1,7 @@
+# The app runs on this computer only and sends no usage statistics to Streamlit.
+[server]
+address = "localhost"
+port = 8501
+
+[browser]
+gatherUsageStats = false

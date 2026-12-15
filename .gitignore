@@ -26,3 +26,6 @@ workspace/shared/
 venv/
 node_modules/
 .streamlit/secrets.toml
+
+# Office app audit logs (real use); evidence copies go in evidence/
+app/logs/

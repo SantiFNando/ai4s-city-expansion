@@ -1,0 +1,64 @@
+"""Interface tests for the Streamlit app with the scripted model (APP_FAKE_MODEL=1, no API calls).
+
+These test the interface only; they are not runs of the six final cases.
+"""
+import json
+from pathlib import Path
+
+import pytest
+
+st_testing = pytest.importorskip("streamlit.testing.v1")
+APP_FILE = str(Path(__file__).resolve().parent.parent / "streamlit_app.py")
+
+
+@pytest.fixture
+def app(monkeypatch, tmp_path):
+    monkeypatch.setenv("APP_FAKE_MODEL", "1")
+    at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
+    at.run()
+    return at
+
+
+def click(at, label):
+    next(b for b in at.button if b.label == label).click().run()
+
+
+def test_full_portfolio_shows_tables_and_handoff_then_logs_decision(app, tmp_path, monkeypatch):
+    at = app
+    assert any("TEST MODE" in w.value for w in at.warning)
+    click(at, "Screen")
+    assert not at.exception
+    headers = [s.value for s in at.subheader]
+    assert "Approved, ranked by demand score" in headers and "Your decision: Dusseldorf-Altstadt" in headers
+    approved = at.dataframe[0].value
+    assert list(approved["District"]) == ["Utrecht-Centrum", "Eindhoven-Strijp", "Leuven-Core", "Groningen-Zuid"]
+    click(at, "Reject")  # no name yet
+    assert any("enter your name" in w.value for w in at.warning)
+    at.text_input(key="who-Dusseldorf-Altstadt").input("Test user, HRE").run()
+    click(at, "Reject")
+    assert any("Recorded: reject by Test user, HRE" in s.value for s in at.success)
+
+
+def test_malformed_file_stops_with_needs_input(app):
+    at = app
+    at.radio[0].set_value("Malformed test file").run()
+    click(at, "Screen")
+    assert any("data needs checking" in e.value for e in at.error)
+    assert not [s for s in at.subheader if s.value.startswith("Approved")]
+
+
+def test_simulated_failure_stops_with_tool_error(app):
+    at = app
+    at.checkbox[0].check().run()
+    click(at, "Screen")
+    assert any("tool_error" in e.value for e in at.error)
+    assert not [s for s in at.subheader if s.value.startswith("Approved")]
+
+
+def test_subset_answers_without_handoff(app):
+    at = app
+    at.multiselect[0].set_value(["Utrecht-Centrum", "Antwerp-Zuid"]).run()
+    click(at, "Screen")
+    assert list(at.dataframe[0].value["District"]) == ["Utrecht-Centrum"]
+    assert list(at.dataframe[1].value["District"]) == ["Antwerp-Zuid"]
+    assert not [s for s in at.subheader if s.value.startswith("Your decision")]
