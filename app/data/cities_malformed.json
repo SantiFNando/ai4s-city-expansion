@@ -1,0 +1,4 @@
+[
+  {"city_name": "Bruges-Centrum", "population_density": 3000, "median_disposable_income": 33000, "competitor_count": 2, "monthly_rent_eur": "TBD", "demand_score": 77, "notes": "Historic centre."},
+  {"city_name": "Ghent-Zuid", "population_density": 3500, "median_disposable_income": 31500, "competitor_count": -2, "monthly_rent_eur": 6500, "demand_score": 70, "notes": "Mixed residential area."}
+]

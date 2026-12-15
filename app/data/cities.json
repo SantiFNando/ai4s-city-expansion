@@ -1,0 +1,9 @@
+[
+  {"city_name": "Utrecht-Centrum", "population_density": 4500, "median_disposable_income": 36500, "competitor_count": 3, "monthly_rent_eur": 7400, "demand_score": 88, "notes": "Student and young-professional area with high footfall."},
+  {"city_name": "Groningen-Zuid", "population_density": 3100, "median_disposable_income": 31000, "competitor_count": 2, "monthly_rent_eur": 5800, "demand_score": 79, "notes": "Residential and student mix with steady foot traffic."},
+  {"city_name": "Rotterdam-Blaak", "population_density": 5200, "median_disposable_income": 34000, "competitor_count": 7, "monthly_rent_eur": 8200, "demand_score": 82, "notes": "Central market-hall district with dense hospitality."},
+  {"city_name": "Antwerp-Zuid", "population_density": 4100, "median_disposable_income": 28500, "competitor_count": 1, "monthly_rent_eur": 6200, "demand_score": 65, "notes": "Mixed residential and office area."},
+  {"city_name": "Dusseldorf-Altstadt", "population_density": 4800, "median_disposable_income": 39000, "competitor_count": 0, "monthly_rent_eur": 8600, "demand_score": 94, "notes": "Historic old town with high tourist and office footfall."},
+  {"city_name": "Eindhoven-Strijp", "population_density": 3800, "median_disposable_income": 38000, "competitor_count": 4, "monthly_rent_eur": 7100, "demand_score": 84, "notes": "Former industrial site converted to a tech and design district."},
+  {"city_name": "Leuven-Core", "population_density": 3400, "median_disposable_income": 32500, "competitor_count": 3, "monthly_rent_eur": 7900, "demand_score": 81, "notes": "University town centre."}
+]

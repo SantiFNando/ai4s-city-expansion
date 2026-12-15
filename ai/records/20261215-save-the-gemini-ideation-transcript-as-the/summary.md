@@ -13,6 +13,8 @@
 - Copied PROJECT_BRIEF.md unchanged to evidence/baseline/ as the project baseline (D5, IN-002, check 3), and kept the Gemini ideation transcript (IN-001, check 1) and the ideation log (IN-003) beside it as earlier material, with a README note that the Gemini Google Doc was not kept and is not rebuilt.
 - Set the repository-local Git author and remotes as Santiago chose (D2, D3, D4).
 
+- Built the simulated data files, app/screen_cities.py and eight dev tests from the baseline brief's reference (D6); dev tests pass on first run (check 4). The tool applies Rule A provisionally (D7, a proposal waiting for Santiago).
+
 ## Open
 
 - Model access (course endpoint or Claude), handoff Rule A or B, widget buttons or input(), and the heading 4 usage and review assumptions are Santiago's decisions and are still open.

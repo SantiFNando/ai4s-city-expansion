@@ -8,3 +8,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Agent commits, Santiago approves each push. Author SantiagoF.
 - Saved PROJECT_BRIEF.md unchanged as the project baseline in evidence/baseline/ (Santiago's choice, IN-002), with the Gemini ideation transcript (IN-001) and ideation log (IN-003) as earlier material. The Gemini Google Doc was not kept.
 - Next: Santiago's open decisions (model access, handoff rule, handoff input style, heading 4 assumptions); then lock the six cases.
+- Built app/screen_cities.py, simulated data in app/data/ and 8 dev tests in app/dev_tests/ (all pass). Rule A applied provisionally until Santiago chooses.
