@@ -29,3 +29,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Added linked Wikimedia Commons photos with credits for the 12 districts; 30 dev tests pass.
 - Downloaded report now includes small credited district photos; 31 dev tests pass.
 - Fresh-clone test and key scan passed; README test count fixed; app explains a missing .env; heading 2 draft mentions the app.
+- Headings 1 and 4: first drafts saved as baseline and put in the notebook (heading 4 as structure and placeholder cost table; argument reserved to Santiago).

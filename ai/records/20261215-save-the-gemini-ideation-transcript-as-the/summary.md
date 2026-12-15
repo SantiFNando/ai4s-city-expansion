@@ -52,6 +52,7 @@
 - Report now shows each district's photo small (120 px in tables, 200 px in decision boxes) with its credit (check 21).
 - Santiago asked (relayed, 21:10 UTC) to finish their own project before heading 5. Ran a fresh-clone test and key scan (check 22): fixed the README test count and made the app explain a missing .env instead of failing; added one sentence on the app to the heading 2 draft (D21).
 - Santiago, project chat 21:18 UTC (cmsg_01RdEzPKkSQiVDjjKU9d39S3FJcCy9H75qMZiuPVVQRJJh, relayed): 'lets do heading 1 and 4'. Drafted heading 1 in full and heading 4 as structure, measured numbers and a placeholder cost calculation only, because the brief reserves heading 4's reasoning to Santiago; saved unchanged as the baseline in evidence/baseline/H1_H4_first_ai_draft.md in a commit of its own.
+- Put the heading 1 draft and the heading 4 structure into FINAL_ANSWER.ipynb, labelled for Santiago to edit, with links to the decisions, cases, results and baseline.
 
 ## Open
 
