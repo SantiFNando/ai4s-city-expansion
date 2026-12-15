@@ -109,7 +109,7 @@ th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a
         dropped = "".join(f"<li>{_e(d['city_name'])}: " + _e("; ".join(
             f"{b['constraint']} {b['value']:,} vs your limit {b['limit']:,}" for b in d.get("breaches", []))) + "</li>"
             for d in narrowing.get("dropped", []))
-        parts.append(f"""<h2>Narrowing with other limits (what-if, not official)</h2>
+        parts.append(f"""<h2>Shortlist refined with stricter limits (what-if, not official)</h2>
 <p class="note">Applied by the user at {_e(narrowing['at'])} (UTC) to the approved list above, in code only.
 It does not change the official result or any decision.</p>
 <p>Limits changed: {_e(changed or 'none (official limits)')}</p>

@@ -22,3 +22,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Added a Download report (HTML) button to the office app, built from the audit log with no model call; 24 dev tests pass.
 - Added an Explore other limits panel (code only, no model call, logged as exploration) with a Restore official limits button; 26 dev tests pass.
 - Explore panel now narrows the last screening's approved list (what-if, code only, logged, in the report); 27 dev tests pass.
+- Limits section renamed Refine the shortlist, shown only after a screening, with a purpose line.

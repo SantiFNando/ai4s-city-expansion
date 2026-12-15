@@ -10,6 +10,7 @@
 - [T8] Santiago approved pushing the 3 newer commits. [T9] questioned the 1.5-hour estimate for an office app; [T10] asked for tests without Gemini calls; [T11] directed: build the Streamlit web app and do only one full live test at the end (D12).
 - [T12] Santiago approved pushing the app commit. [T13] reported the app showing nothing; the log showed each new selection restarted the run while Gemini took 40 to 100 s. [T14] asked whether the first screening took 18 minutes; it took 99 s (log times are UTC). [T15] asked for a Download report button (D13) and whether the screening rules can be changed (answered: yes, in app/screen_cities.py, but the six locked cases would need rerunning; no change made).
 - [T16] Santiago asked for an 'explore other limits' panel with a restore official limits button (D14).
+- [T18] Santiago asked for the limits section to appear only after a screening, under a more suitable name, with a short purpose description (D16).
 
 ## Agent choices and execution
 
@@ -38,6 +39,7 @@
 - Added app/report.py and a Download report (HTML) button built from the audit log only (D13, check 13); a sample report from the real live session is in evidence/runs/20261215-app-live-test-report.html.
 - Added a keyword-only limits argument to screen_cities (not in the model's schema; defaults are the official limits) and the Explore other limits panel with Restore official limits (D14, check 14).
 - [T17] Santiago approved pushing the report and explore commits. Santiago asked (relayed, 18:35 UTC) for the explore panel to narrow a screening after it has run: added Narrow this screening, a what-if filter on the approved list, logged and in the report (D15, check 15).
+- Renamed the section to Refine the shortlist, shown only after a screening with a Purpose line (D16, check 16).
 
 ## Open
 

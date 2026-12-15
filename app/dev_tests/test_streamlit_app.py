@@ -92,21 +92,13 @@ def test_report_for_needs_input_lists_problems(app):
     assert "data needs checking" in page and "Nothing was screened" in page
 
 
-def test_explore_changes_outcomes_then_restore_official(app):
+def test_refine_section_only_after_a_screening(app):
     at = app
-    at.number_input(key="explore-rent_cap_eur").set_value(9000).run()
-    click(at, "Explore with these limits")
-    assert not at.exception
-    assert any("WHAT-IF with changed limits" in i.value and "official 8,000, yours 9,000" in i.value
-               for i in at.info)
-    table = at.dataframe[0].value
-    row = table[table["District"] == "Dusseldorf-Altstadt"].iloc[0]
-    assert row["Official limits"] == "your decision" and row["Your limits"] == "approved"
-    assert row["Changed"] == "yes"
-    assert "result" not in at.session_state  # the official screening was never run or replaced
-    click(at, "Restore official limits")
-    assert at.number_input(key="explore-rent_cap_eur").value == 8000
-    assert not at.dataframe
+    assert not [s for s in at.subheader if s.value == "Refine the shortlist"]
+    assert not [b for b in at.button if b.label == "Refine shortlist"]
+    click(at, "Screen")
+    assert [s for s in at.subheader if s.value == "Refine the shortlist"]
+    assert any("Purpose:" in m.value for m in at.markdown)
 
 
 def test_tool_default_limits_are_official():
@@ -123,7 +115,7 @@ def test_narrow_last_screening_with_tighter_income_limit(app):
     click(at, "Screen")
     official_before = list(at.dataframe[0].value["District"])
     at.number_input(key="explore-income_min_eur").set_value(33000).run()
-    click(at, "Narrow this screening")
+    click(at, "Refine shortlist")
     assert not at.exception
     assert list(at.dataframe[0].value["District"]) == official_before  # official table unchanged
     assert list(at.dataframe[2].value["District"]) == ["Utrecht-Centrum", "Eindhoven-Strijp"]
@@ -131,7 +123,7 @@ def test_narrow_last_screening_with_tighter_income_limit(app):
     session = at.session_state["result"]["session_id"]
     log = sorted((Path(APP_FILE).parent / "logs" / "test-mode").glob("*.audit.jsonl"))[-1]
     page = report.build_report_html(log, session)
-    assert "Narrowing with other limits (what-if, not official)" in page
+    assert "Shortlist refined with stricter limits (what-if, not official)" in page
     assert "income_min_eur 30,000 to 33,000" in page and "Still approved: Utrecht-Centrum, Eindhoven-Strijp" in page
     click(at, "Restore official limits")
     assert at.number_input(key="explore-income_min_eur").value == 30000
