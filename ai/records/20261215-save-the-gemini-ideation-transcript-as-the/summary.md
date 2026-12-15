@@ -14,6 +14,7 @@
 - Set the repository-local Git author and remotes as Santiago chose (D2, D3, D4).
 
 - Built the simulated data files, app/screen_cities.py and eight dev tests from the baseline brief's reference (D6); dev tests pass on first run (check 4). The tool applies Rule A provisionally (D7, a proposal waiting for Santiago).
+- Locked the six final cases and the TC-3/TC-5 rubric in evidence/evaluation/cases_locked.md before any loop or model call (D8).
 
 ## Open
 
