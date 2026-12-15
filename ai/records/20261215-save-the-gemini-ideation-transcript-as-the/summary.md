@@ -54,6 +54,7 @@
 - Santiago, project chat 21:18 UTC (cmsg_01RdEzPKkSQiVDjjKU9d39S3FJcCy9H75qMZiuPVVQRJJh, relayed): 'lets do heading 1 and 4'. Drafted heading 1 in full and heading 4 as structure, measured numbers and a placeholder cost calculation only, because the brief reserves heading 4's reasoning to Santiago; saved unchanged as the baseline in evidence/baseline/H1_H4_first_ai_draft.md in a commit of its own.
 - Put the heading 1 draft and the heading 4 structure into FINAL_ANSWER.ipynb, labelled for Santiago to edit, with links to the decisions, cases, results and baseline.
 - Santiago approved the push of three commits (relayed 21:21 UTC: 'yes go ahead') and accepted the four cost assumptions (relayed 21:42 UTC: 'i think these numbers are all good already'); placeholder labels removed in heading 4 (D22).
+- Santiago set the manual screening time at 20 minutes (relayed 21:44 UTC, quoted in D23), replacing the agent's proposed 60; manual comparison added to heading 4.
 
 ## Open
 
