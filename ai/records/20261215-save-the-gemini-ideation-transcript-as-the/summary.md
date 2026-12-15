@@ -21,6 +21,7 @@
 - agent.py reads COURSE_CHAT_* settings from the Git-ignored .env so Santiago can set the key without the agent seeing it; 16 dev tests still pass and git check-ignore confirms .env is ignored.
 - Santiago has Gemini Pro rather than Claude API credit; proposed Gemini API free tier with gemini-3.6-flash through Google's OpenAI-compatible endpoint (D11, waiting for Santiago); added Gemini prices to the harness and raised max_tokens to 4096 because Gemini 3 models always reason.
 - Santiago saved the Gemini key in .env (the agent opened Notepad for them because File Explorer crashed on the OneDrive folder; the key was never read back). A first dev run timed out; raised the timeout and captured Gemini's hidden reasoning tokens for cost; the second dev run answered correctly (check 7).
+- Kept a real live run in FINAL_ANSWER.ipynb under heading 2: call, tool result, code-enforced handoff stop and panel for Dusseldorf-Altstadt (check 8).
 
 ## Open
 
