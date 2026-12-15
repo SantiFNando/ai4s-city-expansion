@@ -29,6 +29,7 @@
 - A second TC-1 recheck also got HTTP 429; the error body shows the free tier's daily cap of 20 requests per model was used up (resets in about 14.5 hours), so DEF-002 stays unresolved and TC-1 has no successful agent run yet.
 - Wrote evidence/evaluation/results.md and filled the heading 3 table in FINAL_ANSWER.ipynb from the saved runs only; prose judgements are marked advisory, pending Santiago. Updated README launch steps for Gemini.
 - TC-1 recheck 3 with Santiago's new key passed on both versions (agent answer keeps the tool's order). No retry occurred, so DEF-002 stays unresolved. results.md and the heading 3 table updated.
+- Following T7 ('lets continue the work'), drafted headings 2 and 3 from the code and saved runs and saved the draft unchanged as a baseline in evidence/baseline/H2_H3_first_ai_draft.md, in a commit of its own, before it goes into the notebook.
 
 ## Open
 
