@@ -30,3 +30,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Downloaded report now includes small credited district photos; 31 dev tests pass.
 - Fresh-clone test and key scan passed; README test count fixed; app explains a missing .env; heading 2 draft mentions the app.
 - Headings 1 and 4: first drafts saved as baseline and put in the notebook (heading 4 as structure and placeholder cost table; argument reserved to Santiago).
+- Heading 4 concept notes from the session 5 and 6 slides, with slide references; correlational/causal material missing from the decks.
