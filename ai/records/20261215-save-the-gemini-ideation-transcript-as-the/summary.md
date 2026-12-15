@@ -6,6 +6,7 @@
 - Santiago's later words in this session reached the agent through the project chat relay, which the extractor does not capture as turns. They are quoted verbatim in decisions D1 to D4 with their project chat message ids: commits by the agent with each push approved by Santiago (D2), work pushed to Santiago's own private repository and to the course repository only once finished (D3), Git author name SantiagoF (D4), and "Lets start the assignment. Use the project brief to advise you." (D1).
 - Santiago first did not give a sentence on the baseline, so D1 recorded the Gemini transcript as the agent's selection. Santiago then chose: Use the PROJECT_BRIEF.md as a baseline to move forward and finish this project. (D5, which supersedes D1).
 - [T2] Santiago asked the agent to try to run the cases ('Try to run'); [T3] said to tell them if they were needed; [T4] asked what was happening while the six cases ran.
+- [T5] Santiago approved pushing the 14 commits and asked when the free tier refreshes; [T6] asked whether another key on the same account gives more quota; [T7] confirmed the new key was in .env and asked to continue.
 
 ## Agent choices and execution
 
@@ -27,6 +28,7 @@
 - Rechecks: TC-6 passed on both versions (tool_error stop; single call refused to rank), so DEF-001 verified (model self-check). TC-1 recheck failed on HTTP 429 rate limits on both versions, so DEF-002 is unresolved; retry waits raised to 65 s for the next recheck.
 - A second TC-1 recheck also got HTTP 429; the error body shows the free tier's daily cap of 20 requests per model was used up (resets in about 14.5 hours), so DEF-002 stays unresolved and TC-1 has no successful agent run yet.
 - Wrote evidence/evaluation/results.md and filled the heading 3 table in FINAL_ANSWER.ipynb from the saved runs only; prose judgements are marked advisory, pending Santiago. Updated README launch steps for Gemini.
+- TC-1 recheck 3 with Santiago's new key passed on both versions (agent answer keeps the tool's order). No retry occurred, so DEF-002 stays unresolved. results.md and the heading 3 table updated.
 
 ## Open
 

@@ -1,8 +1,8 @@
 {
   "record_schema_version": 2,
   "record_id": "20261215-save-the-gemini-ideation-transcript-as-the",
-  "source_sha256": "8f73d1e74fb3e32c1286a81399dc6dd59001038b13b59b840f0eade4cad84f9b",
-  "source_rows": 1229,
+  "source_sha256": "cc86a7285b9803b0ebac95383a1ddb29744ad1bf144e743c5f29ab90afc7e458",
+  "source_rows": 1372,
   "extractor": "scripts/trace_record.py@1ba33f9efcbc",
   "capture": "verbatim, subject to declared redactions",
   "completeness": "turns after the extraction time are not in the transcript yet",
@@ -10,13 +10,13 @@
   "execution_agents": [
     {
       "model": "claude-opus-5-5",
-      "messages": 291,
+      "messages": 319,
       "first": "2026-12-15T16:34:09.301Z",
-      "last": "2026-12-15T17:32:26.795Z"
+      "last": "2026-12-15T17:51:48.403Z"
     }
   ],
   "instructions": {
-    "base_commit": "00fc52ff8a4b08845b22267a1d6ef936ceac0146",
+    "base_commit": "8641e5d77c01c7d225669c0ef8e95c33dd4de20f",
     "files": {
       "AGENTS.md": "96bf19969064a143af9b55ab4934407c66cd309528f90b67304bb9659062b39a",
       "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
@@ -41,8 +41,8 @@
     "own_turns_basis": "git config user.name in this repository, taken as the person typing since no --speaker was given",
     "third_party_review": "cleared",
     "cleared_by": "claude-opus-5-5 (executing agent)",
-    "cleared_at": "2026-12-15T17:21:12.099646+00:00",
-    "cleared_digest": "2cfc67ba391ed85c"
+    "cleared_at": "2026-12-15T17:51:58.101507+00:00",
+    "cleared_digest": "d14b2b4d3ced295e"
   },
   "turns": [
     {
@@ -95,6 +95,45 @@
         "kind": "chat",
         "session": "323450f1-157d-4ef1-b179-16aa4d4871ff.jsonl",
         "text_sha256": "9f40a2bc962cad0ac152edaf13e6a3280698a152a3c97a8b60add958996fd769"
+      }
+    },
+    {
+      "id": "T5",
+      "row": 1256,
+      "timestamp": "2026-12-15T17:35:34.764Z",
+      "speaker": "SantiagoF",
+      "speaker_kind": "human",
+      "text": "<wake reason=\"mention\" current-time=\"2026-12-15T17:35:34Z\">\n  <project id=\"chan_01RdEzPKkSQiVDjjKU9d39S3\" type=\"project\">\n    <thread ts=\"cmsg_01RdEzPKkSQiVDjjKU9d39S3Gb4Mw8vjicfXca7XnWKbX7\">\n      <message trigger=\"true\" from=\"human\" trust=\"principal\" author-id=\"[REDACTED: account-id]\" id=\"cmsg_01RdEzPKkSQiVDjjKU9d39S3PCHWUSDSa7Ryt7aQMhynvN\" sent-at=\"2026-12-15T17:35:34Z\" mention=\"true\">yes you can push the commits. When does the gemini free tier refresh to give more tokens.</message>\n    </thread>\n  </project>\n  <system-note>If one quick read gets you the answer, just answer. Otherwise, before any other tool, instead of a reaction, send one `reply` of at most 20 words saying your first step without restating the message, so the person is not left waiting.</system-note>\n</wake>",
+      "source": {
+        "kind": "chat",
+        "session": "323450f1-157d-4ef1-b179-16aa4d4871ff.jsonl",
+        "text_sha256": "8def87df934b5c88a545fd564588a70f3193467b7e0230e8d8eed040450b8c45"
+      }
+    },
+    {
+      "id": "T6",
+      "row": 1276,
+      "timestamp": "2026-12-15T17:41:47.281Z",
+      "speaker": "SantiagoF",
+      "speaker_kind": "human",
+      "text": "<wake reason=\"mention\" current-time=\"2026-12-15T17:41:47Z\">\n  <project id=\"chan_01RdEzPKkSQiVDjjKU9d39S3\" type=\"project\">\n    <thread ts=\"cmsg_01RdEzPKkSQiVDjjKU9d39S3Gb4Mw8vjicfXca7XnWKbX7\">\n      <message trigger=\"true\" from=\"human\" trust=\"principal\" author-id=\"[REDACTED: account-id]\" id=\"cmsg_01RdEzPKkSQiVDjjKU9d39S3Ne9fHSDpy2qGRtWBnaHoy6\" sent-at=\"2026-12-15T17:41:46Z\" mention=\"true\">if i make another api key on the same account can we get more tokens</message>\n    </thread>\n  </project>\n  <system-note>If one quick read gets you the answer, just answer. Otherwise, before any other tool, instead of a reaction, send one `reply` of at most 20 words saying your first step without restating the message, so the person is not left waiting.</system-note>\n</wake>",
+      "source": {
+        "kind": "chat",
+        "session": "323450f1-157d-4ef1-b179-16aa4d4871ff.jsonl",
+        "text_sha256": "30fea3cada6f9a8815f3d4226e07f5fd1abd712094b76dbd8b777fc6e3ae3b33"
+      }
+    },
+    {
+      "id": "T7",
+      "row": 1309,
+      "timestamp": "2026-12-15T17:48:03.824Z",
+      "speaker": "SantiagoF",
+      "speaker_kind": "human",
+      "text": "<wake reason=\"mention\" current-time=\"2026-12-15T17:48:03Z\">\n  <project id=\"chan_01RdEzPKkSQiVDjjKU9d39S3\" type=\"project\">\n    <thread ts=\"cmsg_01RdEzPKkSQiVDjjKU9d39S3Gb4Mw8vjicfXca7XnWKbX7\">\n      <message trigger=\"true\" from=\"human\" trust=\"principal\" author-id=\"[REDACTED: account-id]\" id=\"cmsg_01RdEzPKkSQiVDjjKU9d39S35PWMVAEQY6wPn7TTTn4w46\" sent-at=\"2026-12-15T17:48:03Z\" mention=\"true\">okay its been replaced, lets continue the work</message>\n    </thread>\n  </project>\n  <system-note>If one quick read gets you the answer, just answer. Otherwise, before any other tool, instead of a reaction, send one `reply` of at most 20 words saying your first step without restating the message, so the person is not left waiting.</system-note>\n</wake>",
+      "source": {
+        "kind": "chat",
+        "session": "323450f1-157d-4ef1-b179-16aa4d4871ff.jsonl",
+        "text_sha256": "fa8e741fac32e8e87c7899dd0de256a7854b98201de7c5969b1a2bfb761bcabf"
       }
     }
   ]

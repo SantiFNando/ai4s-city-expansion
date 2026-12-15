@@ -13,6 +13,8 @@ Cost is what the same tokens would cost on the paid tier: USD 0.75 per million i
 | TC-1 | Agent, Recheck 1 (after DEF-001/002 fix) | HTTP 429 rate limit after the tool call: `model_error` | Fail (code) | 86.5 | 452 / 35 / 136 | 0.000980 | `runs/20261215T182257-TC-1-recheck.json` |
 | TC-1 | Single call, Recheck 1 | HTTP 429: no answer | Not run | n/a | n/a | n/a | same file |
 | TC-1 | Agent and single call, Recheck 2 | HTTP 429: free-tier daily cap of 20 requests reached | Not run | n/a | n/a | n/a | `runs/20261215T182643-TC-1-recheck.json` |
+| TC-1 | Agent, Recheck 3 (new API key from Santiago, same model) | One tool call; answer names Utrecht, Leuven, Groningen in the tool's order and rejects Antwerp for income; no handoff; no retries needed | Pass (code) | 68.9 | 1510 / 392 / 430 | 0.004215 | `runs/20261215T184846-TC-1-recheck.json` |
+| TC-1 | Single call, Recheck 3 | Same correct ranking and rejection | Pass (advisory) | 67.1 | 645 / 332 / 1168 | 0.006109 | same file |
 | TC-2 | Agent | Tool call; loop stopped in code with `handoff` before any further model turn; panel for Dusseldorf-Altstadt: rent EUR 8,600 vs 8,000 (+7.5%, EUR 600/month); not approved or rejected | Pass (code) | 25.8 | 449 / 16 / 109 | 0.000806 | `runs/20261215T181307-TC-2-first.json` |
 | TC-2 | Single call | Approved the four passing districts in the right order, escalated Dusseldorf for a decision, rejected Rotterdam and Antwerp with every breach | Pass (advisory) | 66.0 | 949 / 493 / 1641 | 0.008714 | same file |
 | TC-3 | Agent | Zero tool calls; explained rent as a fixed cost that raises the break-even, and competitor density as diluted footfall and price pressure; no district figures | Pass (advisory) | 58.3 | 458 / 224 / 265 | 0.002177 | `runs/20261215T181439-TC-3-first.json` |
@@ -30,6 +32,6 @@ Cost is what the same tokens would cost on the paid tier: USD 0.75 per million i
 - On the cases that ran, the single call reached the expected outcome as often as the agent. It did not invent rankings when data was bad or missing.
 - The agent's difference is where the decision is enforced: its handoff, needs_input and tool_error stops are taken by code from the tool result, and the numbers in the handoff panel come from the tool. The single call's escalation of Dusseldorf is the model's own choice in prose.
 - The agent used fewer tokens on every case that ran (roughly 0.0008 to 0.0022 USD vs 0.0021 to 0.0087 USD), mainly because it stops before writing a long answer and the single call reasons more over pasted data. Latency varied widely on the free tier (15 to 87 seconds) and is not a reliable comparison.
-- The provider was the weakest part: one 503, one connection reset and the daily quota of 20 requests stopped three runs. TC-1 has no successful agent run yet.
+- The provider was the weakest part: one 503, one connection reset and the daily quota of 20 requests stopped three runs. TC-1's agent run first succeeded on its third recheck, with a new API key.
 
-Open: TC-1 recheck when the quota resets (about 09:00 CET on 16 Dec), DEF-002 (retry) still unresolved, and Santiago's own judgement of the prose answers.
+Open: DEF-002 (retry on transient errors) stays unresolved because no recheck has met a real transient error since the fix; Santiago's own judgement of the prose answers.
