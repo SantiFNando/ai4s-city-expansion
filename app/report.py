@@ -28,7 +28,18 @@ def _e(value) -> str:
     return html.escape(str(value))
 
 
-def _rows(rows, breaches=False, places=None) -> str:
+def _photo(city, photos, width) -> str:
+    """A small linked photo with its credit; empty when there is none."""
+    p = (photos or {}).get(city)
+    if not p:
+        return ""
+    lic = (f'<a href="{_e(p["license_url"])}">{_e(p["license"])}</a>' if p.get("license_url") else _e(p["license"]))
+    return (f'<figure style="margin:0;width:{width}px"><img src="{_e(p["image_url"])}" alt="{_e(p["shows"])}" '
+            f'width="{width}" style="display:block"><figcaption class="credit">{_e(p["shows"])}. Photo: '
+            f'{_e(p["author"])}, {lic}, <a href="{_e(p["source_page"])}">Wikimedia Commons</a></figcaption></figure>')
+
+
+def _rows(rows, breaches=False, places=None, photos=None) -> str:
     if not rows:
         return "<p><em>None.</em></p>"
     head = ["District", "Demand score", "Rent (EUR/month)", "Competitors (2 km)", "Median income (EUR)"]
@@ -37,7 +48,8 @@ def _rows(rows, breaches=False, places=None) -> str:
         head.append("Notable places")
     if breaches:
         head.append("Breached limits")
-    out = ["<table><tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>"]
+    with_photos = any((photos or {}).get(r["city_name"]) for r in rows)
+    out = ["<table><tr>" + "".join(f"<th>{h}</th>" for h in head) + ("<th>Photo</th>" if with_photos else "") + "</tr>"]
     for r in rows:
         cells = [r["city_name"], r["demand_score"], f"{r['monthly_rent_eur']:,}", r["competitor_count"],
                  f"{r['median_disposable_income']:,}"]
@@ -45,11 +57,13 @@ def _rows(rows, breaches=False, places=None) -> str:
             cells.append(", ".join(places.get(r["city_name"]) or []))
         if breaches:
             cells.append("; ".join(f"{b['constraint']} {b['value']:,} vs limit {b['limit']:,}" for b in r.get("breaches", [])))
-        out.append("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in cells) + "</tr>")
+        photo = f"<td>{_photo(r['city_name'], photos, 120)}</td>" if with_photos else ""
+        out.append("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in cells) + photo + "</tr>")
     return "\n".join(out) + "</table>"
 
 
-def build_report_html(log_path: Path, session_id: str, places: dict | None = None) -> str:
+def build_report_html(log_path: Path, session_id: str, places: dict | None = None,
+                      photos: dict | None = None) -> str:
     events = session_events(log_path, session_id)
     if not events:
         raise ValueError(f"no audit events for session {session_id}")
@@ -67,7 +81,7 @@ def build_report_html(log_path: Path, session_id: str, places: dict | None = Non
 <title>Screening report {_e(session_id)}</title>
 <style>body{{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2em auto;color:#222}}
 table{{border-collapse:collapse;width:100%;margin:.5em 0 1em}}th,td{{border:1px solid #bbb;padding:4px 8px;text-align:left}}
-th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a33;padding:.6em 1em;margin:1em 0}}</style>
+th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a33;padding:.6em 1em;margin:1em 0}}.credit{{font-size:.7em;color:#666}}td{{vertical-align:top}}</style>
 </head><body>
 <h1>City expansion screening report</h1>
 <p class="note">All district figures are simulated for this assignment. Built from the audit log; nothing in this report was written by the AI model.</p>
@@ -87,8 +101,8 @@ th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a
     if tool:
         parts.append(f"<p class='note'>Tool call: screen_cities({_e(json.dumps(tool.get('arguments', {})))})</p>")
     if result.get("status") == "ok":
-        parts.append("<h2>Approved, ranked by demand score</h2>" + _rows(result.get("approved", []), places=places))
-        parts.append("<h2>Rejected</h2>" + _rows(result.get("rejected", []), breaches=True, places=places))
+        parts.append("<h2>Approved, ranked by demand score</h2>" + _rows(result.get("approved", []), places=places, photos=photos))
+        parts.append("<h2>Rejected</h2>" + _rows(result.get("rejected", []), breaches=True, places=places, photos=photos))
         for case in result.get("handoff_cases", []):
             d = decisions.get(case["city_name"], {})
             decided = d.get("decision", "pending")
@@ -99,6 +113,7 @@ th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a
                             f"{' (-' + str(b['under_pct']) + '%)' if 'under_pct' in b else ''}</li>"
                             for b in case["breaches"])
             parts.append(f"""<div class="box"><h2>Decision by the Head of Retail Expansion: {_e(case['city_name'])}</h2>
+{_photo(case['city_name'], photos, 200)}
 <p>Strategic upside: {_e('; '.join(case['upside']))}</p><p>Breached limits:</p><ul>{lines}</ul>
 <p><strong>Decision: {_e(decided)}</strong>. By: {_e(who)}. {('Time (UTC): ' + _e(when)) if when else ''}</p></div>""")
     elif result.get("status") == "needs_input":

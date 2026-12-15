@@ -27,3 +27,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - App district list now 11 Dutch districts with readable names, Zoetermeer added; graded data unchanged; 29 dev tests pass.
 - Added Leiden and 2 or 3 real landmarks per Dutch district (shown in app and report, not used in screening); 29 dev tests pass.
 - Added linked Wikimedia Commons photos with credits for the 12 districts; 30 dev tests pass.
+- Downloaded report now includes small credited district photos; 31 dev tests pass.

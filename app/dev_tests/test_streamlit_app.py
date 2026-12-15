@@ -175,3 +175,19 @@ def test_photos_have_credits_and_show_after_screening(monkeypatch):
     assert not at.exception
     assert any(e.label.startswith("Photos of the screened districts (10)") for e in at.expander)
     assert any("Wikimedia Commons" in c.value and "Photo:" in c.value for c in at.caption)
+
+
+def test_report_shows_small_credited_photos(monkeypatch):
+    import sys
+    sys.path.insert(0, str(Path(APP_FILE).parent))
+    import report
+    monkeypatch.setenv("APP_FAKE_MODEL", "1")
+    at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
+    at.run()
+    click(at, "Screen")
+    photos = json.loads((Path(APP_FILE).parent / "data" / "district_images.json").read_text(encoding="utf-8"))
+    log = sorted((Path(APP_FILE).parent / "logs" / "test-mode").glob("*.audit.jsonl"))[-1]
+    page = report.build_report_html(log, at.session_state["result"]["session_id"], None, photos)
+    assert page.count('width="120"') == 10 and page.count('width="200"') == 2
+    assert page.count("Wikimedia Commons</a>") == 12
+    assert photos["Utrecht, Oudegracht (city centre)"]["image_url"] in page
