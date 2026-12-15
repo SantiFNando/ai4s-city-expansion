@@ -1,3 +1,10 @@
 # Workflow log
 
 Append dated notes describing the question, work performed, checks, limitations and next steps.
+
+## 2026-12-15
+
+- Cloned the course repository on Santiago's computer; remotes: origin = Santiago's private repo, course = the course repo (push there only when finished).
+- Agent commits, Santiago approves each push. Author SantiagoF.
+- Saved PROJECT_BRIEF.md unchanged as the project baseline in evidence/baseline/ (Santiago's choice, IN-002), with the Gemini ideation transcript (IN-001) and ideation log (IN-003) as earlier material. The Gemini Google Doc was not kept.
+- Next: Santiago's open decisions (model access, handoff rule, handoff input style, heading 4 assumptions); then lock the six cases.

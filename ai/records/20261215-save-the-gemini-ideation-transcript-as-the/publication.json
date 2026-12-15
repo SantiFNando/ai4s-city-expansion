@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "by": "claude-opus-5-5 (executing agent)",
+  "scope": "this repository's collaborators, through Git",
+  "at": "2026-12-15T16:49:16.237940+00:00",
+  "files": {
+    "evidence.json": "0e7b197a834fd3ba3ab7f58e65331011232a8ffdfbbae2ee6a5d2d28f61887ed",
+    "summary.md": "508961e257ea3b2d8e2b1f063385937cf988f45217db80f80272d8e2dc6d0d94",
+    "coverage.json": "30499a4faa655d8a398bc2764da28086e5177dae7aa6007fbe71af56ae92170c",
+    "checks.jsonl": "e37f6dd3bd694f8d2cc73e08823017c139bf43c7292528ce9367488cc56bfc78",
+    "decisions.jsonl": "657859f2fa698df9aede680562c436296d20dc07accd332f8b47f3700497e707"
+  },
+  "limit": "Records the caller's disclosure review, not independent acceptance, source permission or authorization to send data elsewhere."
+}

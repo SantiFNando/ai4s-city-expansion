@@ -1,0 +1,18 @@
+# 20261215-save-the-gemini-ideation-transcript-as-the
+
+## Human direction
+
+- [T1] Santiago gave the agent access to the assignment folder on their computer.
+- Santiago's later words in this session reached the agent through the project chat relay, which the extractor does not capture as turns. They are quoted verbatim in decisions D1 to D4 with their project chat message ids: commits by the agent with each push approved by Santiago (D2), work pushed to Santiago's own private repository and to the course repository only once finished (D3), Git author name SantiagoF (D4), and "Lets start the assignment. Use the project brief to advise you." (D1).
+- Santiago first did not give a sentence on the baseline, so D1 recorded the Gemini transcript as the agent's selection. Santiago then chose: Use the PROJECT_BRIEF.md as a baseline to move forward and finish this project. (D5, which supersedes D1).
+
+## Agent choices and execution
+
+- Installed Git 2.56.1 on Santiago's computer at Santiago's request and started the clone; Santiago signed in to GitHub themselves.
+- Logged the starting state: unchanged starter at 9847f85 (check 2).
+- Copied PROJECT_BRIEF.md unchanged to evidence/baseline/ as the project baseline (D5, IN-002, check 3), and kept the Gemini ideation transcript (IN-001, check 1) and the ideation log (IN-003) beside it as earlier material, with a README note that the Gemini Google Doc was not kept and is not rebuilt.
+- Set the repository-local Git author and remotes as Santiago chose (D2, D3, D4).
+
+## Open
+
+- Model access (course endpoint or Claude), handoff Rule A or B, widget buttons or input(), and the heading 4 usage and review assumptions are Santiago's decisions and are still open.
