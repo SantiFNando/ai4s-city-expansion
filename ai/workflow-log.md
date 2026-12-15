@@ -11,3 +11,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Built app/screen_cities.py, simulated data in app/data/ and 8 dev tests in app/dev_tests/ (all pass). Rule A applied provisionally until Santiago chooses.
 - Locked the six final cases and prose rubric (evidence/evaluation/cases_locked.md) before any run.
 - Santiago: simulated data now, real data maybe later. Built app/agent.py (loop, stops, panel, audit log, single-call version); 16 dev tests pass with a fake model.
+- Built app/evaluate.py; smoke-tested with a fake model (not kept as evidence). Real runs wait for Santiago's model access.

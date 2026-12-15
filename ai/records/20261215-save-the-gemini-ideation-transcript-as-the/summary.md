@@ -17,6 +17,7 @@
 - Locked the six final cases and the TC-3/TC-5 rubric in evidence/evaluation/cases_locked.md before any loop or model call (D8).
 - Santiago chose simulated data for now and real data possibly later (D9).
 - Built the agent loop in app/agent.py from the course notebook with code-enforced stops, handoff panel, input() decision, audit log and the single-call comparison (D10); 16 dev tests pass with a fake model (check 5).
+- Built the evaluation harness app/evaluate.py (six cases, both versions, code checks, cost from published prices read 15 Dec 2026); smoke-tested with a fake model only (check 6).
 
 ## Open
 
