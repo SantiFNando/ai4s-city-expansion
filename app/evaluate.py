@@ -25,10 +25,14 @@ import screen_cities as sc  # noqa: E402
 RUNS = APP.parent / "evidence" / "evaluation" / "runs"
 DATA, MALFORMED = APP / "data" / "cities.json", APP / "data" / "cities_malformed.json"
 
-# Published prices, USD per million tokens, prompts up to 100K tokens.
-# Source: https://platform.claude.com/docs/en/about-claude/pricing, read 15 Dec 2026.
-PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}
-PRICE_SOURCE = "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-15)"
+# Published paid-tier prices, USD per million text tokens, read 15 Dec 2026.
+# Gemini: https://aistudio.google.com/docs/pricing (Standard tier, prices valid through 31 Dec 2026;
+#   the free tier is free of charge, so these are what the same calls would cost on the paid tier).
+# Claude: https://platform.claude.com/docs/en/about-claude/pricing (prompts up to 100K tokens).
+PRICES = {"gemini-3.6-flash": (0.75, 3.75), "gemini-3.8-flash": (0.75, 3.75),
+          "claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}
+PRICE_SOURCE = ("https://aistudio.google.com/docs/pricing and "
+                "https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)")
 
 
 def records(path, names=None):

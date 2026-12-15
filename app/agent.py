@@ -72,7 +72,7 @@ TOOLS = [function_tool(sc.TOOL_SCHEMA["name"], sc.TOOL_SCHEMA["description"], sc
 
 def model_settings() -> dict:
     """The settings actually sent, recorded with every run."""
-    settings = {"model": os.environ.get("COURSE_CHAT_MODEL", ""), "max_tokens": 1024}
+    settings = {"model": os.environ.get("COURSE_CHAT_MODEL", ""), "max_tokens": 4096}
     if os.environ.get("COURSE_CHAT_TEMPERATURE"):
         settings["temperature"] = float(os.environ["COURSE_CHAT_TEMPERATURE"])
     return settings

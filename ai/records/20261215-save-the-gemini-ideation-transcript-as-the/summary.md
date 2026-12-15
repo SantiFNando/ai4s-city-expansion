@@ -19,6 +19,7 @@
 - Built the agent loop in app/agent.py from the course notebook with code-enforced stops, handoff panel, input() decision, audit log and the single-call comparison (D10); 16 dev tests pass with a fake model (check 5).
 - Built the evaluation harness app/evaluate.py (six cases, both versions, code checks, cost from published prices read 15 Dec 2026); smoke-tested with a fake model only (check 6).
 - agent.py reads COURSE_CHAT_* settings from the Git-ignored .env so Santiago can set the key without the agent seeing it; 16 dev tests still pass and git check-ignore confirms .env is ignored.
+- Santiago has Gemini Pro rather than Claude API credit; proposed Gemini API free tier with gemini-3.6-flash through Google's OpenAI-compatible endpoint (D11, waiting for Santiago); added Gemini prices to the harness and raised max_tokens to 4096 because Gemini 3 models always reason.
 
 ## Open
 
