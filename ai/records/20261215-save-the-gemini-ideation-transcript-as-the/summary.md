@@ -15,6 +15,7 @@
 - [T22] Santiago asked to add Leiden and 2 or 3 notable businesses or organisations per district, such as a train station or mall (D19).
 - [T23] Santiago asked for an image of the city for each district; [T24] chose option 1, photos linked from Wikimedia rather than stored in the repo (D20).
 - [T25] Santiago asked for the pictures in the downloaded report, but smaller.
+- [T26] Santiago approved pushing the four commits up to the report photos.
 
 ## Agent choices and execution
 
@@ -49,6 +50,7 @@
 - Added Leiden and real landmarks per district, shown in the app and report but not used by the screening (D19, check 19).
 - Added linked Wikimedia Commons photos with credits for all 12 districts (D20, intake row, check 20).
 - Report now shows each district's photo small (120 px in tables, 200 px in decision boxes) with its credit (check 21).
+- Santiago asked (relayed, 21:10 UTC) to finish their own project before heading 5. Ran a fresh-clone test and key scan (check 22): fixed the README test count and made the app explain a missing .env instead of failing; added one sentence on the app to the heading 2 draft (D21).
 
 ## Open
 

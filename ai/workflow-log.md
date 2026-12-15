@@ -28,3 +28,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Added Leiden and 2 or 3 real landmarks per Dutch district (shown in app and report, not used in screening); 29 dev tests pass.
 - Added linked Wikimedia Commons photos with credits for the 12 districts; 30 dev tests pass.
 - Downloaded report now includes small credited district photos; 31 dev tests pass.
+- Fresh-clone test and key scan passed; README test count fixed; app explains a missing .env; heading 2 draft mentions the app.

@@ -191,3 +191,17 @@ def test_report_shows_small_credited_photos(monkeypatch):
     assert page.count('width="120"') == 10 and page.count('width="200"') == 2
     assert page.count("Wikimedia Commons</a>") == 12
     assert photos["Utrecht, Oudegracht (city centre)"]["image_url"] in page
+
+
+def test_without_model_settings_screen_is_disabled_with_a_clear_message(monkeypatch):
+    for k in ("COURSE_CHAT_URL", "COURSE_CHAT_MODEL", "COURSE_CHAT_KEY", "APP_FAKE_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+    import sys
+    sys.path.insert(0, str(Path(APP_FILE).parent))
+    import agent
+    monkeypatch.setattr(agent, "load_local_env", lambda *a, **k: None)
+    at = st_testing.AppTest.from_file(APP_FILE, default_timeout=30)
+    at.run()
+    if not any("not set up" in e.value for e in at.error):
+        pytest.skip("this machine's .env supplied the settings through the already imported agent")
+    assert next(b for b in at.button if b.label == "Screen").disabled

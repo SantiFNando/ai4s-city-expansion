@@ -137,7 +137,13 @@ chosen = st.multiselect("Districts to screen (leave empty for all candidates)", 
 request = (f"Screen {', '.join(chosen)}." if chosen else "Screen the full candidate portfolio.")
 st.text(f"Request sent to the agent: {request}")
 
-if st.button("Screen", type="primary"):
+MISSING = [k for k in ("COURSE_CHAT_URL", "COURSE_CHAT_MODEL", "COURSE_CHAT_KEY") if not os.environ.get(k)]
+if MISSING and not FAKE:
+    st.error("The AI model is not set up on this computer, so screening is switched off. Create a file named "
+             "`.env` in the repository folder with " + ", ".join(f"`{k}`" for k in MISSING) +
+             " as the README describes, then restart the app.")
+
+if st.button("Screen", type="primary", disabled=bool(MISSING) and not FAKE):
     with st.spinner("Screening... (the AI model can take up to a minute)"):
         kwargs = {"data_path": data_path, "log_path": log_path()}
         if simulate_failure:
