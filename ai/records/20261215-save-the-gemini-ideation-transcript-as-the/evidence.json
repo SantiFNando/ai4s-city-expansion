@@ -1,8 +1,8 @@
 {
   "record_schema_version": 2,
   "record_id": "20261215-save-the-gemini-ideation-transcript-as-the",
-  "source_sha256": "e09a5271298a7086779be56a04faec6f035c7655030200f650699a1449beb114",
-  "source_rows": 644,
+  "source_sha256": "0ddc0196abb399b9f760c19f84c44b9ce0e57add61d8596d358d6b5486738127",
+  "source_rows": 690,
   "extractor": "scripts/trace_record.py@1ba33f9efcbc",
   "capture": "verbatim, subject to declared redactions",
   "completeness": "turns after the extraction time are not in the transcript yet",
@@ -10,13 +10,13 @@
   "execution_agents": [
     {
       "model": "claude-opus-5-5",
-      "messages": 150,
+      "messages": 162,
       "first": "2026-12-15T16:34:09.301Z",
-      "last": "2026-12-15T16:52:11.752Z"
+      "last": "2026-12-15T16:53:58.179Z"
     }
   ],
   "instructions": {
-    "base_commit": "1346f9da6b9aacab5d8cfe82749e29ba00a7f8d3",
+    "base_commit": "c1e70e7745b5d70ab60a06eae847b5f3f716e2f2",
     "files": {
       "AGENTS.md": "96bf19969064a143af9b55ab4934407c66cd309528f90b67304bb9659062b39a",
       "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",

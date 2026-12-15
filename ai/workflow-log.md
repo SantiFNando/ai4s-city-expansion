@@ -10,3 +10,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Next: Santiago's open decisions (model access, handoff rule, handoff input style, heading 4 assumptions); then lock the six cases.
 - Built app/screen_cities.py, simulated data in app/data/ and 8 dev tests in app/dev_tests/ (all pass). Rule A applied provisionally until Santiago chooses.
 - Locked the six final cases and prose rubric (evidence/evaluation/cases_locked.md) before any run.
+- Santiago: simulated data now, real data maybe later. Built app/agent.py (loop, stops, panel, audit log, single-call version); 16 dev tests pass with a fake model.

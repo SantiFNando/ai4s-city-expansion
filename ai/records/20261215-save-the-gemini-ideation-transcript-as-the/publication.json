@@ -2,13 +2,13 @@
   "version": 1,
   "by": "claude-opus-5-5 (executing agent)",
   "scope": "this repository's collaborators, through Git",
-  "at": "2026-12-15T16:52:18.612337+00:00",
+  "at": "2026-12-15T16:54:06.233704+00:00",
   "files": {
-    "evidence.json": "581c1f6807ca924836ea86dea22db6fc8e5f19dd43332691be143e20120e7f7f",
-    "summary.md": "edb7a30d2bafecef03d21552c585ce8619fb109733ece6d69867cfdd4dab4848",
-    "coverage.json": "b69ad3101adbb76c0fc3502a9cf9491c023ba66308523e539df87887bb33c313",
-    "checks.jsonl": "5b6e24f498f2d306f50e7b85a17145016ff62f31d45b9da118e80eca6d94cb19",
-    "decisions.jsonl": "ba139dd93bb05c0a9fd6940dbe6998a383873efb610b31edbc6f0001de79787b"
+    "evidence.json": "f8445f4fd3367c207a190554ce7975998bb8a07fb40cbc58aa398e7fed67f6f1",
+    "summary.md": "9639c666f8235bbf06398e2813a4b02aab7e24ff24cd84a45476762533cc82ec",
+    "coverage.json": "30cdc97d05ab7c1fd93f5725bbf8414a848b2d6d4b65a5eb5f8c7667d38ce582",
+    "checks.jsonl": "444acb029e4243e1d69b3d28f915b7ef94b9137c022111e73f9aee3cee4217f3",
+    "decisions.jsonl": "d6d633362f17c451be98a3a1dfa33055271fc4c8aeb3fcf1f305013b110626c2"
   },
   "limit": "Records the caller's disclosure review, not independent acceptance, source permission or authorization to send data elsewhere."
 }

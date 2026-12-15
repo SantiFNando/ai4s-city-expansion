@@ -15,6 +15,8 @@
 
 - Built the simulated data files, app/screen_cities.py and eight dev tests from the baseline brief's reference (D6); dev tests pass on first run (check 4). The tool applies Rule A provisionally (D7, a proposal waiting for Santiago).
 - Locked the six final cases and the TC-3/TC-5 rubric in evidence/evaluation/cases_locked.md before any loop or model call (D8).
+- Santiago chose simulated data for now and real data possibly later (D9).
+- Built the agent loop in app/agent.py from the course notebook with code-enforced stops, handoff panel, input() decision, audit log and the single-call comparison (D10); 16 dev tests pass with a fake model (check 5).
 
 ## Open
 
