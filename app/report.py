@@ -102,6 +102,19 @@ th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a
     if status in ("tool_error", "model_error", "step_limit"):
         parts.append(f"<h2>Stopped: {_e(status)}</h2><p>{_e(stop.get('reason', ''))}</p>"
                      "<p>No ranking or recommendation was produced.</p>")
+    narrowing = next((e for e in reversed(events) if e["event"] == "narrowing"), None)
+    if narrowing:
+        changed = "; ".join(f"{k} {narrowing['official_limits'][k]:,} to {v:,}"
+                            for k, v in narrowing["limits"].items() if v != narrowing["official_limits"].get(k))
+        dropped = "".join(f"<li>{_e(d['city_name'])}: " + _e("; ".join(
+            f"{b['constraint']} {b['value']:,} vs your limit {b['limit']:,}" for b in d.get("breaches", []))) + "</li>"
+            for d in narrowing.get("dropped", []))
+        parts.append(f"""<h2>Narrowing with other limits (what-if, not official)</h2>
+<p class="note">Applied by the user at {_e(narrowing['at'])} (UTC) to the approved list above, in code only.
+It does not change the official result or any decision.</p>
+<p>Limits changed: {_e(changed or 'none (official limits)')}</p>
+<p>Still approved: {_e(', '.join(narrowing.get('kept', [])) or 'none')}</p>
+<p>Dropped:</p><ul>{dropped or '<li>none</li>'}</ul>""")
     if status == "answered" and not tool:
         parts.append("<p>The request needed no screening; no tool was called.</p>")
     parts.append("</body></html>")

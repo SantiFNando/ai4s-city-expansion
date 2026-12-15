@@ -37,6 +37,7 @@
 - Built the Streamlit office app on the unchanged agent (D12), tested it with a scripted model (check 11), turned off Streamlit's usage statistics and bound it to localhost after the first launch showed it sending statistics and listening on all addresses, then ran one full live test (check 12).
 - Added app/report.py and a Download report (HTML) button built from the audit log only (D13, check 13); a sample report from the real live session is in evidence/runs/20261215-app-live-test-report.html.
 - Added a keyword-only limits argument to screen_cities (not in the model's schema; defaults are the official limits) and the Explore other limits panel with Restore official limits (D14, check 14).
+- [T17] Santiago approved pushing the report and explore commits. Santiago asked (relayed, 18:35 UTC) for the explore panel to narrow a screening after it has run: added Narrow this screening, a what-if filter on the approved list, logged and in the report (D15, check 15).
 
 ## Open
 

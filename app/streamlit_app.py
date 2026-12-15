@@ -107,6 +107,7 @@ if st.button("Screen", type="primary"):
             kwargs["decide"] = fake_decide(chosen or None)
         st.session_state["result"] = agent.run_agent(request, **kwargs)
         st.session_state["decided"] = {}
+        st.session_state.pop("explore_result", None)
 
 result = st.session_state.get("result")
 if result:
@@ -190,10 +191,21 @@ for key in EXPLORE_KEYS:
     st.session_state.setdefault(f"explore-{key}", sc.OFFICIAL_LIMITS[key])
 
 st.divider()
-with st.expander("Explore other limits (what-if, not the official screening)"):
-    st.caption("Try other limits on the same districts. This runs the screening rules in code only, with no AI "
-               "call. Results here are marked as exploration, are logged as such, and never replace the official "
-               "screening or the decisions above.")
+screened_now = None
+if result and result["status"] in ("answered", "handoff"):
+    screened_now = result.get("verified_result") or result.get("screened_without_conflict")
+base_names = [r["city_name"] for r in (screened_now or {}).get("approved", [])]
+
+with st.expander("Explore other limits (what-if, not the official screening)", expanded=bool(base_names)):
+    if base_names:
+        st.caption(f"Narrow the last screening (session {result['session_id']}): your limits are applied, in code "
+                   f"only and with no AI call, to its {len(base_names)} approved district(s). Tighter limits "
+                   "drop districts; looser limits cannot add any back. The official result and decisions above "
+                   "stay as they are, and the narrowing is logged and shown in the report as a what-if.")
+    else:
+        st.caption("No screening yet: compare the official limits with yours on the chosen districts. This runs "
+                   "the screening rules in code only, with no AI call, is logged as an exploration and never "
+                   "replaces an official screening.")
     cols = st.columns(4)
     for col, (key, (label, step)) in zip(cols, EXPLORE_KEYS.items()):
         col.number_input(label, min_value=0, step=step, key=f"explore-{key}")
@@ -201,32 +213,48 @@ with st.expander("Explore other limits (what-if, not the official screening)"):
     changed = {k: (sc.OFFICIAL_LIMITS[k], v) for k, v in limits.items() if v != sc.OFFICIAL_LIMITS[k]}
     b1, b2 = st.columns(2)
     b2.button("Restore official limits", on_click=restore_official_limits)
-    if b1.button("Explore with these limits"):
-        explored = json.loads(sc.screen_cities(chosen or None, data_path, limits=limits))
-        official = json.loads(sc.screen_cities(chosen or None, data_path))
-        agent.AuditLog(log_path(), "explore-" + dt.datetime.now().strftime("%H%M%S")).write(
-            "exploration", request=request, limits=limits, official_limits=sc.OFFICIAL_LIMITS,
-            output=explored, note="what-if only; not an official screening")
-        st.session_state["explore_result"] = {"explored": explored, "official": official, "changed": changed}
+    if b1.button("Narrow this screening" if base_names else "Explore with these limits"):
+        if base_names:
+            narrowed = json.loads(sc.screen_cities(base_names, data_path, limits=limits))
+            kept = narrowed.get("approved", [])
+            dropped = narrowed.get("rejected", []) + narrowed.get("handoff_cases", [])
+            agent.AuditLog(log_path(), result["session_id"]).write(
+                "narrowing", limits=limits, official_limits=sc.OFFICIAL_LIMITS, input_approved=base_names,
+                kept=[r["city_name"] for r in kept], dropped=dropped,
+                note="what-if filter on the approved list; not an official screening")
+            st.session_state["explore_result"] = {"mode": "narrow", "kept": kept, "dropped": dropped,
+                                                  "changed": changed, "session": result["session_id"]}
+        else:
+            explored = json.loads(sc.screen_cities(chosen or None, data_path, limits=limits))
+            official = json.loads(sc.screen_cities(chosen or None, data_path))
+            agent.AuditLog(log_path(), "explore-" + dt.datetime.now().strftime("%H%M%S")).write(
+                "exploration", request=request, limits=limits, official_limits=sc.OFFICIAL_LIMITS,
+                output=explored, note="what-if only; not an official screening")
+            st.session_state["explore_result"] = {"mode": "compare", "explored": explored,
+                                                  "official": official, "changed": changed}
 
     ex = st.session_state.get("explore_result")
     if ex:
         if ex["changed"]:
-            st.info("EXPLORATION with changed limits: " + "; ".join(
-                f"{EXPLORE_KEYS[k][0]}: official {a:,}, explored {b:,}" for k, (a, b) in ex["changed"].items()))
+            st.info("WHAT-IF with changed limits: " + "; ".join(
+                f"{EXPLORE_KEYS[k][0]}: official {a:,}, yours {b:,}" for k, (a, b) in ex["changed"].items()))
         else:
-            st.info("These are the official limits: the exploration matches the official screening.")
-        explored = ex["explored"]
-        if explored.get("status") != "ok":
+            st.info("These are the official limits: nothing changes against the official screening.")
+        if ex["mode"] == "narrow":
+            st.markdown(f"**Still approved under your limits, ranked by demand** ({len(ex['kept'])})")
+            st.dataframe(table(ex["kept"]) or [{"District": "none"}], hide_index=True)
+            st.markdown(f"**Dropped by your limits** ({len(ex['dropped'])})")
+            st.dataframe(table(ex["dropped"], True) or [{"District": "none"}], hide_index=True)
+        elif ex["explored"].get("status") != "ok":
             st.error("The data needs checking first; nothing was explored.")
         else:
-            def outcome(result):
-                out = {r["city_name"]: "approved" for r in result.get("approved", [])}
-                out.update({r["city_name"]: "rejected" for r in result.get("rejected", [])})
-                out.update({r["city_name"]: "your decision" for r in result.get("handoff_cases", [])})
+            def outcome(res):
+                out = {r["city_name"]: "approved" for r in res.get("approved", [])}
+                out.update({r["city_name"]: "rejected" for r in res.get("rejected", [])})
+                out.update({r["city_name"]: "your decision" for r in res.get("handoff_cases", [])})
                 return out
-            before, after = outcome(ex["official"]), outcome(explored)
+            before, after = outcome(ex["official"]), outcome(ex["explored"])
             st.dataframe([{"District": name, "Official limits": before.get(name, ""),
-                           "Explored limits": after[name],
+                           "Your limits": after[name],
                            "Changed": "yes" if before.get(name) != after[name] else ""}
                           for name in sorted(after)], hide_index=True)

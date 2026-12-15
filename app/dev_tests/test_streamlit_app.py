@@ -97,11 +97,11 @@ def test_explore_changes_outcomes_then_restore_official(app):
     at.number_input(key="explore-rent_cap_eur").set_value(9000).run()
     click(at, "Explore with these limits")
     assert not at.exception
-    assert any("EXPLORATION with changed limits" in i.value and "official 8,000, explored 9,000" in i.value
+    assert any("WHAT-IF with changed limits" in i.value and "official 8,000, yours 9,000" in i.value
                for i in at.info)
     table = at.dataframe[0].value
     row = table[table["District"] == "Dusseldorf-Altstadt"].iloc[0]
-    assert row["Official limits"] == "your decision" and row["Explored limits"] == "approved"
+    assert row["Official limits"] == "your decision" and row["Your limits"] == "approved"
     assert row["Changed"] == "yes"
     assert "result" not in at.session_state  # the official screening was never run or replaced
     click(at, "Restore official limits")
@@ -115,3 +115,24 @@ def test_tool_default_limits_are_official():
     import screen_cities as sc
     assert sc.screen_cities(None) == sc.screen_cities(None, limits=dict(sc.OFFICIAL_LIMITS))
     assert list(sc.TOOL_SCHEMA["parameters"]["properties"]) == ["city_names"]  # the model cannot set limits
+
+
+def test_narrow_last_screening_with_tighter_income_limit(app):
+    import report
+    at = app
+    click(at, "Screen")
+    official_before = list(at.dataframe[0].value["District"])
+    at.number_input(key="explore-income_min_eur").set_value(33000).run()
+    click(at, "Narrow this screening")
+    assert not at.exception
+    assert list(at.dataframe[0].value["District"]) == official_before  # official table unchanged
+    assert list(at.dataframe[2].value["District"]) == ["Utrecht-Centrum", "Eindhoven-Strijp"]
+    assert sorted(at.dataframe[3].value["District"]) == ["Groningen-Zuid", "Leuven-Core"]
+    session = at.session_state["result"]["session_id"]
+    log = sorted((Path(APP_FILE).parent / "logs" / "test-mode").glob("*.audit.jsonl"))[-1]
+    page = report.build_report_html(log, session)
+    assert "Narrowing with other limits (what-if, not official)" in page
+    assert "income_min_eur 30,000 to 33,000" in page and "Still approved: Utrecht-Centrum, Eindhoven-Strijp" in page
+    click(at, "Restore official limits")
+    assert at.number_input(key="explore-income_min_eur").value == 30000
+    assert len(at.dataframe) == 2  # only the official tables remain
