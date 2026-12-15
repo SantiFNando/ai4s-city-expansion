@@ -2,11 +2,11 @@
   "version": 1,
   "by": "claude-opus-5-5 (executing agent)",
   "scope": "this repository's collaborators, through Git",
-  "at": "2026-12-15T16:54:58.722180+00:00",
+  "at": "2026-12-15T16:55:23.157853+00:00",
   "files": {
-    "evidence.json": "448ad1f7ce9197002728be589a7672d6cad75e6a4e024bf4c6b137a16cc542fd",
-    "summary.md": "f79ed850dbfd7cd8dbbc90ffb9cd24dfac6aa786a7bb9afa87781683f9cad617",
-    "coverage.json": "14d94ff3ffc6cd8953e0ab248dd3f1e2085960f9e4d10c44d75ac83686dfd2bf",
+    "evidence.json": "143b441f5851bdbdd97a741867fa39f1644507e6210defe5ff98000b73e15245",
+    "summary.md": "5d4f63da73f096b327253d678bc3a615b2e444b25d4f0015114cdce1926804de",
+    "coverage.json": "bee25355fcfd25348e761ad158dc7f7499e0b65278f372373012c93f02d92498",
     "checks.jsonl": "a87156aaea446528a5e312a54943da3349cefeae5b87f72ad892ecbeb5ffbf66",
     "decisions.jsonl": "d6d633362f17c451be98a3a1dfa33055271fc4c8aeb3fcf1f305013b110626c2"
   },

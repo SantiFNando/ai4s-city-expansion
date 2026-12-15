@@ -28,6 +28,22 @@ import screen_cities as sc
 APP = Path(__file__).resolve().parent
 LOG_DIR = APP.parent / "evidence" / "runs"
 
+
+def load_local_env(path: Path = APP.parent / ".env") -> None:
+    """Read COURSE_CHAT_* settings from the repository's .env (ignored by Git) if present.
+    Variables already set in the environment win. Values are never printed or logged."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            name, value = line.split("=", 1)
+            if name.strip().startswith("COURSE_CHAT_"):
+                os.environ.setdefault(name.strip(), value.strip().strip('"').strip("'"))
+
+
+load_local_env()
+
 DECISION_OWNER = "Head of Retail Expansion"
 TECHNICAL_OWNER = "Analytics Lead"
 
