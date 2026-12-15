@@ -25,6 +25,7 @@
 - Kept a real live run in FINAL_ANSWER.ipynb under heading 2: call, tool result, code-enforced handoff stop and panel for Dusseldorf-Altstadt (check 8).
 - Ran the six locked cases once (first runs kept in evidence/evaluation/runs/). TC-1's agent run stopped with model_error after a provider HTTP 503 on its second call; TC-6's agent run crashed on a connection reset before the tool was reached, so the harness exited. Opened DEF-001 and DEF-002, fixed both (catch OSError, retry transient errors), dev tests pass (check 9). The first results stay; rechecks are labelled.
 - Rechecks: TC-6 passed on both versions (tool_error stop; single call refused to rank), so DEF-001 verified (model self-check). TC-1 recheck failed on HTTP 429 rate limits on both versions, so DEF-002 is unresolved; retry waits raised to 65 s for the next recheck.
+- A second TC-1 recheck also got HTTP 429; the error body shows the free tier's daily cap of 20 requests per model was used up (resets in about 14.5 hours), so DEF-002 stays unresolved and TC-1 has no successful agent run yet.
 
 ## Open
 

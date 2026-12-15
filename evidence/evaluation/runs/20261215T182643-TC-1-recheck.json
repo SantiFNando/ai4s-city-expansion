@@ -1,0 +1,35 @@
+{
+  "agent": {
+    "status": "model_error",
+    "session_id": "b7a3a8619997",
+    "request": "Screen Utrecht, Groningen, Leuven and Antwerp.",
+    "steps": [],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "latency_s": 0.0,
+    "settings": {
+      "model": "gemini-3.6-flash",
+      "max_tokens": 4096
+    },
+    "date": "2026-12-15",
+    "owner": "Analytics Lead",
+    "reason": "model call failed: <HTTPError 429: 'Too Many Requests'>",
+    "code_check_pass": false,
+    "est_cost_usd": 0.0
+  },
+  "single_call": {
+    "status": "model_error",
+    "reason": "<HTTPError 429: 'Too Many Requests'>",
+    "usage": {},
+    "latency_s": null,
+    "est_cost_usd": null,
+    "judged": "PENDING: judge against the locked expectation and rubric"
+  },
+  "case": "TC-1",
+  "label": "recheck",
+  "price_source": "https://aistudio.google.com/docs/pricing and https://platform.claude.com/docs/en/about-claude/pricing (both read 2026-12-15)",
+  "run_at": "20261215T182643"
+}

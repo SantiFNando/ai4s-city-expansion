@@ -16,3 +16,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Live run kept in FINAL_ANSWER.ipynb (gemini-3.6-flash, 15 Dec 2026): tool call, handoff stop for Dusseldorf-Altstadt, decision pending.
 - Six cases run once. TC-1 agent: provider 503 -> model_error (safe stop, no answer). TC-6 agent: connection reset crashed the loop (DEF-001). Fixed DEF-001/DEF-002 (error catch, retries); rechecks next.
 - Recheck TC-6 passed (DEF-001 verified). Recheck TC-1 hit free-tier 429 (DEF-002 unresolved); retry waits raised to 65 s.
+- TC-1 recheck 2: 429 again; cause is the Gemini free-tier daily cap (20 requests/day for gemini-3.6-flash), resets ~09:00 CET 16 Dec.
