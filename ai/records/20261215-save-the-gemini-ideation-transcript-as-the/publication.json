@@ -2,13 +2,13 @@
   "version": 1,
   "by": "claude-opus-5-5 (executing agent)",
   "scope": "this repository's collaborators, through Git",
-  "at": "2026-12-16T02:17:48.438544+00:00",
+  "at": "2026-12-16T02:18:51.081037+00:00",
   "files": {
-    "evidence.json": "bf381fb18a847422b2b3ac04ebde5ab21b83de99ddc22cde57ff1016a9629fe8",
-    "summary.md": "a72671f5792c78b2e9c84762b031bc6b359bcf00f0bb7b69d69481c94677eebf",
-    "coverage.json": "be3513333d11b46c81f3dc78108e6e4340f3f3b29344841349eedda10e0e7a97",
+    "evidence.json": "e518e7f67b7ad3e2b4011affb720e18e8b2a00bbe2384935095ffb0d2c646c88",
+    "summary.md": "5e908c988a698a78f68b07227488680d7189fe105623460ef5934c9550a14067",
+    "coverage.json": "894d7c20666789c9eb11b57c41a41732e685c3caebe01ff777e74c5960410edb",
     "checks.jsonl": "139892d61cd87e99fffe4437d8e85680d4bcaa93e7f66b6a90441f3df88df881",
-    "decisions.jsonl": "761b07a837eddd701e8c2f68efbf49a71b8b3e3df530e7076da776aae976b762"
+    "decisions.jsonl": "726a802b3fe290ff4510177a37f6a4d105c84e2ac4daf7ed1c03dc102350d343"
   },
   "limit": "Records the caller's disclosure review, not independent acceptance, source permission or authorization to send data elsewhere."
 }

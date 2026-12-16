@@ -69,6 +69,7 @@
 - Put the heading 6 draft in FINAL_ANSWER.ipynb, labelled for Santiago to edit, with links to the live test log and the grading sheet.
 - Santiago asked for a draft recommendation sentence for heading 4 [T48]; drafted from the 'limit use' suggestion, saved unchanged as a baseline in evidence/baseline/H4_recommendation_first_ai_draft.md, not yet in the notebook.
 - Santiago sent their edited heading 6 [T49]: the only change removes the slide reference '(S06, slide 11)'; applied verbatim.
+- Santiago edited the recommendation draft [T50] ('leave every variance up to the manager') and it went into heading 4 (D31: limit use).
 
 ## Open
 
