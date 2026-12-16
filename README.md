@@ -13,7 +13,7 @@ For example, your coding agent may choose a lookup implementation. You check whe
 
 ## Run the submitted app
 
-**City expansion screening agent.** It screens candidate city districts for a fictional coffee chain's Head of Retail Expansion against three hard limits (rent, competitors, income), ranks the districts that pass, and stops in code to hand any high-upside district that breaks a limit to that person. All district figures are simulated (`app/data/README.md`).
+**City expansion screening agent.** It screens candidate city districts for a fictional coffee chain's Retail Expansion Manager against three hard limits (rent, competitors, income), ranks the districts that pass, and stops in code to hand any high-upside district that breaks a limit to that person. All district figures are simulated (`app/data/README.md`).
 
 - **Install and launch.**
   1. Python 3.10 or later. From the repository root: `python -m pip install jupyter pytest` (the app itself uses only the standard library).

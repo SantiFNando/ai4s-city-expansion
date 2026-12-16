@@ -113,7 +113,7 @@ def table(rows, with_breaches=False):
 
 st.set_page_config(page_title="City expansion screening", layout="wide")
 st.title("City expansion screening")
-st.caption("For the Head of Retail Expansion. All district figures are simulated for this assignment.")
+st.caption("For the Retail Expansion Manager. All district figures are simulated for this assignment.")
 if FAKE:
     st.warning("TEST MODE: a scripted stand-in replaces the AI model. Results here are interface tests, not real runs.")
 

@@ -44,7 +44,7 @@ def load_local_env(path: Path = APP.parent / ".env") -> None:
 
 load_local_env()
 
-DECISION_OWNER = "Head of Retail Expansion"
+DECISION_OWNER = "Retail Expansion Manager"
 TECHNICAL_OWNER = "Analytics Lead"
 
 POLICY = f"""Screening policy of the coffee chain (simulated):

@@ -14,7 +14,7 @@ Heading 4: who should make the decision, the agent, a person or both, using (1) 
 - Impact on workers: more monitoring, less autonomy, less power (S05 28 to 29).
 
 Possible mapping to this agent:
-- **Directing:** the agent decides which cases reach the Head of Retail Expansion and with which question (the handoff); it routes data problems and failures to the Analytics Lead. That is managing who needs to hear what (information interdependence).
+- **Directing:** the agent decides which cases reach the Retail Expansion Manager and with which question (the handoff); it routes data problems and failures to the Analytics Lead. That is managing who needs to hear what (information interdependence).
 - **Recording:** every screening and every human decision is logged with the person's name and time (`app/agent.py`, audit log; the report).
 - **Evaluating** is the closest type for the screening itself, but here it evaluates districts, not people; worth saying the agent does not rate or evaluate staff.
 - **Impact:** analysts lose discretion over the three limits (fixed in code), and the named log is a form of monitoring; the Head keeps the power to grant variances.
@@ -45,7 +45,7 @@ Candidate line from the brief (`evidence/baseline/PROJECT_BRIEF.md`, section 7),
 
 ## A recommendation to accept or change
 
-**Limit use:** go ahead with the agent for the rule-based screening and ranking (automation of codified work), keep every upside-versus-limit trade-off and anything that commits money with the Head of Retail Expansion (augmentation, specialization), and do not let the agent grant variances. Review after more real screenings, because six simulated cases show the stops work, not that the agent is reliable at scale.
+**Limit use:** go ahead with the agent for the rule-based screening and ranking (automation of codified work), keep every upside-versus-limit trade-off and anything that commits money with the Retail Expansion Manager (augmentation, specialization), and do not let the agent grant variances. Review after more real screenings, because six simulated cases show the stops work, not that the agent is reliable at scale.
 
 ## References (as given on the slides; check full details before citing)
 

@@ -96,7 +96,7 @@ th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a
 <h2>Screening rules applied</h2>
 <ul><li>Rent at most EUR {sc.RENT_CAP_EUR:,} per month</li><li>At most {sc.COMPETITOR_CAP} competitors within 2 km</li>
 <li>Median disposable income at least EUR {sc.INCOME_MIN_EUR:,}</li>
-<li>Strategic upside: demand score {sc.DEMAND_UPSIDE} or more, or no competitor within 2 km. A district with upside that breaks a rule goes to the Head of Retail Expansion.</li></ul>
+<li>Strategic upside: demand score {sc.DEMAND_UPSIDE} or more, or no competitor within 2 km. A district with upside that breaks a rule goes to the Retail Expansion Manager.</li></ul>
 """]
     if tool:
         parts.append(f"<p class='note'>Tool call: screen_cities({_e(json.dumps(tool.get('arguments', {})))})</p>")
@@ -112,7 +112,7 @@ th{{background:#eee}}.note{{color:#555;font-size:.9em}}.box{{border:2px solid #a
                             f"{' (+' + str(b['over_pct']) + '%)' if 'over_pct' in b else ''}"
                             f"{' (-' + str(b['under_pct']) + '%)' if 'under_pct' in b else ''}</li>"
                             for b in case["breaches"])
-            parts.append(f"""<div class="box"><h2>Decision by the Head of Retail Expansion: {_e(case['city_name'])}</h2>
+            parts.append(f"""<div class="box"><h2>Decision by the Retail Expansion Manager: {_e(case['city_name'])}</h2>
 {_photo(case['city_name'], photos, 200)}
 <p>Strategic upside: {_e('; '.join(case['upside']))}</p><p>Breached limits:</p><ul>{lines}</ul>
 <p><strong>Decision: {_e(decided)}</strong>. By: {_e(who)}. {('Time (UTC): ' + _e(when)) if when else ''}</p></div>""")

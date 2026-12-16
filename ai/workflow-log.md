@@ -33,3 +33,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Heading 4 concept notes from the session 5 and 6 slides, with slide references; correlational/causal material missing from the decks.
 - Heading 1: Santiago's own edit inserted verbatim.
 - Headings 1 to 3: word cuts Santiago approved applied.
+- Role renamed to Retail Expansion Manager outside the saved evidence; 32 tests pass.
