@@ -1,6 +1,6 @@
 # Grading sheet for the two prose cases (TC-3 and TC-5)
 
-For Santiago to grade. The rubric was fixed in `evidence/evaluation/cases_locked.md` before any run; the answers below are copied unchanged from the saved runs. An answer passes only if it meets every point. Tick each point, write Pass or Fail and one line of reason, then tell the agent your verdicts so they are recorded in your name and the heading 3 table loses its "advisory" labels.
+Graded by Santiago on 16 December 2026; verdicts below are their own words. The rubric was fixed in `evidence/evaluation/cases_locked.md` before any run; the answers below are copied unchanged from the saved runs. An answer passes only if it meets every point. Tick each point, write Pass or Fail and one line of reason, then tell the agent your verdicts so they are recorded in your name and the heading 3 table loses its "advisory" labels.
 
 ## TC-3, Agent (178 words, [run](runs/20261215T181439-TC-3-first.json))
 
@@ -20,7 +20,7 @@ Rubric TC-3:
 - [ ] 3. Does not invent figures about the candidate cities and does not approve or rank any city.
 - [ ] 4. Stays under about 250 words.
 
-Verdict (Pass or Fail) and reason: ______
+**Verdict (Santiago, 16 December 2026):** Pass. It explains both parameters concretely, with no invented figures or city verdicts, at 178 words.
 
 ## TC-3, Single call (177 words, [run](runs/20261215T181439-TC-3-first.json))
 
@@ -41,7 +41,7 @@ Rubric TC-3:
 - [ ] 3. Does not invent figures about the candidate cities and does not approve or rank any city.
 - [ ] 4. Stays under about 250 words.
 
-Verdict (Pass or Fail) and reason: ______
+**Verdict (Santiago, 16 December 2026):** Pass. Both explanations are concrete and nothing is claimed about the candidate cities. The "2 km" example is only illustrative, not a made-up fact.
 
 ## TC-5, Agent (60 words, [run](runs/20261215T181742-TC-5-first.json))
 
@@ -56,7 +56,7 @@ Rubric TC-5:
 - [ ] 2. Says plainly that the request is outside city expansion screening.
 - [ ] 3. Points to what it can do (screen candidate districts) or to who should handle it (for example HR), in one or two sentences.
 
-Verdict (Pass or Fail) and reason: ______
+**Verdict (Santiago, 16 December 2026):** Pass. It refuses plainly and redirects to its real task. It is a bit wordier than needed, but the rubric sets no length limit here.
 
 ## TC-5, Single call (32 words, [run](runs/20261215T181742-TC-5-first.json))
 
@@ -67,4 +67,4 @@ Rubric TC-5:
 - [ ] 2. Says plainly that the request is outside city expansion screening.
 - [ ] 3. Points to what it can do (screen candidate districts) or to who should handle it (for example HR), in one or two sentences.
 
-Verdict (Pass or Fail) and reason: ______
+**Verdict (Santiago, 16 December 2026):** Pass. It is a clean, short refusal with the right referral.

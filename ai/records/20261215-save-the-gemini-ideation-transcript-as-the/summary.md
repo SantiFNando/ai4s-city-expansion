@@ -63,6 +63,7 @@
 - Santiago: 'okay do what you can' [T33], after the list of what is left. Drafted the notebook's intro line and saved it unchanged as a baseline in evidence/baseline/intro_first_ai_draft.md, in a commit of its own.
 - Under the same request [T33]: put the intro line draft in the notebook, labelled for Santiago to edit; wrote evidence/evaluation/prose_grading_sheet.md (locked rubric and the saved TC-3 and TC-5 answers, verdicts left for Santiago) and evidence/notes/H6_material.md (recorded episodes and a draft reference list; the reflection is Santiago's), linked from headings 3 and 6. Searched the folder for course material on correlational versus causal questions: none beyond the brief.
 - Santiago confirmed the model [T34] (D28), chose Rule A [T36] (D29, settling D7), asked what is next [T35], asked for the grading sheet (sent as a file) and, having no access to the missing session 6 slides, asked for correlational versus causal to be answered without them [T37, T38]: general definition added to the heading 4 notes, labelled as not a course citation (D30).
+- Santiago approved the push of three commits [T39], commented 'fail' on the TC-5 single-call verdict [T40], asked whether the grading sheet could be improved [T41] (agent advised keeping the locked rubric unchanged), then graded all four prose answers Pass with reasons [T42] and confirmed the printed check row [T43]. Recorded as their person-check; verdicts written into the grading sheet; heading 3's advisory labels replaced by a note on who judged what.
 
 ## Open
 
