@@ -1,8 +1,8 @@
 {
   "record_id": "20261216-save-the-first-ai-draft-of-the-heading-5-peer",
-  "summary_sha256": "da20b98d47109f5f571d244dba4ca8e73a42d3ca8c7bd68603ddc22cae1862c9",
-  "evidence_sha256": "af46edf7502bbded5ae7e052f38509f92fd537cd91c3eb35a9fb4a0eac6768d1",
-  "decisions_sha256": null,
+  "summary_sha256": "72fc97f2ff254fe17e90368d7dd45985a18d147b2ef34cc8c6aa3df052762d49",
+  "evidence_sha256": "ef5cfd739a26298472fc1684150381cf5210df8ac2111df6deb71fd874568498",
+  "decisions_sha256": "a81c2668e143aaf4abeacb4b6fe7ac1b299197b3d5827c858060055500877bbf",
   "checks_sha256": "cbf79589bac703862e7356009b55968400ffa5d4dfcecd9bdecee9a1f1b87a91",
   "turns": [
     {
@@ -23,6 +23,22 @@
     },
     {
       "turn": "T5",
+      "status": "summarized"
+    },
+    {
+      "turn": "T6",
+      "status": "summarized"
+    },
+    {
+      "turn": "T7",
+      "status": "summarized"
+    },
+    {
+      "turn": "T8",
+      "status": "summarized"
+    },
+    {
+      "turn": "T9",
       "status": "summarized"
     }
   ]
