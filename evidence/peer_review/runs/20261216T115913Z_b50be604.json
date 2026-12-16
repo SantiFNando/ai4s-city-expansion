@@ -1,0 +1,289 @@
+{
+  "proposal_id": "P009",
+  "model": "openai/gpt-oss-20b",
+  "status": "handover",
+  "report": "Agent execution failed (RateLimitError). Human review required.",
+  "usage": {
+    "input_tokens": 4307,
+    "output_tokens": 292,
+    "model_calls": 5,
+    "usage_reports": 4
+  },
+  "elapsed_seconds": 7.923,
+  "events": [
+    {
+      "event": "start",
+      "proposal_id": "P009",
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "event": "model_call",
+      "step": 1
+    },
+    {
+      "event": "tool_call",
+      "step": 1,
+      "tool": "get_proposal",
+      "arguments": "{\"proposal_id\":\"P009\"}"
+    },
+    {
+      "event": "tool_result",
+      "step": 1,
+      "tool": "get_proposal",
+      "result": {
+        "status": "ok",
+        "proposal": {
+          "id": "P009",
+          "title": "All the Roads to You",
+          "genre": "romance",
+          "target_audience": "adult",
+          "word_count": 145000,
+          "synopsis": "Two former partners inherit equal shares in a struggling touring theatre company. To fulfil its remaining contracts, they travel across the country with a small ensemble, revisiting places connected to their relationship. Their reunion is complicated by different artistic ambitions and the financial obligations they owe the performers. The novel alternates between the present tour and the earlier years of their relationship, with substantial subplots following the ensemble. As the tour approaches its final performance, they must decide whether to save the company, pursue separate careers or create a new partnership on different terms.",
+          "writing_sample": "The van was smaller than either of them remembered. Or perhaps the theatre company had accumulated more chairs, more cables and more reasons to argue since the last tour.\n“Your bag is in my seat,” said Jules.\n“Your seat?” Rowan asked.\n“The one beside the door.”\nHe moved the bag without comment. Five years ago he would have made a joke about territorial disputes. Five years ago she would have laughed.\nBehind them, the stage manager was counting boxes. Someone had packed the costumes underneath the lighting equipment, and the youngest member of the ensemble was trying to explain why this was a problem without sounding like the youngest member of the ensemble.\nJules climbed into the van and found a programme wedged between the seat and the window. Their names were printed beside each other in a cheerful blue typeface. She remembered the designer asking whether they wanted separate photographs. At the time, the question had seemed absurd.\nRowan started the engine.\n“First stop is Ashford.”\n“I know.”\n“We could take the coastal road.”\nShe folded the programme and slipped it into her pocket. The coastal road was longer. It was also the road they had taken on the night they decided to get married.\n“Let's stick to the motorway,” she said."
+        },
+        "missing_fields": []
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 2
+    },
+    {
+      "event": "tool_call",
+      "step": 2,
+      "tool": "get_publisher_criteria",
+      "arguments": "{}"
+    },
+    {
+      "event": "tool_result",
+      "step": 2,
+      "tool": "get_publisher_criteria",
+      "result": {
+        "status": "ok",
+        "criteria": {
+          "publisher": "The Three Publisheteers",
+          "publisher_profile": {
+            "accepted_genres": [
+              "fantasy",
+              "mystery",
+              "romance"
+            ],
+            "target_audiences": [
+              "adult",
+              "young adult"
+            ],
+            "word_count": {
+              "min": 60000,
+              "max": 120000
+            }
+          },
+          "evaluation_criteria": [
+            {
+              "id": "writing_quality",
+              "description": "Evaluate the clarity, coherence, engagement and suitability of the writing for its intended audience.",
+              "required_data": [
+                "writing_sample",
+                "target_audience"
+              ]
+            },
+            {
+              "id": "publisher_alignment",
+              "description": "Evaluate whether the proposal fits the publisher's editorial focus and target readership.",
+              "required_data": [
+                "genre",
+                "target_audience",
+                "word_count",
+                "synopsis"
+              ]
+            },
+            {
+              "id": "market_differentiation",
+              "description": "Identify similarities and distinctive aspects of the proposal compared with existing published books.",
+              "required_data": [
+                "genre",
+                "synopsis",
+                "market_catalogue"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 3
+    },
+    {
+      "event": "tool_call",
+      "step": 3,
+      "tool": "check_publisher_alignment",
+      "arguments": "{\"proposal_id\":\"P009\"}"
+    },
+    {
+      "event": "tool_result",
+      "step": 3,
+      "tool": "check_publisher_alignment",
+      "result": {
+        "status": "ok",
+        "genre_match": true,
+        "audience_match": true,
+        "word_count_match": false,
+        "reported_word_count": 145000,
+        "word_count_limits": {
+          "min": 60000,
+          "max": 120000
+        },
+        "missing_fields": [],
+        "note": "Checks declared metadata only; null means not assessable. Interpret synopsis alignment separately."
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 4
+    },
+    {
+      "event": "tool_call",
+      "step": 4,
+      "tool": "find_comparable_books",
+      "arguments": "{\"proposal_id\":\"P009\",\"top_k\":10}"
+    },
+    {
+      "event": "tool_result",
+      "step": 4,
+      "tool": "find_comparable_books",
+      "result": {
+        "status": "ok",
+        "query": "Two former partners inherit equal shares in a struggling touring theatre company. To fulfil its remaining contracts, they travel across the country with a small ensemble, revisiting places connected to their relationship. Their reunion is complicated by different artistic ambitions and the financial obligations they owe the performers. The novel alternates between the present tour and the earlier years of their relationship, with substantial subplots following the ensemble. As the tour approaches its final performance, they must decide whether to save the company, pursue separate careers or create a new partnership on different terms.",
+        "candidate_count": 114,
+        "books": [
+          {
+            "id": "OL21181383W",
+            "title": "Fractured",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "What would you do if life gave you a second chance? The night of the accident changed everything...Now, five years on, Rachel's life is crumbling. She lives alone in a tiny flat, working in a dead-end job, desperate with guilt over her best friend's death. She would give anything to turn back the clock. But life doesn't work like that...Does it? The night of the accident was a lucky escape...Now, five years on, Rachel's life is perfect. She has a wonderful fiance, loving family and friends around her, and the career she always wanted. But why can't Rachel shake the memory of a very different life? Gripping, romantic and heartbreaking, Fractured is a magical love story that asks: can two different stories lead to the same happy ending?",
+            "source_url": "https://openlibrary.org/works/OL21181383W",
+            "similarity": 0.0764
+          },
+          {
+            "id": "OL15171157W",
+            "title": "A Wedding in Wyoming",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "Jenn Washington has spent years avoiding questions about her love life. This year she's finally found a way to take the focus off herself at the annual family reunion. Sending herself some flowers from \"John\" should appease her relatives, until her pretend boyfriend arrives at the front door in the flesh! Johnny Barnes has his own reasons for playing along with Jenn's ruse, and his growing attraction for her is only one of them. But secrets from her past and his present could make it harder for this rugged cowboy to make Jenn the bride he's always wanted.",
+            "source_url": "https://openlibrary.org/works/OL15171157W",
+            "similarity": 0.051
+          },
+          {
+            "id": "OL8032086W",
+            "title": "Mysterious Mountain Man",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "Alone on his Texas mountaintop, the only things keeping Jake Taggert company at night were the sounds of the surrounding wilderness...and the beating of his lonely heart. No one dared penetrate his self-imposed exile - until Rebecca Adams. She was determined as ever to lure him from his isolated lair. And she was even more captivating than Jake remembered.",
+            "source_url": "https://openlibrary.org/works/OL8032086W",
+            "similarity": 0.0454
+          },
+          {
+            "id": "OL3754731W",
+            "title": "The Doctor's Daughters",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "Although she kept house for her father and sisters in a country village, Rachel Burney was far from being the ‘one who stayed at home’. Her doctor father was kind and appreciative, Rachel was on the best of terms with her sisters - although it was the younger, Carola, who was the glamour girl of the family - and life was always full and pleasant, and with marriage to her old friend Edward somewhere in the future. But everything changed with the arrival at the Hall of the new 'squire’, Daniel Elliot, to whom Rachel took an immediate and inexplicable dislike. However, liked or disliked, Daniel was not a man anyone could ignore, as Rachel soon found when he showed signs of becoming a disturbing influence on all their lives.",
+            "source_url": "https://openlibrary.org/works/OL3754731W",
+            "similarity": 0.0354
+          },
+          {
+            "id": "OL491809W",
+            "title": "Mr. Perfect",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "***What would make the perfect man?*** That's the delicious topic heating up the proceedings at a certain table of professional women at their favorite restaurant, Ernie's, tonight: Mr. Perfect. What qualities would he have? Would he be tall, dark, and handsome? Caring and warm hearted -- or will just muscular do? Jaine Bright and her three girlfriends start off with the basics -- he'd be faithful and reliable, the responsible type, with a great sense of humor. But as the conversation picks up momentum, so do the quartet's requirements for Mr. Perfect -- and they write down a tongue-in-cheek checklist that's both funny and racy. The next thing they know, the List, as it has come to be called, spreads like wildfire through out their company and sizzles along e-mail lines. And it doesn't stop there: the List becomes an over night sensation, grabbing the interest of local newspapers and television coverage. No one expected this avalanche of attention for something that began as a joke among friends. And the joke turns deadly serious when one of the four women is murdered... The prime suspect in the case is the victim's boyfriend, who was one of a number of men who found the List sexist and offensive. But an impenetrable alibi gets him off the hook. Now, with the help of Jaine's neighbor, an unpredictable police detective, the puzzle must be solved -- and time is running out as a deadly stalker targets the three remaining friends. Now, knowing whom to trust and whom to love is a matter of survival -- as the dream of Mr. Perfect becomes a chilling nightmare.",
+            "source_url": "https://openlibrary.org/works/OL491809W",
+            "similarity": 0.0351
+          },
+          {
+            "id": "OL42412307W",
+            "title": "Voidwalker",
+            "genres": [
+              "fantasy",
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "*Fionamara is a smuggler. Antal is the reason her people fear the dark.* Fi ferries contraband between worlds, stockpiling funds and stolen magic to keep her village self-sufficient - free from the blood sacrifices humans have paid to Antal's immortal species for centuries. Only legends whispered through the pine forests recall a time when things were different, before one world shattered into many, and the flesh-devouring beasts crept from the cracks between realities, with their sable antlers and slender tails, lethal claws and gleaming fangs. Now, mortal lives are food to pacify their carnivorous overlords, exchanged for feudal protection, and the precious silver energy that fuels everything from transport to weaponry. When Fi gets planted with a stash of smuggled energy, a long-lost flame recruits her for a reckless heist that escalates into a terrorist bombing - and a coup against the reigning immortals, with Fi's home caught in the crossfire. She's always known the dangers of her trade - and of the power she's wielded since childhood, allowing her to see the secret doors between dimensions, to walk the Void itself. But nothing could have prepared her for crossing paths with Antal. For the deal she'll have to make with him, a forced partnership to reclaim his city that begins as a desperate bid for survival, only to grow into something far more dangerous. A revolution. And a temptation - for how sweet the monster's fangs might feel.",
+            "source_url": "https://openlibrary.org/works/OL42412307W",
+            "similarity": 0.0332
+          },
+          {
+            "id": "OL15170184W",
+            "title": "The Barefoot Bride",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "Having lost her beloved husband, a whaling captain, to a watery grave, Molly Gallagher refuses to risk more heartbreak. Determined to keep her headstrong son from following in his father’s footsteps, she agrees to become the mail-order bride of a Montana country doctor. She tells her new husband that she can never give her love to another man; what she doesn’t tell him is that she has a young daughter and a rebellious teenage son. Molly’s ruse might have worked, but Seth Kendrick has secrets of his own: a willful daughter determined to end the marriage before it even begins—and a double life keeping his neighbors safe from outlaws. In an untamed land of vigilante justice, Molly has no choice but to trust this gray-eyed stranger whose stubbornness matches her own, whose kisses unleash flash floods of desire—and who may be the one man in a million who could win her fiery, faithful heart.",
+            "source_url": "https://openlibrary.org/works/OL15170184W",
+            "similarity": 0.0322
+          },
+          {
+            "id": "OL42403366W",
+            "title": "Disappoint Me",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "You can fall in love with an outline, you can even make a home with one, but there will come a time where you can’t deny the bones their flesh. A person is no fewer than two things. Thirty years old with a lifetime of dysphoria and irritating exes rattling around in her head, Max is plagued by a deep dissatisfaction. Shouldn’t these be the best years of her life? Why doesn’t it feel that way? After taking a spill down the stairs at a New Year’s Eve party, she decides to make some changes. First: a stab at good old-fashioned heteronormativity. Max thinks she’s found the answer in Vincent. While his corporate colleagues, trad friends, and Chinese parents never pictured their son dating a trans woman, he cares for Max in a way she’d always dismissed as a foolish fantasy. But he is also carrying baggage of his own. When the fall-out of a decades-old entanglement resurfaces, Max must decide what forgiveness really means. Can we be more than our worst mistakes? Is it possible to make peace with the past?",
+            "source_url": "https://openlibrary.org/works/OL42403366W",
+            "similarity": 0.0291
+          },
+          {
+            "id": "OL4472974W",
+            "title": "Dare I Be Happy?",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "Marigold was very young, very inexperienced, and very trusting - so perhaps it was hardly surprising that as soon as she met the well-known author Lindley Marne, handsome, worldly, and - or so he claimed - unhappily married, she should fall wildly in love with him. But of course it was the usual story, as Marigold found out to her shame and horror in the middle of a shabby little episode with Lindley from which she luckily managed to escape before any real harm was done. Her rescuer was Paul Irving, as different in every way from Lindley as he could be, and the feeling he soon engendered in Marigold was real love which ended in marriage. The marriage should have been blissfully happy - but how could it be, when Marigold learned that Lindley, the one man in the world who could and would wreck it in a word, was Paul's brother-in-law?",
+            "source_url": "https://openlibrary.org/works/OL4472974W",
+            "similarity": 0.0279
+          },
+          {
+            "id": "OL27015573W",
+            "title": "A sacred silence",
+            "genres": [
+              "romance"
+            ],
+            "publication_year": null,
+            "description": "\"What price will Eliza be willing to pay for love, when love seems to only bring grief? Just when the twenty-four-year-old finally feels ready to move beyond the pain of losing her mother, Eliza receives an odd phone call from the attorney of her deceased grandmother, propelling her into a deeper exploration of grief and love.As long-hidden secrets resurface, the legacy of her family could be at stake. Flung back into her grandmother's mysterious past at the time of the Mexican Revolution, Eliza must face the truth her beloved grandmother chose decades of silence to protect-until now. When past and present collide, can Eliza somehow come to terms with the intermingling of love and grief, for the sake of her family's legacy... and for the sake of her own heart?\" --Publisher's website.",
+            "source_url": "https://openlibrary.org/works/OL27015573W",
+            "similarity": 0.0263
+          }
+        ],
+        "note": "Lexical similarity only, not originality, plagiarism, demand or sales evidence."
+      }
+    },
+    {
+      "event": "model_call",
+      "step": 5
+    },
+    {
+      "event": "execution_error",
+      "error_type": "RateLimitError"
+    },
+    {
+      "event": "finish",
+      "status": "handover",
+      "report": "Agent execution failed (RateLimitError). Human review required."
+    }
+  ],
+  "log_path": "runs\\20261216T115913Z_b50be604.json"
+}
