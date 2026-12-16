@@ -33,9 +33,12 @@ Possible mapping:
 
 ## 3. Correlational and causal questions
 
-**Not found in the two decks supplied.** The decks' slide numbering skips S06 32 to 34 (after "Decision types" in the agenda, S06 4), which is probably where this is taught. Before using it, get those slides or the syllabus reading and use the course's definition.
+**Not found in the two decks supplied**: the session 6 file jumps from slide 31 to slide 35, and its agenda places "Decision types" there (S06 4). Santiago has no access to the missing slides and chose on 16 December 2026 to use a general definition instead. The definition below is general statistics, not a course citation; cite it as a general concept and say the course slides were not available.
 
-Candidate line from the brief (`evidence/baseline/PROJECT_BRIEF.md`, section 7), to check against the course definition: a high demand score is a correlational signal of future sales, whereas the rent on a signed lease is a cost the decision itself causes and is certain either way. On that reading, ranking by demand answers a correlational question the agent can handle, while granting a variance is a causal question (what happens if we commit) that stays with the person.
+- **Correlational question:** what tends to occur together in the data. Example: do districts with a high demand score tend to have higher sales? It can be answered from past observations, which is what predictive models do well.
+- **Causal question:** what happens if we act. Example: if we open here, do we get those sales, and what do we commit to? Co-occurrence alone does not settle it, because a third factor (a busy area) can drive both demand and rent.
+
+Possible mapping (the brief's own suggested line, section 7): ranking by `demand_score` uses a correlational signal, which the agent can handle by rule. Granting a variance and signing a lease is a causal bet: the rent becomes a certain fixed cost while the sales stay a prediction. That supports keeping the variance with the Retail Expansion Manager.
 
 ## Evidence from this project to cite
 
