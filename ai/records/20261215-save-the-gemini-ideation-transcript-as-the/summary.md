@@ -68,6 +68,7 @@
 - Santiago answered questions for heading 6 [T46, T47] (dropping the 18 minutes episode); the agent arranged their answers into a first heading 6 draft, saved unchanged as a baseline in evidence/baseline/H6_first_ai_draft.md, in a commit of its own.
 - Put the heading 6 draft in FINAL_ANSWER.ipynb, labelled for Santiago to edit, with links to the live test log and the grading sheet.
 - Santiago asked for a draft recommendation sentence for heading 4 [T48]; drafted from the 'limit use' suggestion, saved unchanged as a baseline in evidence/baseline/H4_recommendation_first_ai_draft.md, not yet in the notebook.
+- Santiago sent their edited heading 6 [T49]: the only change removes the slide reference '(S06, slide 11)'; applied verbatim.
 
 ## Open
 
