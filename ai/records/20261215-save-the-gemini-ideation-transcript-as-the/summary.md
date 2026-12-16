@@ -67,6 +67,7 @@
 - Santiago asked for the word limits [T44] and sent their own heading 4 argument (220 words) [T45], inserted verbatim above the cost table; the recommendation line is still to come. They asked for help with heading 6 by questions.
 - Santiago answered questions for heading 6 [T46, T47] (dropping the 18 minutes episode); the agent arranged their answers into a first heading 6 draft, saved unchanged as a baseline in evidence/baseline/H6_first_ai_draft.md, in a commit of its own.
 - Put the heading 6 draft in FINAL_ANSWER.ipynb, labelled for Santiago to edit, with links to the live test log and the grading sheet.
+- Santiago asked for a draft recommendation sentence for heading 4 [T48]; drafted from the 'limit use' suggestion, saved unchanged as a baseline in evidence/baseline/H4_recommendation_first_ai_draft.md, not yet in the notebook.
 
 ## Open
 
