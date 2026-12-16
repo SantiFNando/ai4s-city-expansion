@@ -1,7 +1,7 @@
 {
   "record_id": "20261216-save-the-first-ai-draft-of-the-heading-5-peer",
-  "summary_sha256": "4a67dd628033c6eb18b0d6b9a3476047f0ae0c63e3f14bccf3b066af309dea31",
-  "evidence_sha256": "285cfff3bf9285787b566fb6e3d2b1fdbe2a306dd92813c19b8045bd16eb09c3",
+  "summary_sha256": "03661e1f5fdd30040e015341f77e9397adfb850a0c114107ed34d02188c271f2",
+  "evidence_sha256": "85be412b225837ed78511ee765c714bb7abddc8206b10d853ef56ac95370f27b",
   "decisions_sha256": "a81c2668e143aaf4abeacb4b6fe7ac1b299197b3d5827c858060055500877bbf",
   "checks_sha256": "cbf79589bac703862e7356009b55968400ffa5d4dfcecd9bdecee9a1f1b87a91",
   "turns": [
