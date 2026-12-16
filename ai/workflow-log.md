@@ -38,3 +38,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Model and Rule A confirmed by Santiago; general correlational/causal definition added to heading 4 notes.
 - TC-3/TC-5 graded by Santiago (all Pass); recorded as their check; heading 3 labels updated.
 - Heading 4: Santiago's own argument inserted verbatim.
+- Heading 6 draft from Santiago's answers: baseline saved, put in notebook.

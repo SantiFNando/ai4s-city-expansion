@@ -16,7 +16,7 @@
     }
   ],
   "instructions": {
-    "base_commit": "e4b5c772175bd6e3bede66b325ce8590d3024212",
+    "base_commit": "94925c3c0ab84fbe461e35dc4a6eff712b028827",
     "files": {
       "AGENTS.md": "96bf19969064a143af9b55ab4934407c66cd309528f90b67304bb9659062b39a",
       "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
