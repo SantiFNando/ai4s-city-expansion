@@ -57,6 +57,7 @@
 - Santiago set the manual screening time at 20 minutes (relayed 21:44 UTC, quoted in D23), replacing the agent's proposed 60; manual comparison added to heading 4.
 - Santiago revised the manual screening time to 30 minutes (relayed 21:45 UTC: 'lets change it to 30 mins per screening'; D24 supersedes D23); heading 4 now USD 1,560 by hand against about USD 468 with the agent.
 - Santiago approved pushing three commits (relayed 21:46 UTC: 'yes push. Whats next') and uploaded the session 5 and 6 slides (21:49 UTC). Wrote evidence/notes/H4_concepts_from_slides.md: the course concepts with slide references mapped to the agent, a recommendation for Santiago to accept or change ('limit use'), and a flag that correlational versus causal is not in the decks supplied; linked from heading 4. Slides recorded as admitted outside material, not stored.
+- Santiago approved pushing the heading 4 concept notes [T27], asked to edit headings 1 to 3 in the thread [T28], and sent their edited heading 1 [T29], inserted verbatim in FINAL_ANSWER.ipynb (D25). Their version renames the user to Retail Expansion Manager, while headings 2 to 4 and the app still say Head of Retail Expansion; raised with them, not changed.
 
 ## Open
 

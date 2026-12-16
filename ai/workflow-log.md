@@ -31,3 +31,4 @@ Append dated notes describing the question, work performed, checks, limitations 
 - Fresh-clone test and key scan passed; README test count fixed; app explains a missing .env; heading 2 draft mentions the app.
 - Headings 1 and 4: first drafts saved as baseline and put in the notebook (heading 4 as structure and placeholder cost table; argument reserved to Santiago).
 - Heading 4 concept notes from the session 5 and 6 slides, with slide references; correlational/causal material missing from the decks.
+- Heading 1: Santiago's own edit inserted verbatim.

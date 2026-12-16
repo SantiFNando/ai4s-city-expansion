@@ -1,8 +1,8 @@
 {
   "record_id": "20261215-save-the-gemini-ideation-transcript-as-the",
-  "summary_sha256": "891ec2f7ea03c9e495fce84f58fe1bd51fb63017b9576f6499679d3ed07f2c75",
-  "evidence_sha256": "ecabac4492c2243d81a58a7da0da98f35098699f048c6e2037caacdce968cedf",
-  "decisions_sha256": "b368451c8d0dd77e8f05eb53e107573132a3437b4c8e005291fd5d2689975f23",
+  "summary_sha256": "e28890529485f014664149355feb635beaeb960ced41e334aa20dfee1b418776",
+  "evidence_sha256": "524140f5387cbadbe7199d13da0502ab9b5614d6bc5f58ed43fdd0f7701e30da",
+  "decisions_sha256": "82014d8c0e884cea5b9a45a12452c7140a86b9586f9c1409b6929b83ad8f0fe2",
   "checks_sha256": "545ac546c1468c8551c0a4cfad3305acd7b1eb6a874b49493efccc8fa966f8a6",
   "turns": [
     {
@@ -107,6 +107,18 @@
     },
     {
       "turn": "T26",
+      "status": "summarized"
+    },
+    {
+      "turn": "T27",
+      "status": "summarized"
+    },
+    {
+      "turn": "T28",
+      "status": "summarized"
+    },
+    {
+      "turn": "T29",
       "status": "summarized"
     }
   ]
